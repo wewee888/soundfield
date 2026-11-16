@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soundtest-pro-v18';
+const CACHE_NAME = 'soundtest-pro-v19';
 const NETWORK_FIRST_PATHS = [
   '/soundtest.html',
   '/assets/membership-pricing.js',
