@@ -1,12 +1,11 @@
 # CF Pages _redirects file
-# Make Variant A the default homepage. Direct / → /a/ (302 by default for non-static).
-# A/B/C tests remain reachable: /a/, /b/, /c/.
-# When a winner is picked, change the target or remove this line and replace /a/ with /index.html.
-
-# / → variant assignment now done by functions/_middleware.js (random a/b/c + cookie)
-
-# Block direct access to old generic homepage so we don't have two competing homepages
-# /index.html → variant assignment now done by middleware; can still reach /a/, /b/, /c/ directly
+# Legacy A/B/C landing variants retired (2026-11-24): redirect /b and /c to /a/
+/b /a/ 301
+/b/ /a/ 301
+/b/index.html /a/ 301
+/c /a/ 301
+/c/ /a/ 301
+/c/index.html /a/ 301
 
 # --- Noise recorder unification (2026-06) ---
 # Canonical entry is /soundtest.html. /app.html was a useless 5-second

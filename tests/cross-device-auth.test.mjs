@@ -102,8 +102,8 @@ test('register.js and login.js interact with KV ab_test correctly', async () => 
   assert.equal(badLoginRes.status, 401);
 });
 
-test('variant pages a, b, and c feature pricing tiers matching site standards', () => {
-  const pages = ['a/index.html', 'b/index.html', 'c/index.html'];
+test('variant page a features pricing tiers matching site standards', () => {
+  const pages = ['a/index.html'];
   const expectedClasses = ['price-card', 'price-card pro', 'price-card lifetime'];
 
   for (const pageRel of pages) {

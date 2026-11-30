@@ -126,8 +126,8 @@
         : `/use-cases/${next}/${file}${formattedSearch}${formattedHash}`;
     }
 
-    // 4. Variant landing pages: /a/, /b/, /c/
-    if (segments.length > 0 && ['a', 'b', 'c'].includes(segments[0].toLowerCase())) {
+    // 4. Variant landing page: /a/
+    if (segments.length > 0 && segments[0].toLowerCase() === 'a') {
       const variant = segments[0].toLowerCase();
       if (next === 'en') {
         return `/${variant}/${formattedSearch}${formattedHash}`;
