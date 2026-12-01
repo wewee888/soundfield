@@ -1,3 +1,22 @@
+import { detectSpider } from '../../_spider.js';
+
+function isAllowedOrigin(originHeader) {
+  if (!originHeader) return true;
+  try {
+    const hostname = new URL(originHeader).hostname.toLowerCase();
+    return (
+      hostname === 'soundtest.pro' ||
+      hostname === 'www.soundtest.pro' ||
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname.endsWith('.soundtest.pro') ||
+      hostname.endsWith('.soundtest-pro.pages.dev')
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
 // Creem.io checkout URL builder. Redirects to Creem checkout pages with buyer email and tracking.
 const PLAN_URL_ENV = {
   single: 'CREEM_URL_SINGLE',
@@ -33,9 +52,26 @@ async function readBody(request) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const userAgent = request.headers.get('user-agent') || '';
+  const clientIp =
+    request.headers.get('cf-connecting-ip') ||
+    request.headers.get('x-real-ip') ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    '';
+
+  if (detectSpider(userAgent, clientIp)) {
+    return json({ ok: false, error: 'bot_blocked' }, 403);
+  }
+
+  const originHeader = request.headers.get('origin');
+  if (originHeader && !isAllowedOrigin(originHeader)) {
+    return json({ ok: false, error: 'invalid_origin', message: 'Forbidden origin.' }, 403);
+  }
+
   const body = await readBody(request);
   let plan = String(body.plan || '').toLowerCase();
   if (plan === 'yearly') plan = 'team';
+  if (plan === 'monthly') plan = 'pro';
   const email = String(body.email || '').trim().toLowerCase();
   const source = String(body.source || 'soundtest-pro-web');
 

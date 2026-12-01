@@ -15,19 +15,28 @@ Disallow: /admin
 Disallow: /admin.html
 Disallow: /admin/
 Disallow: /api/
+Disallow: /*?pay=*
 
 # Search engines
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /*?pay=*
 
 User-agent: GoogleOther
 Allow: /
+Disallow: /api/
+Disallow: /*?pay=*
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /*?pay=*
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /api/
+Disallow: /*?pay=*
 
 # AI answer and citation crawlers. These are not training crawlers.
 User-agent: OAI-SearchBot

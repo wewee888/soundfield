@@ -120,9 +120,15 @@ export async function onRequestPost(context) {
     const now = new Date().toISOString();
     const todayStr = now.slice(0, 10);
 
+    let rawPage = String(body.page || '/').trim();
+    if (rawPage.startsWith('javascript:') || rawPage.startsWith('data:') || rawPage.startsWith('vbscript:') || rawPage.startsWith('blob:') || /[\u0000-\u001F\u007F]/.test(rawPage)) {
+      rawPage = '/';
+    }
+    const page = rawPage.slice(0, 200);
+
     // 🕷️ 搜索引擎蜘蛛与自动化爬虫严格隔离门禁 (Spider Isolation Gate)
     // 若识别为搜索引擎爬虫 (Baidu, Google, Bing, Bytespider等)，计入专属蜘蛛爬行流水，严禁计入真实人类的“访问人数 (IP)”、“独立访客 (UV)”与“浏览量 (PV)”
-    const spider = detectSpider(userAgent);
+    const spider = detectSpider(userAgent, clientIp);
     if (spider) {
       if (env && env.ab_test) {
         try {
@@ -150,7 +156,7 @@ export async function onRequestPost(context) {
             icon: spider.icon,
             code: spider.code,
             ip: clientIp,
-            path: rawPage,
+            path: page,
             timestamp: now,
             userAgent: userAgent.slice(0, 150),
           });
@@ -170,11 +176,6 @@ export async function onRequestPost(context) {
 
     const visitorId = String(body.visitorId || `vid_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`).slice(0, 50);
     const token = String(body.sessionToken || '').trim();
-    let rawPage = String(body.page || '/').trim();
-    if (rawPage.startsWith('javascript:') || rawPage.startsWith('data:') || rawPage.startsWith('vbscript:') || rawPage.startsWith('blob:') || /[\u0000-\u001F\u007F]/.test(rawPage)) {
-      rawPage = '/';
-    }
-    const page = rawPage.slice(0, 200);
     const title = String(body.title || '').replace(/[<>"']/g, '').slice(0, 120);
     const referrer = String(body.referrer || request.headers.get('referer') || '').slice(0, 250);
     const reqHost = new URL(request.url).hostname.toLowerCase();

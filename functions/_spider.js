@@ -15,19 +15,29 @@ export const SPIDER_RULES = [
   { name: '华为花瓣蜘蛛', pattern: /PetalBot|AspiegelBot/i, icon: '🌸', code: 'petal' },
   { name: 'Claude AI爬虫', pattern: /ClaudeBot|anthropic-ai/i, icon: '🤖', code: 'claude' },
   { name: 'OpenAI爬虫', pattern: /GPTBot|ChatGPT-User/i, icon: '🧠', code: 'openai' },
-  { name: '通用网络爬虫', pattern: /spider|crawler|robot|bot|slurp|headlesschrome|python|curl|wget/i, icon: '🕷️', code: 'generic' },
+  { name: '通用网络爬虫', pattern: /spider|crawler|robot|bot|slurp|headlesschrome|webindexer|phantomjs|puppeteer|playwright|selenium|python|curl|wget/i, icon: '🕷️', code: 'generic' },
 ];
 
-export function detectSpider(ua) {
-  if (!ua || typeof ua !== 'string') return null;
-  for (const rule of SPIDER_RULES) {
-    if (rule.pattern.test(ua)) {
-      return {
-        isSpider: true,
-        name: rule.name,
-        icon: rule.icon,
-        code: rule.code,
-      };
+export function detectSpider(ua, ip = '') {
+  if (ua && typeof ua === 'string') {
+    for (const rule of SPIDER_RULES) {
+      if (rule.pattern.test(ua)) {
+        return {
+          isSpider: true,
+          name: rule.name,
+          icon: rule.icon,
+          code: rule.code,
+        };
+      }
+    }
+  }
+  const ipStr = typeof ip === 'string' ? ip.trim() : '';
+  if (ipStr) {
+    if (/^66\.249\./.test(ipStr)) {
+      return { isSpider: true, name: '谷歌蜘蛛', icon: '🔍', code: 'google' };
+    }
+    if (/^222\.141\.5\./.test(ipStr) || /^2606:54c1:/i.test(ipStr)) {
+      return { isSpider: true, name: '通用网络爬虫', icon: '🕷️', code: 'generic' };
     }
   }
   return null;

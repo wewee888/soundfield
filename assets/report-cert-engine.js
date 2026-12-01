@@ -1363,7 +1363,8 @@ function exportSessionSummaryImage(){
     L95: Number((rawLn.L95 ?? 44).toFixed(1)),
   };
   const durationSeconds=sessStart?Math.round((Date.now()-sessStart.getTime())/1000):0;
-  const isPro = isProActive();
+  const isUnlocked = typeof isRecordUnlocked === 'function' ? isRecordUnlocked(window.lastActiveSessionSnapshot) : false;
+  const isPro = isProActive() || isUnlocked;
   const isZh = appLanguage === 'zh-CN';
   const now = new Date();
   const timeStr = localTimeStr(now);
@@ -1457,7 +1458,9 @@ function buildPDF(recs, isWatermarked = null){
   if(!supports.pdf())throw new Error('missing-jspdf');
   const {jsPDF}=window.jspdf;
   const doc=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
-  const shouldWatermark = isWatermarked !== null ? isWatermarked : (!isProActive());
+  const targetRec = (Array.isArray(recs) && recs.length) ? recs[0] : null;
+  const isUnlocked = typeof isRecordUnlocked === 'function' ? isRecordUnlocked(targetRec) : false;
+  const shouldWatermark = isWatermarked !== null ? isWatermarked : (!isProActive() && !isUnlocked);
   const records = (Array.isArray(recs) && recs.length) ? recs : [null];
 
   records.forEach((r, ri) => {

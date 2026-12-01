@@ -549,6 +549,9 @@
       </div>
     </div>
 
+    <!-- Celebration / Unlocked Delivery Banner -->
+    <div id="rpmUnlockedBanner" style="display:none;background:linear-gradient(135deg,rgba(42,255,212,0.18),rgba(14,165,233,0.18));border:1px solid rgba(42,255,212,0.4);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;font-weight:700;color:#2AFFD4;align-items:center;gap:8px;"></div>
+
     <!-- Free vs Pro Watermark Toggle Switcher -->
     <div class="pro-cert-toggle-wrap">
       <div class="pro-cert-toggle-tabs" role="tablist">
@@ -2705,6 +2708,16 @@
           <button class="btn b-cyan" id="membershipLookupBtn" onclick="lookupMembership()">Verify Membership</button>
           <button class="btn" id="membershipLogoutBtn" onclick="logoutMembership()">Log Out</button>
         </div>
+        <!-- Order Recovery & Single Pass Status Box -->
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:11.5px;color:var(--text-dim);" id="membershipSinglePassStatus">
+            <span>⚡ 单次存证：</span><span id="membershipSinglePassCount" style="color:#2AFFD4;font-weight:700;">0 条已解锁记录</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input class="setting-input" id="restoreOrderIdInput" type="text" placeholder="输入微信商户单号 (sf_...)" style="width:165px;height:28px;font-size:11px;padding:2px 8px;">
+            <button class="btn b-cyan" type="button" style="height:28px;font-size:11px;padding:0 10px;" onclick="restoreOrderByOrderId(document.getElementById('restoreOrderIdInput')?.value)">找回订单</button>
+          </div>
+        </div>
       </div>
 
       <!-- Active Member VIP Dossier Card (shown only when membership is active) -->
@@ -2888,9 +2901,9 @@
 <script src="/assets/pro-meter.js?v=20261029c" data-cfasync="false"></script>
 <script src="/assets/evidence-utils.js?v=20260823b" data-cfasync="false"></script>
 <script src="/assets/storage-utils.js?v=20260823b" data-cfasync="false"></script>
-<script src="/assets/report-cert-engine.js?v=20261009a" data-cfasync="false"></script>
+<script src="/assets/report-cert-engine.js?v=20261124_v20" data-cfasync="false"></script>
 <script src="/assets/sentry-engine.js?v=20261008" data-cfasync="false"></script>
-<script src="/assets/membership-pricing.js?v=20261116_v19" data-cfasync="false"></script>
+<script src="/assets/membership-pricing.js?v=20261124_v20" data-cfasync="false"></script>
 <script src="/assets/geo-location.js?v=20261008" data-cfasync="false"></script>
 <script>
 /* ══ GLOBALS: define esc() before any other code to prevent ReferenceError ══ */
@@ -5804,6 +5817,116 @@ function getUserTier() {
   return 'free';
 }
 
+function isRecordUnlocked(recordOrId) {
+  if (!recordOrId) return false;
+  if (typeof isProActive === 'function' && isProActive()) return true;
+  
+  if (typeof recordOrId === 'object' && recordOrId.unlocked) return true;
+  
+  const id = typeof recordOrId === 'object' ? (recordOrId.id != null ? String(recordOrId.id) : null) : String(recordOrId);
+  const evId = typeof recordOrId === 'object' ? (recordOrId.evidenceId || null) : null;
+  
+  try {
+    const raw = localStorage.getItem('sf_unlocked_records_v1');
+    if (raw) {
+      const map = JSON.parse(raw);
+      if (map) {
+        if (id && map[id]) return true;
+        if (evId && map[evId]) return true;
+      }
+    }
+  } catch (_) {}
+  
+  return false;
+}
+
+function markRecordUnlocked(recordOrId, orderId = '') {
+  if (!recordOrId) return;
+  const id = typeof recordOrId === 'object' ? recordOrId.id : recordOrId;
+  const evId = typeof recordOrId === 'object' ? recordOrId.evidenceId : null;
+  const now = new Date().toISOString();
+  
+  if (window.DB && Array.isArray(window.DB.records)) {
+    const r = window.DB.records.find(x => (id != null && x.id === id) || (evId && x.evidenceId === evId));
+    if (r) {
+      r.unlocked = true;
+      r.unlockOrderId = orderId;
+      r.unlockedAt = now;
+      if (typeof saveState === 'function') saveState();
+    }
+  }
+  if (window.lastActiveSessionSnapshot) {
+    if ((id != null && window.lastActiveSessionSnapshot.id === id) || (evId && window.lastActiveSessionSnapshot.evidenceId === evId)) {
+      window.lastActiveSessionSnapshot.unlocked = true;
+      window.lastActiveSessionSnapshot.unlockOrderId = orderId;
+      window.lastActiveSessionSnapshot.unlockedAt = now;
+    }
+  }
+  
+  try {
+    const raw = localStorage.getItem('sf_unlocked_records_v1') || '{}';
+    const map = JSON.parse(raw);
+    if (id != null) map[String(id)] = { orderId, unlockedAt: now, evidenceId: evId };
+    if (evId) map[evId] = { orderId, unlockedAt: now, id };
+    localStorage.setItem('sf_unlocked_records_v1', JSON.stringify(map));
+  } catch (_) {}
+
+  try {
+    const singleHistory = JSON.parse(localStorage.getItem('sf_single_unlock_history_v1') || '[]');
+    singleHistory.unshift({ id, evidenceId: evId, orderId, time: now });
+    localStorage.setItem('sf_single_unlock_history_v1', JSON.stringify(singleHistory.slice(0, 50)));
+  } catch (_) {}
+}
+
+function getUnlockedRecordsCount() {
+  let count = 0;
+  if (window.DB && Array.isArray(window.DB.records)) {
+    count = window.DB.records.filter(r => isRecordUnlocked(r)).length;
+  }
+  try {
+    const raw = localStorage.getItem('sf_unlocked_records_v1');
+    if (raw) {
+      const map = JSON.parse(raw);
+      const keys = Object.keys(map || {});
+      count = Math.max(count, Math.ceil(keys.length / 2));
+    }
+  } catch (_) {}
+  return count;
+}
+
+async function restoreOrderByOrderId(orderIdInput) {
+  const isZh = (appLanguage === 'zh-CN');
+  const oid = String(orderIdInput || '').trim();
+  if (!oid) {
+    toast(isZh ? '请输入有效的商户订单号 (如 sf_...)' : 'Please enter a valid order ID', 'warn');
+    return false;
+  }
+  toast(isZh ? '正在查询订单状态…' : 'Querying order status...', 'info');
+  try {
+    const resp = await fetch(`/api/payment/hupijiao-check?order_id=${encodeURIComponent(oid)}`);
+    const data = await resp.json().catch(() => ({}));
+    if (data && data.paid) {
+      if (data.plan && ['pro','yearly','lifetime','team'].includes(data.plan)) {
+        if (typeof handleWeChatPaymentSuccess === 'function') {
+          handleWeChatPaymentSuccess(data.plan, oid);
+        }
+      } else {
+        const targetRec = (window.DB && Array.isArray(window.DB.records) && window.DB.records[0]) || window.lastActiveSessionSnapshot;
+        if (targetRec) markRecordUnlocked(targetRec, oid);
+        if (typeof renderRecs === 'function') renderRecs();
+        toast(isZh ? '✅ 订单已验证！单次报告已成功恢复' : 'Order verified! Report unlocked.', 'ok', 5000);
+      }
+      return true;
+    } else {
+      toast(isZh ? '未查询到已支付记录，请核对单号' : 'Order unpaid or not found', 'warn');
+      return false;
+    }
+  } catch (_) {
+    toast(isZh ? '查询失败，请检查网络后重试' : 'Network error checking order', 'err');
+    return false;
+  }
+}
+
 function syncAutoRecProBadge(){
   const pro=isProActive();
   const lock=document.getElementById('autoRecLockIcon');
@@ -6109,6 +6232,12 @@ function renderMembershipPanel(){
 
   lookupBtns.forEach(btn => { if(btn) btn.disabled=false; });
   logoutBtns.forEach(btn => { if(btn) btn.disabled=!membershipState.email&&!membershipState.active; });
+
+  const spCountEl = document.getElementById('membershipSinglePassCount');
+  if (spCountEl) {
+    const uc = typeof getUnlockedRecordsCount === 'function' ? getUnlockedRecordsCount() : 0;
+    spCountEl.textContent = isZh ? `${uc} 条已解锁记录` : `${uc} unlocked records`;
+  }
 }
 
 async function lookupMembership(){
@@ -6393,6 +6522,19 @@ function closeProUpgradeModal() {
     modal.style.display = 'none';
   }
   document.body.style.overflow = '';
+}
+
+function trackCreemCheckoutIntent(plan, source) {
+  try {
+    const buyerEmail = (document.getElementById('memberEmailInput')?.value || (typeof membershipState !== 'undefined' && membershipState?.email) || '').trim();
+    const payload = JSON.stringify({ plan, email: buyerEmail, source: source || 'soundtest-app' });
+    const url = `${MEMBERSHIP_API_BASE}/create-checkout`;
+    if (navigator.sendBeacon) {
+      const blob = new Blob([payload], { type: 'application/json' });
+      if (navigator.sendBeacon(url, blob)) return;
+    }
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+  } catch (_) {}
 }
 
 function executeProUpgradeCheckout() {
@@ -10271,6 +10413,7 @@ function renderRecs(){
     const kind=mediaKindLabel(r);
     const downloadLabel=mediaDownloadLabel(r);
     const canDownloadNow=!!(r.url||r.blobId);
+    const unlocked=isRecordUnlocked(r);
     const mediaCtl=canDownloadNow
       ?`<button class="btn ${hasTemporaryMediaUrl(r)?'b-amber':'b-cyan'}" style="height:26px;font-size:10px;padding:0 8px" onclick="downloadRecordMedia(${r.id})">${downloadLabel}</button>${hasTemporaryMediaUrl(r)?`<div class="ri-peak">${appLanguage!=='zh-CN'?'Temporary file: save before refreshing.':'临时文件：刷新前请先保存到手机。'}</div>`:''}`
       :r.blobId
@@ -10278,12 +10421,13 @@ function renderRecs(){
         :r.hasVid
           ?`<button class="btn disabled" style="height:26px;font-size:10px;padding:0 8px" disabled title="${appLanguage!=='zh-CN'?'Video for this old record was not persisted':'旧记录的视频未持久保存'}">${appLanguage!=='zh-CN'?'Video unavailable':'视频失效'}</button>`
           :'';
-    return`<div class="ri">
+    return`<div class="ri" style="${unlocked?'border-color:rgba(42,255,212,0.3);box-shadow:0 0 10px rgba(42,255,212,0.06);':''}">
       <div style="flex-shrink:0;text-align:center">
         <div class="ri-db" style="color:${dbCol(r.avgDb)}">${r.avgDb}<small> dB</small></div>
         <div style="display:flex;flex-direction:column;gap:3px;margin-top:5px;align-items:center">
           <span class="badge ${bc}">${lv.l}</span>
           ${r.blobId||r.hasVid?`<span class="badge bv">${kind.badge}</span>`:''}
+          ${unlocked?`<span class="badge" style="background:rgba(42,255,212,.18);color:#2AFFD4;border:1px solid rgba(42,255,212,.38);font-size:8.5px;padding:1px 4px;border-radius:4px;font-weight:700;">★ ${appLanguage==='zh-CN'?'已解锁':'PRO'}</span>`:''}
         </div>
       </div>
       <div class="ri-meta">
@@ -10297,7 +10441,7 @@ function renderRecs(){
       </div>
       <div class="ri-act">
         <button class="btn b-amber" style="height:26px;font-size:10px;padding:0 8px" onclick="shareRecord(${r.id})">${appLanguage!=='zh-CN'?'Share':'分享'}</button>
-        <button class="btn b-cyan" style="height:26px;font-size:10px;padding:0 8px" onclick="exportPDF(${r.id})">PDF</button>
+        <button class="btn ${unlocked?'b-green':'b-cyan'}" style="height:26px;font-size:10px;padding:0 8px;${unlocked?'background:rgba(42,255,212,.18);color:#2AFFD4;border:1px solid rgba(42,255,212,.4);font-weight:700;':''}" onclick="exportPDF(${r.id})">${unlocked?(appLanguage==='zh-CN'?'★ 无水印PDF':'Official PDF'):'PDF'}</button>
         <button class="btn b-indigo" style="height:26px;font-size:10px;padding:0 8px" onclick="openLegalNoticeForRecord(${r.id})">${appLanguage!=='zh-CN'?'Notice':'交涉函'}</button>
         <button class="btn b-cyan" style="height:26px;font-size:10px;padding:0 8px" onclick="exportEvidenceManifest(${r.id})">${appLanguage!=='zh-CN'?'Manifest':'证据清单'}</button>
         ${mediaCtl}
@@ -10856,7 +11000,7 @@ function openLatestReportPreview() {
   openReportPreviewModal([rec], false);
 }
 
-function openReportPreviewModal(recs, isBatch = false) {
+function openReportPreviewModal(recs, isBatch = false, options = {}) {
   const modal = document.getElementById('reportPreviewModal');
   if (!modal) return;
   translateReportPreviewModal();
@@ -10871,7 +11015,35 @@ function openReportPreviewModal(recs, isBatch = false) {
   if (count) count.textContent = String(recs.length);
 
   const isPro = isProActive();
-  toggleCertWatermark(!isPro);
+  const isUnlocked = isPro || (typeof isRecordUnlocked === 'function' && isRecordUnlocked(r0));
+  toggleCertWatermark(!isUnlocked);
+
+  // Unlocked / Celebration banner
+  const bannerEl = document.getElementById('rpmUnlockedBanner');
+  if (bannerEl) {
+    if (options.isJustPaid) {
+      bannerEl.style.display = 'flex';
+      bannerEl.innerHTML = `<span>🎉</span><span>${isZh ? '微信支付成功！已为您解锁官方无水印存证报告与 SHA-256 签名' : 'Payment successful! Official forensic report unlocked without watermark.'}</span>`;
+    } else if (isUnlocked && !isPro) {
+      bannerEl.style.display = 'flex';
+      bannerEl.innerHTML = `<span>★</span><span>${isZh ? '本条测定记录已永久解锁官方正式版 · 随时免密下载无水印报告' : 'This forensic record is permanently unlocked. Clean export available.'}</span>`;
+    } else {
+      bannerEl.style.display = 'none';
+    }
+  }
+
+  const badge = document.getElementById('rpmBadge');
+  if (badge) {
+    if (isUnlocked) {
+      badge.textContent = isZh ? (isPro ? '★ PRO 专业版 (官方无水印)' : '★ 官方正式版 (已解锁 · 无水印)') : '★ Official Pro (No Watermark)';
+      badge.style.background = 'rgba(42,255,212,.15)';
+      badge.style.color = '#2AFFD4';
+    } else {
+      badge.textContent = isZh ? '预览模式 (含防伪水印)' : 'Preview Mode (Watermarked)';
+      badge.style.background = 'rgba(255,181,32,.15)';
+      badge.style.color = 'var(--amber)';
+    }
+  }
 
   const singleBtn = document.getElementById('rpmUnlockSingleBtn');
   const singleBtnText = document.getElementById('rpmUnlockSingleBtnText');
@@ -10893,23 +11065,49 @@ function openReportPreviewModal(recs, isBatch = false) {
   }
   const dlLabels = getDownloadBtnLabels(appLanguage);
   if (dlBtn) {
-    dlBtn.textContent = dlLabels.pdf;
+    dlBtn.textContent = isUnlocked ? (isZh ? '📥 下载无水印 PDF 存证报告' : '📥 Download Clean PDF') : dlLabels.pdf;
   }
+
+  const unlockedCount = typeof getUnlockedRecordsCount === 'function' ? getUnlockedRecordsCount() : 0;
 
   // Pricing & Payment Gateway (Strictly IP-determined)
   if (isChina) {
     if (singleBtn) {
-      singleBtn.style.display = isPro ? 'none' : 'flex';
-      if (singleBtnText) singleBtnText.textContent = isZh ? '⚡ 仅解锁单次报告 ¥3.9 (原价 ¥9.9 · 立省 60%) · 去水印 + 防伪存证ID' : '⚡ Single Pass ¥3.90 (Reg. ¥9.90) · Clean PDF';
-      singleBtn.onclick = () => {
-        closeReportPreviewModal();
-        openWeChatPayModal('single', recs, isBatch);
-      };
+      if (isPro) {
+        singleBtn.style.display = 'none';
+      } else if (isUnlocked) {
+        singleBtn.style.display = 'flex';
+        singleBtn.style.background = 'rgba(42,255,212,.12)';
+        singleBtn.style.borderColor = 'rgba(42,255,212,.35)';
+        if (singleBtnText) singleBtnText.textContent = isZh ? '✅ 本条存证已永久解锁 · 随时免密下载' : '✅ Current Evidence Unlocked';
+        singleBtn.onclick = () => {
+          toast(isZh ? '本条记录已解锁，请点击下方按钮直接下载无水印 PDF 或图片' : 'Report is unlocked. Download below.', 'ok');
+        };
+      } else {
+        singleBtn.style.display = 'flex';
+        singleBtn.style.background = '';
+        singleBtn.style.borderColor = '';
+        if (singleBtnText) {
+          singleBtnText.textContent = (unlockedCount > 0)
+            ? (isZh ? '⚡ 再次解锁本条报告 ¥3.9 (原价 ¥9.9 · 立省 60%) · 去水印 + 防伪存证ID' : '⚡ Unlock Next Report ¥3.90 (Reg. ¥9.90) · Clean PDF')
+            : (isZh ? '⚡ 仅解锁单次报告 ¥3.9 (原价 ¥9.9 · 立省 60%) · 去水印 + 防伪存证ID' : '⚡ Single Pass ¥3.90 (Reg. ¥9.90) · Clean PDF');
+        }
+        singleBtn.onclick = () => {
+          closeReportPreviewModal();
+          openWeChatPayModal('single', recs, isBatch);
+        };
+      }
     }
     if (upBtnText) {
-      upBtnText.textContent = isPro
-        ? (isZh ? '★ 您已是 PRO 专业版用户 · 享有无限次无水印存证导出' : '★ PRO Active · Unlimited Forensic Reports')
-        : (isZh ? '★ 微信特惠 ¥19.9 / 年 (原价 ¥59.9 · 立省 67% · 最推荐) · 365天无限制去水印 + 长期纠纷档案 + 夜间哨兵' : '★ Upgrade PRO Yearly ¥19.90/yr (Reg. ¥59.90 · Best Value) · Unlimited Reports + Dossier + Sentry');
+      if (isPro) {
+        upBtnText.textContent = isZh ? '★ 您已是 PRO 专业版用户 · 享有无限次无水印存证导出' : '★ PRO Active · Unlimited Forensic Reports';
+      } else if (isUnlocked) {
+        upBtnText.textContent = isZh ? '★ 升级 PRO 年卡 ¥19.9 (立省 67% · 最推荐) · 365天无限次去水印 + 夜间哨兵' : '★ Upgrade PRO Yearly ¥19.90/yr (Best Value) · Unlimited Reports';
+      } else if (unlockedCount > 0) {
+        upBtnText.textContent = isZh ? '★ 微信特惠 ¥19.9 / 年 (已有1条解锁 · 推荐升年卡更划算) · 365天无限次去水印 + 夜间哨兵' : '★ Upgrade PRO Yearly ¥19.90/yr · Best Value for Multiple Reports';
+      } else {
+        upBtnText.textContent = isZh ? '★ 微信特惠 ¥19.9 / 年 (原价 ¥59.9 · 立省 67% · 最推荐) · 365天无限制去水印 + 长期纠纷档案 + 夜间哨兵' : '★ Upgrade PRO Yearly ¥19.90/yr (Reg. ¥59.90 · Best Value) · Unlimited Reports + Dossier + Sentry';
+      }
     }
     if (upBtn) {
       upBtn.onclick = () => {
@@ -10956,32 +11154,56 @@ function openReportPreviewModal(recs, isBatch = false) {
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|MicroMessenger/i.test(navigator.userAgent || '')
     || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1 && window.innerWidth <= 820);
     if (singleBtn) {
-      singleBtn.style.display = isPro ? 'none' : 'flex';
-      if (singleBtnText) singleBtnText.textContent = isZh
-        ? '⚡ 仅解锁单次报告 $1.99 (原价 $4.99 · 省 60%) · 去水印 + 数字签名'
-        : '⚡ Unlock Single Report $1.99 (Reg. $4.99 · Save 60%) · Clean PDF & Cryptographic ID';
-      singleBtn.onclick = () => {
-        closeReportPreviewModal();
-        const urls = window.CREEM_CHECKOUT_URLS || (typeof CREEM_CHECKOUT_URLS !== 'undefined' ? CREEM_CHECKOUT_URLS : null);
-        const url = urls ? urls.single : null;
-        if (url) {
-          if (isMobile) window.location.href = url;
-          else {
-            const win = window.open(url, '_blank', 'noopener');
-            if (!win || win.closed || typeof win.closed === 'undefined') window.location.href = url;
-          }
+      if (isPro) {
+        singleBtn.style.display = 'none';
+      } else if (isUnlocked) {
+        singleBtn.style.display = 'flex';
+        singleBtn.style.background = 'rgba(42,255,212,.12)';
+        singleBtn.style.borderColor = 'rgba(42,255,212,.35)';
+        if (singleBtnText) singleBtnText.textContent = isZh ? '✅ 本条存证已永久解锁 · 随时免密下载' : '✅ Current Evidence Unlocked';
+        singleBtn.onclick = () => {
+          toast(isZh ? '本条记录已解锁，请点击下方按钮直接下载无水印 PDF 或图片' : 'Report is unlocked. Download below.', 'ok');
+        };
+      } else {
+        singleBtn.style.display = 'flex';
+        singleBtn.style.background = '';
+        singleBtn.style.borderColor = '';
+        if (singleBtnText) {
+          singleBtnText.textContent = (unlockedCount > 0)
+            ? (isZh ? '⚡ 再次解锁单次报告 $1.99 (原价 $4.99 · 省 60%) · 去水印 + 数字签名' : '⚡ Unlock Next Report $1.99 (Reg. $4.99 · Save 60%) · Clean PDF')
+            : (isZh ? '⚡ 仅解锁单次报告 $1.99 (原价 $4.99 · 省 60%) · 去水印 + 数字签名' : '⚡ Unlock Single Report $1.99 (Reg. $4.99 · Save 60%) · Clean PDF & Cryptographic ID');
         }
-      };
+        singleBtn.onclick = () => {
+          closeReportPreviewModal();
+          trackCreemCheckoutIntent('single', 'report-preview-modal');
+          const urls = window.CREEM_CHECKOUT_URLS || (typeof CREEM_CHECKOUT_URLS !== 'undefined' ? CREEM_CHECKOUT_URLS : null);
+          const url = urls ? urls.single : null;
+          if (url) {
+            if (isMobile) window.location.href = url;
+            else {
+              const win = window.open(url, '_blank', 'noopener');
+              if (!win || win.closed || typeof win.closed === 'undefined') window.location.href = url;
+            }
+          }
+        };
+      }
     }
     if (upBtnText) {
-      upBtnText.textContent = isPro
-        ? (isZh ? '★ 您已拥有 PRO 权限 · 无限次正式报告' : '★ PRO Active · Unlimited Forensic Reports')
-        : (isZh ? '★ 升级 PRO 年度版 $24.99/yr (原价 $59.99 · 最推荐) · 365天全功能' : '★ Upgrade PRO Yearly $24.99/yr (Reg. $59.99 · Best Value) · Unlimited Reports + Dossier + Sentry Mode');
+      if (isPro) {
+        upBtnText.textContent = isZh ? '★ 您已拥有 PRO 权限 · 无限次正式报告' : '★ PRO Active · Unlimited Forensic Reports';
+      } else if (isUnlocked) {
+        upBtnText.textContent = isZh ? '★ 升级 PRO 年度版 $24.99/yr (最推荐) · 365天全功能' : '★ Upgrade PRO Yearly $24.99/yr (Best Value) · Unlimited Reports';
+      } else if (unlockedCount > 0) {
+        upBtnText.textContent = isZh ? '★ 升级 PRO 年度版 $24.99/yr (已有1条解锁 · 升年卡更划算) · 365天全功能' : '★ Upgrade PRO Yearly $24.99/yr · Best Value for Multiple Reports';
+      } else {
+        upBtnText.textContent = isZh ? '★ 升级 PRO 年度版 $24.99/yr (原价 $59.99 · 最推荐) · 365天全功能' : '★ Upgrade PRO Yearly $24.99/yr (Reg. $59.99 · Best Value) · Unlimited Reports + Dossier + Sentry Mode';
+      }
     }
     if (upBtn) {
       upBtn.onclick = () => {
         if (!isPro) {
           closeReportPreviewModal();
+          trackCreemCheckoutIntent('yearly', 'report-preview-modal');
           const urls = window.CREEM_CHECKOUT_URLS || (typeof CREEM_CHECKOUT_URLS !== 'undefined' ? CREEM_CHECKOUT_URLS : null);
           const url = urls ? urls.yearly : null;
           if (url) {
@@ -11011,27 +11233,27 @@ function openReportPreviewModal(recs, isBatch = false) {
       const otherLabel = t('reports.otherPlans', isZh ? '其他方案：' : 'Other options: ');
       wxOptEl.innerHTML = `
         <span style="color:var(--soft);">${esc(otherLabel)}</span>
-        <a href="javascript:void(0)" onclick="closeReportPreviewModal();const u=(window.CREEM_CHECKOUT_URLS||CREEM_CHECKOUT_URLS).monthly;if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){window.location.href=u}else{const w=window.open(u,'_blank','noopener');if(!w||w.closed||typeof w.closed==='undefined'){window.location.href=u}}" style="color:var(--text-dim);text-decoration:underline;">${isZh ? '月度卡 $4.99' : 'Monthly $4.99'} (<del>$9.99</del>)</a>
+        <a href="javascript:void(0)" onclick="closeReportPreviewModal();trackCreemCheckoutIntent('monthly','report-preview-modal');const u=(window.CREEM_CHECKOUT_URLS||CREEM_CHECKOUT_URLS).monthly;if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){window.location.href=u}else{const w=window.open(u,'_blank','noopener');if(!w||w.closed||typeof w.closed==='undefined'){window.location.href=u}}" style="color:var(--text-dim);text-decoration:underline;">${isZh ? '月度卡 $4.99' : 'Monthly $4.99'} (<del>$9.99</del>)</a>
         <span>·</span>
-        <a href="javascript:void(0)" onclick="closeReportPreviewModal();const u=(window.CREEM_CHECKOUT_URLS||CREEM_CHECKOUT_URLS).lifetime;if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){window.location.href=u}else{const w=window.open(u,'_blank','noopener');if(!w||w.closed||typeof w.closed==='undefined'){window.location.href=u}}" style="color:var(--text-dim);text-decoration:underline;">${isZh ? '终身买断 $79.99' : 'Lifetime $79.99'} (<del>$199</del>)</a>
+        <a href="javascript:void(0)" onclick="closeReportPreviewModal();trackCreemCheckoutIntent('lifetime','report-preview-modal');const u=(window.CREEM_CHECKOUT_URLS||CREEM_CHECKOUT_URLS).lifetime;if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){window.location.href=u}else{const w=window.open(u,'_blank','noopener');if(!w||w.closed||typeof w.closed==='undefined'){window.location.href=u}}" style="color:var(--text-dim);text-decoration:underline;">${isZh ? '终身买断 $79.99' : 'Lifetime $79.99'} (<del>$199</del>)</a>
       `;
     }
   }
 
   const freeDlBtn = dlBtn || document.getElementById('rpmDownloadFreeBtn');
   if (freeDlBtn) {
-    freeDlBtn.textContent = dlLabels.pdf;
+    freeDlBtn.textContent = isUnlocked ? (isZh ? '📥 下载无水印 PDF 存证报告' : '📥 Download Clean PDF') : dlLabels.pdf;
     freeDlBtn.onclick = () => {
       queueValueMoment('export');
       closeReportPreviewModal();
       try {
-        const doc = buildPDF(recs, !isPro);
+        const doc = buildPDF(recs, !isUnlocked);
         const filename = isBatch 
-          ? `soundtest.pro-all-${isPro ? 'report' : 'preview'}-${localDateStr(new Date())}.pdf` 
-          : `soundtest.pro-${isPro ? 'report' : 'preview'}-${localDateStr(r0.time ? new Date(r0.time) : new Date())}.pdf`;
+          ? `soundtest.pro-all-${isUnlocked ? 'official-report' : 'preview'}-${localDateStr(new Date())}.pdf` 
+          : `soundtest.pro-${isUnlocked ? 'official-report' : 'preview'}-${localDateStr(r0.time ? new Date(r0.time) : new Date())}.pdf`;
         doc.save(filename);
-        toast(isZh ? (isPro ? '已下载正式无水印存证报告' : '已下载带水印预览版报告') : (isPro ? 'Official report downloaded' : 'Preview report downloaded'), 'info', 4000);
-        trackEvent('pdf_exported', { records: recs.length, batch: isBatch, plan: isPro ? currentPlan : 'free_preview' });
+        toast(isZh ? (isUnlocked ? '已下载正式无水印存证报告' : '已下载带水印预览版报告') : (isUnlocked ? 'Official report downloaded' : 'Preview report downloaded'), 'info', 4000);
+        trackEvent('pdf_exported', { records: recs.length, batch: isBatch, plan: isUnlocked ? (isPro ? currentPlan : 'single_paid') : 'free_preview' });
       } catch (e) {
         toast(t('messages.pdfMissing'), 'err', 5200);
       }
@@ -11040,10 +11262,11 @@ function openReportPreviewModal(recs, isBatch = false) {
 
   const imgDlBtn = document.getElementById('rpmDownloadImageBtn');
   const imgDlBtnText = document.getElementById('rpmDownloadImageBtnText');
+  const pngLabel = isUnlocked ? (isZh ? '🖼️ 下载高清 PNG 存证底稿' : '🖼️ Download Clean PNG') : dlLabels.png;
   if (imgDlBtnText) {
-    imgDlBtnText.textContent = dlLabels.png;
+    imgDlBtnText.textContent = pngLabel;
   } else if (imgDlBtn) {
-    imgDlBtn.textContent = dlLabels.png;
+    imgDlBtn.textContent = pngLabel;
   }
   if (imgDlBtn) {
     imgDlBtn.onclick = () => {
@@ -11051,13 +11274,13 @@ function openReportPreviewModal(recs, isBatch = false) {
       closeReportPreviewModal();
       try {
         const stats = buildStatsFromRecord(r0);
-        const canvas = buildProCertificateCanvas(stats, !isPro);
-        const filename = isPro 
+        const canvas = buildProCertificateCanvas(stats, !isUnlocked);
+        const filename = isUnlocked 
           ? `soundtest.pro-official-certificate-${localDateStr(new Date())}.png`
           : `soundtest.pro-preview-certificate-${localDateStr(new Date())}.png`;
         downloadCanvas(canvas, filename);
-        toast(isZh ? (isPro ? '已下载正式无水印存证底稿' : '已下载带水印预览底稿') : (isPro ? 'Official certificate downloaded' : 'Preview certificate downloaded'), 'info', 4000);
-        trackEvent('image_exported', { records: recs.length, batch: isBatch, plan: isPro ? currentPlan : 'free_preview' });
+        toast(isZh ? (isUnlocked ? '已下载正式无水印存证底稿' : '已下载带水印预览底稿') : (isUnlocked ? 'Official certificate downloaded' : 'Preview certificate downloaded'), 'info', 4000);
+        trackEvent('image_exported', { records: recs.length, batch: isBatch, plan: isUnlocked ? (isPro ? currentPlan : 'single_paid') : 'free_preview' });
       } catch (err) {
         toast('Failed to export certificate image', 'err');
       }
@@ -11364,6 +11587,7 @@ function checkoutSentry(plan) {
   if (isChinaPricingUser()) {
     openWeChatPayModal(plan);
   } else {
+    trackCreemCheckoutIntent(plan, 'sentry-modal');
     const creemKey = plan === 'yearly' ? 'yearly' : (plan === 'lifetime' ? 'lifetime' : (plan === 'single' ? 'single' : 'monthly'));
     const urls = window.CREEM_CHECKOUT_URLS || (typeof CREEM_CHECKOUT_URLS !== 'undefined' ? CREEM_CHECKOUT_URLS : null);
     const url = urls ? urls[creemKey] : null;
@@ -11395,20 +11619,35 @@ function handleWeChatPaymentSuccess(plan, orderId) {
 }
 function exportPDF(id){
   const r=DB.records.find(x=>x.id===id);if(!r)return;
-  if(currentPlan === 'free') {
+  const isUnlocked = isRecordUnlocked(r);
+  if(!isUnlocked && currentPlan === 'free') {
     openReportPreviewModal([r], false);
     return;
   }
-  try{buildPDF([r]).save(`soundtest.pro-${r.time.toISOString().slice(0,10)}.pdf`);trackEvent('pdf_exported',{records:1,batch:false,plan:currentPlan});}
+  try{
+    const shouldWatermark = !isUnlocked;
+    const doc = buildPDF([r], shouldWatermark);
+    const dateStr = (r.time instanceof Date ? r.time : new Date(r.time)).toISOString().slice(0,10);
+    doc.save(`soundtest.pro-${isUnlocked ? 'official' : 'preview'}-${dateStr}.pdf`);
+    toast(appLanguage === 'zh-CN' ? (isUnlocked ? '已下载官方无水印存证报告' : '已下载带水印预览版报告') : (isUnlocked ? 'Official clean report downloaded' : 'Preview report downloaded'), 'info', 4000);
+    trackEvent('pdf_exported',{records:1,batch:false,plan:isUnlocked ? (isProActive() ? currentPlan : 'single_paid') : currentPlan});
+  }
   catch(e){toast(t('messages.pdfMissing'),'err',5200);}
 }
 function exportAllPDF(){
   if(!DB.records.length)return toast(t('messages.noRecords'),'warn');
-  if(currentPlan === 'free') {
+  const allUnlocked = isProActive() || DB.records.every(r => isRecordUnlocked(r));
+  if(!allUnlocked && currentPlan === 'free') {
     openReportPreviewModal([...DB.records].reverse(), true);
     return;
   }
-  try{buildPDF([...DB.records].reverse()).save(`soundtest.pro-all-${new Date().toISOString().slice(0,10)}.pdf`);trackEvent('pdf_exported',{records:DB.records.length,batch:DB.records.length>1,plan:currentPlan});}
+  try{
+    const shouldWatermark = !allUnlocked;
+    const doc = buildPDF([...DB.records].reverse(), shouldWatermark);
+    doc.save(`soundtest.pro-all-${allUnlocked ? 'official' : 'preview'}-${new Date().toISOString().slice(0,10)}.pdf`);
+    toast(appLanguage === 'zh-CN' ? (allUnlocked ? '已导出全量官方无水印存证报告' : '已导出全量预览报告') : (allUnlocked ? 'All official reports downloaded' : 'Preview reports downloaded'), 'info', 4000);
+    trackEvent('pdf_exported',{records:DB.records.length,batch:DB.records.length>1,plan:allUnlocked ? (isProActive() ? currentPlan : 'all_unlocked') : currentPlan});
+  }
   catch(e){toast(t('messages.pdfMissing'),'err',5200);}
 }
 
@@ -11539,15 +11778,16 @@ document.addEventListener('visibilitychange',()=>{
   },{passive:true});
 });
 
-// Auto open WeChat pay modal if query string contains pay param (e.g. ?pay=yearly) or sentry param
+// Auto open plan selection modal if query string contains pay param (never auto-create gateway orders on page load)
 try {
+  const isAutomatedBrowser = typeof navigator !== 'undefined' && Boolean(navigator.webdriver);
   const urlParams = new URLSearchParams(window.location.search);
   const payParam = urlParams.get('pay');
   const sentryParam = urlParams.get('sentry');
-  if (payParam && ['single', 'pro', 'yearly', 'lifetime'].includes(payParam)) {
+  if (!isAutomatedBrowser && payParam && ['single', 'pro', 'yearly', 'lifetime'].includes(payParam)) {
     const triggerPay = () => {
       setTimeout(() => {
-        if (typeof openWeChatPayModal === 'function') openWeChatPayModal(payParam);
+        if (typeof openProUpgradeModal === 'function') openProUpgradeModal(payParam);
       }, 400);
     };
     if (document.readyState === 'loading') {
@@ -11570,6 +11810,41 @@ try {
 } catch (_) {}
 function initAppBookmarkSystem() {}
 function openAppBookmarkModal() {}
+
+// Non-blocking visitor telemetry ping for soundtest.html
+(function scheduleAppVisitTelemetry() {
+  const sendPing = () => {
+    setTimeout(() => {
+      try {
+        let vid = localStorage.getItem('sf_vid') || '';
+        if (!vid) {
+          vid = `vid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+          localStorage.setItem('sf_vid', vid);
+        }
+        let session = null;
+        try { session = JSON.parse(localStorage.getItem('soundtest_session_v1') || 'null'); } catch (_) {}
+        fetch('/api/track-visit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            visitorId: vid,
+            sessionToken: session?.token || '',
+            email: session?.email || '',
+            page: window.location.pathname + window.location.search,
+            title: document.title || '',
+            referrer: document.referrer || '',
+          }),
+          keepalive: true,
+        }).catch(() => {});
+      } catch (_) {}
+    }, 800);
+  };
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', sendPing);
+  } else {
+    sendPing();
+  }
+})();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {

@@ -1578,6 +1578,18 @@
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
 
+    function getConfirmLabel(planObj) {
+      if (!planObj) return '';
+      if (activeGateway === 'wechat') {
+        return isZh
+          ? `🔒 确认方案并${isMobile ? '前往微信支付' : '生成微信收款码'} (${activeGwObj.symbol}${planObj.fee})`
+          : `🔒 Confirm & Pay with WeChat (${activeGwObj.symbol}${planObj.fee})`;
+      }
+      return isZh
+        ? `🔒 确认方案并前往 Creem 支付 (${activeGwObj.symbol}${planObj.fee})`
+        : `🔒 Confirm & Continue to Checkout (${activeGwObj.symbol}${planObj.fee})`;
+    }
+
     function renderModalContent() {
       const activeGwObj = currencyConfigs[activeGateway];
       const plansList = activeGwObj.plans[feature] || activeGwObj.plans.sync;
@@ -1621,8 +1633,17 @@
               </div>
             </div>
 
+            <div class="auth-pay-confirm-wrap" id="authPayConfirmWrap" style="width:100%;">
+              <button type="button" class="${activeGateway === 'wechat' ? 'auth-pay-mobile-btn' : 'auth-pay-creem-btn'}" id="authPayConfirmBtn" style="border:none;cursor:pointer;width:100%;">
+                ${getConfirmLabel(curPlanObj)}
+              </button>
+              <div style="font-size:11.5px;color:rgba(214,232,250,.65);text-align:center;margin-top:6px;">
+                ${isZh ? '点击上方按钮后再创建安全订单，切换套餐不会产生多余订单' : 'Order is created only after you click above; switching plans creates no duplicate orders'}
+              </div>
+            </div>
+
             <!-- Creem Action Container (USD) -->
-            <div class="auth-pay-creem-action" id="authPayCreemAction" style="display:${activeGateway === 'creem' ? 'flex' : 'none'};">
+            <div class="auth-pay-creem-action" id="authPayCreemAction" style="display:none;">
               <a class="auth-pay-creem-btn" id="authPayCreemBtn" href="#" target="_blank" rel="noopener">
                 <span>🚀</span>
                 <span>${isZh ? '前往 Creem 安全收银台支付' : 'Proceed to Creem Secure Checkout'}</span>
@@ -1633,7 +1654,7 @@
               </div>
             </div>
 
-            <div class="auth-pay-qr-wrapper" id="authPayQrWrapper">
+            <div class="auth-pay-qr-wrapper" id="authPayQrWrapper" style="display:none;">
               <img class="auth-pay-qr-img" id="authPayQrImg" alt="${activeGateway === 'creem' ? 'Checkout QR Code' : (isZh ? '微信支付二维码' : 'WeChat Pay QR Code')}" src="" style="display:none;" />
               <div class="auth-pay-qr-loading" id="authPayQrLoading">
                 <div class="auth-pay-spinner"></div>
@@ -1651,7 +1672,7 @@
               </div>
             </div>
 
-            <div class="auth-pay-status-pill" id="authPayStatusPill">
+            <div class="auth-pay-status-pill" id="authPayStatusPill" style="display:none;">
               <span class="auth-pay-dot"></span>
               <span id="authPayStatusText">${isZh ? '等待支付完成中，完成后权益即时生效…' : 'Awaiting payment, auto-activates when done…'}</span>
             </div>
@@ -1669,7 +1690,6 @@
       `;
 
       attachModalEvents();
-      loadPaymentOrder(selectedPlanId);
     }
 
     function attachModalEvents() {
@@ -1678,15 +1698,47 @@
       // Gateway switching is strictly locked to prevent currency and pricing bypass:
       // Overseas IPs are locked to USD (Creem.io), and China IPs to CNY (WeChat Pay).
 
-      // Plan selection buttons
+      // Plan selection buttons: only update previewed price & confirmation button, never auto-create orders
       overlay.querySelectorAll('[data-pay-plan]').forEach(btn => {
         btn.addEventListener('click', () => {
           const nextPlanId = btn.getAttribute('data-pay-plan');
           if (nextPlanId === selectedPlanId) return;
           selectedPlanId = nextPlanId;
+          if (authPayPollTimer) {
+            clearInterval(authPayPollTimer);
+            authPayPollTimer = null;
+          }
           overlay.querySelectorAll('[data-pay-plan]').forEach(b => b.classList.toggle('active', b.getAttribute('data-pay-plan') === selectedPlanId));
-          loadPaymentOrder(selectedPlanId);
+          const activeGwObj = currencyConfigs[activeGateway];
+          const plansList = activeGwObj.plans[feature] || activeGwObj.plans.sync;
+          const nextPlanObj = plansList.find(p => p.id === selectedPlanId) || plansList[0];
+          const amountEl = overlay.querySelector('#authPayAmount');
+          const origEl = overlay.querySelector('#authPayOrig');
+          const confirmBtn = overlay.querySelector('#authPayConfirmBtn');
+          const confirmWrap = overlay.querySelector('#authPayConfirmWrap');
+          const qrWrapper = overlay.querySelector('#authPayQrWrapper');
+          const creemAction = overlay.querySelector('#authPayCreemAction');
+          const mobileAction = overlay.querySelector('#authPayMobileAction');
+          const statusPill = overlay.querySelector('#authPayStatusPill');
+          if (amountEl && nextPlanObj) amountEl.textContent = nextPlanObj.fee;
+          if (origEl && nextPlanObj) origEl.textContent = nextPlanObj.origFee;
+          if (confirmBtn && nextPlanObj) confirmBtn.textContent = getConfirmLabel(nextPlanObj);
+          if (confirmWrap) confirmWrap.style.display = 'block';
+          if (qrWrapper) qrWrapper.style.display = 'none';
+          if (creemAction) creemAction.style.display = 'none';
+          if (mobileAction) mobileAction.style.display = 'none';
+          if (statusPill) statusPill.style.display = 'none';
         });
+      });
+
+      overlay.querySelector('#authPayConfirmBtn')?.addEventListener('click', () => {
+        const confirmWrap = overlay.querySelector('#authPayConfirmWrap');
+        const qrWrapper = overlay.querySelector('#authPayQrWrapper');
+        const statusPill = overlay.querySelector('#authPayStatusPill');
+        if (confirmWrap) confirmWrap.style.display = 'none';
+        if (qrWrapper) qrWrapper.style.display = 'block';
+        if (statusPill) statusPill.style.display = 'flex';
+        loadPaymentOrder(selectedPlanId);
       });
     }
 
@@ -2564,6 +2616,38 @@
         const id = drawer.id.replace('Panel', '');
         closePanel(id);
       });
+    });
+
+    // Track direct Creem.io checkout link clicks on landing / use-case pages
+    document.addEventListener('click', e => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href*="creem.io/payment/"]') : null;
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      let plan = '';
+      if (href.includes('prod_2Xc2ichF1Xk2mmzrhBxyYC')) plan = 'single';
+      else if (href.includes('prod_4jTdMPIau4Pzn1HKHPW9NQ')) plan = 'pro';
+      else if (href.includes('prod_18imyd506sx0xFOcMiqB2c')) plan = 'yearly';
+      else if (href.includes('prod_18nHbuAQNpc4n334rM9hGV')) plan = 'lifetime';
+      if (!plan) return;
+      try {
+        const session = loadSession();
+        const payload = JSON.stringify({
+          plan,
+          email: session?.email || '',
+          source: 'landing:' + window.location.pathname,
+        });
+        const endpoint = '/api/membership/create-checkout';
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: 'application/json' });
+          if (navigator.sendBeacon(endpoint, blob)) return;
+        }
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      } catch (_) {}
     });
   }
 

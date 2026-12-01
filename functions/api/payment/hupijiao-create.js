@@ -1,3 +1,22 @@
+import { detectSpider } from '../../_spider.js';
+
+function isAllowedOrigin(originHeader) {
+  if (!originHeader) return true;
+  try {
+    const hostname = new URL(originHeader).hostname.toLowerCase();
+    return (
+      hostname === 'soundtest.pro' ||
+      hostname === 'www.soundtest.pro' ||
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname.endsWith('.soundtest.pro') ||
+      hostname.endsWith('.soundtest-pro.pages.dev')
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
 // Universal MD5 helper for Cloudflare Workers / Node.js
 export async function md5(message) {
   try {
@@ -36,6 +55,26 @@ function json(data, status = 200) {
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
+    const userAgent = request.headers.get('user-agent') || '';
+    const clientIp =
+      request.headers.get('cf-connecting-ip') ||
+      request.headers.get('x-real-ip') ||
+      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      '';
+
+    if (detectSpider(userAgent, clientIp)) {
+      return json({
+        ok: false,
+        error: 'bot_blocked',
+        message: 'Automated requests are not permitted to create payment orders.',
+      }, 403);
+    }
+
+    const originHeader = request.headers.get('origin');
+    if (originHeader && !isAllowedOrigin(originHeader)) {
+      return json({ ok: false, error: 'invalid_origin', message: 'Forbidden origin.' }, 403);
+    }
+
     const body = await request.json().catch(() => ({}));
     const plan = String(body.plan || 'single').toLowerCase();
     const cfg = PLAN_CONFIGS[plan] || PLAN_CONFIGS.single;
@@ -58,6 +97,21 @@ export async function onRequestPost(context) {
         currency: 'USD',
         country,
       }, 403);
+    }
+
+    if (!isLocalhost && env.ab_test && clientIp) {
+      try {
+        const rlKey = `rl:wx_create:${clientIp}`;
+        const curCount = parseInt((await env.ab_test.get(rlKey).catch(() => '0')) || '0', 10) || 0;
+        if (curCount >= 6) {
+          return json({
+            ok: false,
+            error: 'rate_limited',
+            message: '创建订单过于频繁，请稍后再试',
+          }, 429);
+        }
+        await env.ab_test.put(rlKey, String(curCount + 1), { expirationTtl: 600 });
+      } catch (_) {}
     }
 
     const appid = String(env.HUPIJIAO_APPID || '').trim();

@@ -431,6 +431,15 @@ async function openWeChatPayModal(plan = 'single', pendingRecs = null, isBatch =
     const urls = window.CREEM_CHECKOUT_URLS || CREEM_CHECKOUT_URLS;
     const creemUrl = urls ? urls[creemKey] : null;
     if (creemUrl) {
+      try {
+        const buyerEmail = (document.getElementById('memberEmailInput')?.value || (typeof membershipState !== 'undefined' && membershipState?.email) || '').trim();
+        fetch('/api/membership/create-checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan: creemKey, email: buyerEmail, source: 'wechat-overseas-fallback' }),
+          keepalive: true,
+        }).catch(() => {});
+      } catch (_) {}
       const isMobile = isMobileClient();
       if (isMobile) {
         window.location.href = creemUrl;
@@ -445,6 +454,13 @@ async function openWeChatPayModal(plan = 'single', pendingRecs = null, isBatch =
   }
 
   currentPendingExport = pendingRecs ? { recs: pendingRecs, isBatch } : null;
+  try {
+    const targetRec = (pendingRecs && pendingRecs[0]) || (window.DB && Array.isArray(window.DB.records) && window.DB.records[0]) || window.lastActiveSessionSnapshot || null;
+    if (targetRec) {
+      if (targetRec.id != null) localStorage.setItem('sf_pending_single_record_id', String(targetRec.id));
+      if (targetRec.evidenceId) localStorage.setItem('sf_pending_single_evidence_id', String(targetRec.evidenceId));
+    }
+  } catch (_) {}
   const modal = document.getElementById('wxPayModal');
   if (!modal) return;
 
@@ -634,18 +650,53 @@ function handleWeChatPaymentSuccess(plan, orderId) {
   closeWeChatPayModal();
 
   if (plan === 'single') {
+    // 1. Resolve target record
+    let targetRec = (currentPendingExport && currentPendingExport.recs && currentPendingExport.recs[0]) || null;
+    if (!targetRec) {
+      const pendingId = localStorage.getItem('sf_pending_single_record_id');
+      const pendingEvId = localStorage.getItem('sf_pending_single_evidence_id');
+      if (window.DB && Array.isArray(window.DB.records)) {
+        targetRec = window.DB.records.find(r => (pendingId && String(r.id) === String(pendingId)) || (pendingEvId && r.evidenceId === pendingEvId)) || window.DB.records[0];
+      }
+    }
+    if (!targetRec && window.lastActiveSessionSnapshot) {
+      targetRec = window.lastActiveSessionSnapshot;
+    }
+
+    // 2. Mark unlocked and persist
+    if (targetRec && typeof markRecordUnlocked === 'function') {
+      markRecordUnlocked(targetRec, orderId);
+    }
+    localStorage.removeItem('sf_pending_single_record_id');
+    localStorage.removeItem('sf_pending_single_evidence_id');
+
+    // 3. Update UI states
+    if (typeof renderRecs === 'function') renderRecs();
+    if (typeof renderPlanStatus === 'function') renderPlanStatus();
+    if (typeof renderMembershipPanel === 'function') renderMembershipPanel();
+
     toast('🎉 微信支付成功！已解锁本次官方无水印报告', 'info', 5000);
-    if (currentPendingExport && currentPendingExport.recs) {
+
+    // 4. Open clean unwatermarked delivery view
+    const exportRecs = targetRec ? [targetRec] : (currentPendingExport?.recs || (window.DB?.records?.[0] ? [window.DB.records[0]] : []));
+    if (exportRecs.length && typeof openReportPreviewModal === 'function') {
+      openReportPreviewModal(exportRecs, currentPendingExport?.isBatch || false, { isJustPaid: true, orderId });
+    }
+
+    // 5. Auto download clean PDF
+    if (exportRecs.length && typeof buildPDF === 'function') {
       try {
-        const doc = buildPDF(currentPendingExport.recs, false);
-        const r0 = currentPendingExport.recs[0] || {};
-        const filename = currentPendingExport.isBatch
+        const doc = buildPDF(exportRecs, false);
+        const r0 = exportRecs[0] || {};
+        const filename = (currentPendingExport && currentPendingExport.isBatch)
           ? `soundtest.pro-official-${localDateStr(new Date())}.pdf`
           : `soundtest.pro-${localDateStr(r0.time ? new Date(r0.time) : new Date())}.pdf`;
         doc.save(filename);
-        trackEvent('pdf_exported', { records: currentPendingExport.recs.length, plan: 'single_paid' });
+        if (typeof trackEvent === 'function') {
+          trackEvent('pdf_exported', { records: exportRecs.length, plan: 'single_paid' });
+        }
       } catch (e) {
-        toast('PDF 下载出错，请刷新重试', 'err');
+        toast('PDF 下载出错，请在下方点击重新下载', 'err');
       }
     }
   } else {
@@ -719,7 +770,7 @@ if (typeof window !== 'undefined') {
           const data = await resp.json().catch(() => ({}));
           if (data && data.paid) {
             if (typeof handleWeChatPaymentSuccess === 'function') {
-              handleWeChatPaymentSuccess(data.plan || 'pro', orderId);
+              handleWeChatPaymentSuccess(data.plan || 'single', orderId);
             }
             const cleanUrl = new URL(window.location.href);
             cleanUrl.searchParams.delete('wx_return');

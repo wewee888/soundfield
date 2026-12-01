@@ -27,7 +27,7 @@ test('WeChat Pay (Hupijiao) strict mobile vs PC parameter, loading skeleton, and
   assert.ok(soundtestHtml.includes('id="wxPayLoadingWrap"'), 'soundtest.html includes loading skeleton to eliminate broken image flash');
   assert.ok(soundtestHtml.includes('id="wxQrcodeWrap" style="display:none;"'), 'soundtest.html hides QR wrapper by default to prevent broken image placeholder');
   assert.ok(soundtestHtml.includes('id="wxCopyPayUrlBtn"'), 'soundtest.html includes copy payment URL button');
-  assert.ok(soundtestHtml.includes('/assets/membership-pricing.js?v=20261109_v17') || soundtestHtml.includes('/assets/membership-pricing.js?v=20261109_v18') || soundtestHtml.includes('/assets/membership-pricing.js?v=20261116_v19'), 'soundtest.html uses versioned cache-busting script tag');
+  assert.ok(soundtestHtml.includes('/assets/membership-pricing.js?v=20261109_v17') || soundtestHtml.includes('/assets/membership-pricing.js?v=20261109_v18') || soundtestHtml.includes('/assets/membership-pricing.js?v=20261116_v19') || soundtestHtml.includes('/assets/membership-pricing.js?v=20261124_v20'), 'soundtest.html uses versioned cache-busting script tag');
 
   // 3. Verify caching and Service Worker defense against stale mobile assets
   assert.ok(headers.includes('/assets/membership-pricing.js\n  Cache-Control: public, max-age=0, must-revalidate, no-transform') ||
