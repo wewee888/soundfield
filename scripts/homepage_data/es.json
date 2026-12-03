@@ -1,0 +1,84 @@
+{
+  "lang": "es",
+  "feat": {
+    "lead": "Diseñado para personas preocupadas por el ruido que necesitan una forma serena y objetiva de documentar los hechos antes de hablar con el propietario, el administrador o un asesor.",
+    "p": [
+      "Medición acústica precisa: niveles en vivo <strong>dB / dBA</strong>, pico, promedio, <strong>LAeq</strong> y percentiles L5/L10/L50/L90/L95 — todo calculado localmente en su dispositivo.",
+      "Grabe el ruido junto con su forma de onda y espectro de frecuencias para conservar una documentación completa. El gráfico y las marcas horarias se guardan en local.",
+      "Registre automáticamente fecha, hora y ubicación GPS cuando conceda permiso: los metadatos de contexto esenciales antes de consultar con vecinos o autoridades.",
+      "Genere informes estructurados en <strong>PDF</strong>, <strong>CSV</strong> y <strong>JSON</strong>: plantillas claras de documentación civil listas para mediación y seguimiento."
+    ]
+  },
+  "chip": {
+    "badge": "Elija un escenario",
+    "h3": "Un toque y el grabador carga la plantilla adecuada."
+  },
+  "pricing": {
+    "yearly_btn": "Facturación Anual",
+    "yearly_badge": "Ahorra $35 · ~$2.08/mes 🔥",
+    "monthly_btn": "Facturación Mensual",
+    "free_pill": "Versión Gratuita",
+    "free_name": "Medición Web Inmediata",
+    "free_hint": "Medición acústica de referencia rápida frente a normas IEC y umbrales ambientales",
+    "free_li": [
+      "Sonómetro en tiempo real (ponderación A/C)",
+      "Grabación de audio y vista de forma de onda",
+      "Sellado automático de hora y ubicación GPS",
+      "Informe previo con marca de agua (solo referencia personal)",
+      "Almacenamiento temporal en caché local del navegador"
+    ],
+    "free_cta": "Probar Medidor Gratis",
+    "pro_pop": "★ Más Popular · Listo para Disputas",
+    "pro_pill": "Versión Pro Premium",
+    "pro_name": "Guardián Pro de Evidencias",
+    "pro_yr_tag": "Ahorra $35.00 (~$2.08/mes)",
+    "pro_mo_tag": "50% DTO",
+    "pro_yr_hint": "365 días de vigilancia automatizada · Alivia el monitoreo manual nocturno",
+    "pro_mo_hint": "Ideal para disputas puntuales, obras temporales o revisiones de alquiler",
+    "pro_li": [
+      "<strong>Ilimitados</strong> <strong>informes PDF civiles</strong> sin marca de agua (con huella SHA-256)",
+      "🌙 <strong>Modo Centinela Nocturno</strong>: Graba automáticamente al superar el umbral",
+      "📊 <strong>Dossier Multidía de Molestias</strong>: Gráficas agregadas de tendencia de 30 días",
+      "⚖️ <strong>Plantillas de Aviso Formal</strong>: Formatos estandarizados de reclamación",
+      "💾 <strong>Archivo Local Completo</strong>: Retención segura con exportación JSON, CSV y PDF"
+    ],
+    "pro_yr_cta": "Obtener Pro Anual · $24.99",
+    "pro_mo_cta": "Obtener Pro Mensual · $4.99",
+    "single_q": "¿Solo necesita un informe?",
+    "single_cta": "Desbloquear Informe Único $1.99 →",
+    "signin": "¿Ya tiene cuenta? Iniciar sesión",
+    "lt_pill": "Licencia Vitalicia",
+    "lt_name": "Acceso Perpetuo Completo",
+    "lt_tag": "Ahorra $119 · 60% DTO",
+    "lt_hint": "Pago único · Tranquilidad permanente para inquilinos y propietarios",
+    "lt_li": [
+      "<strong>Licencia permanente</strong> sin cuotas de suscripción recurrentes",
+      "Incluye Modo Centinela, generación de dossiers y todas las plantillas",
+      "Almacenamiento local de evidencias y exportación completa JSON/CSV",
+      "Soporte prioritario y todas las futuras mejoras acústicas incluidas",
+      "Listo en cualquier momento ante molestias vecinales, de alquiler o locales"
+    ],
+    "lt_cta": "Acceso Vitalicio · $79.99"
+  },
+  "updates": {
+    "h2": "Desarrollado en abierto, con historial transparente de mejoras.",
+    "lead": "Cada cambio publicado aparece en el registro de versiones: SEO, rutas por idioma, cadena de evidencia, almacenamiento local y gestión de cuenta.",
+    "cards": [
+      {
+        "badge": "Marca · SEO",
+        "h3": "Lanzamiento de marca y SEO SOUNDTEST.PRO",
+        "p": "URLs canónicas, rutas multilingües hreflang, sitemap, robots, manifiesto y datos estructurados unificados bajo soundtest.pro."
+      },
+      {
+        "badge": "Internacionalización",
+        "h3": "Idioma adaptado al sistema o elección",
+        "p": "El sitio sugiere automáticamente el idioma del navegador y guarda localmente la preferencia del usuario en su dispositivo."
+      },
+      {
+        "badge": "Flujo de evidencia",
+        "h3": "Refuerzo de integridad en evidencias",
+        "p": "Seguimiento continuo de IDs de evidencia, hashes SHA-256, ponderaciones, percentiles, captura fotográfica y almacenamiento."
+      }
+    ]
+  }
+}

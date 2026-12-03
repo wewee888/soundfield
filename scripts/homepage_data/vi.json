@@ -1,0 +1,84 @@
+{
+  "lang": "vi",
+  "feat": {
+    "lead": "Được thiết kế cho những người đang mệt mỏi vì tiếng ồn, cần một cách bình tĩnh và khách quan để lưu lại sự thật trước khi làm việc với chủ nhà, ban quản lý hoặc tư vấn pháp lý.",
+    "p": [
+      "Đo âm thanh chính xác: hiển thị trực tiếp <strong>dB / dBA</strong>, đỉnh, trung bình, <strong>LAeq</strong> và các phân vị L5/L10/L50/L90/L95 — tính toán hoàn toàn cục bộ trên thiết bị.",
+      "Ghi âm kèm dạng sóng và phổ tần số để lưu trữ hồ sơ đầy đủ ngay trên máy. Biểu đồ và dấu thời gian luôn nằm tại thiết bị của bạn.",
+      "Tự động ghi ngày, giờ và tọa độ GPS khi bạn cho phép — thông tin bối cảnh cần thiết trước khi trao đổi với hàng xóm hoặc cơ quan địa phương.",
+      "Xuất báo cáo có cấu trúc dạng <strong>PDF</strong>, <strong>CSV</strong> và <strong>JSON</strong> — mẫu tài liệu dân sự rõ ràng sẵn sàng cho hòa giải."
+    ]
+  },
+  "chip": {
+    "badge": "Chọn tình huống",
+    "h3": "Một chạm để trình ghi âm tải sẵn đúng mẫu cho tình huống của bạn."
+  },
+  "pricing": {
+    "yearly_btn": "Thanh toán Năm",
+    "yearly_badge": "Tiết kiệm $35 · ~$2.08/tháng 🔥",
+    "monthly_btn": "Thanh toán Tháng",
+    "free_pill": "Bản Miễn Phí",
+    "free_name": "Kiểm Tra Web Nhanh",
+    "free_hint": "Đo tham chiếu độ ồn nhanh đối chiếu chuẩn IEC và ngưỡng môi trường",
+    "free_li": [
+      "Máy đo decibel thời gian thực (trọng số A/C)",
+      "Ghi âm trực tiếp và xem dạng sóng",
+      "Đóng dấu thời gian và vị trí GPS tự động",
+      "Báo cáo xem trước có hình mờ (tham khảo cá nhân)",
+      "Lưu tạm trong bộ nhớ cục bộ của trình duyệt"
+    ],
+    "free_cta": "Dùng Thử Miễn Phí",
+    "pro_pop": "★ Phổ Biến Nhất · Sẵn Sàng Hòa Giải",
+    "pro_pill": "Bản Pro Cao Cấp",
+    "pro_name": "Pro Bảo Vệ Chứng Cứ",
+    "pro_yr_tag": "Tiết kiệm $35.00 (~$2.08/tháng)",
+    "pro_mo_tag": "GIẢM 50%",
+    "pro_yr_hint": "365 ngày giám sát tự động · Giảm gánh nặng thức đêm canh đo",
+    "pro_mo_hint": "Phù hợp tranh chấp ngắn hạn, công trình tạm thời hoặc kiểm tra phòng trọ",
+    "pro_li": [
+      "<strong>Không giới hạn</strong> <strong>báo cáo PDF dân sự</strong> sạch (kèm mã SHA-256)",
+      "🌙 <strong>Chế Độ Giám Sát Đêm</strong>: Tự ghi âm khi tiếng ồn vượt ngưỡng",
+      "📊 <strong>Hồ Sơ Nhiều Ngày</strong>: Biểu đồ xu hướng tổng hợp 30 ngày",
+      "⚖️ <strong>Mẫu Đơn Phản Ánh Chuẩn</strong>: Bố cục trình bày khiếu nại rõ ràng",
+      "💾 <strong>Lưu Trữ Cục Bộ Đầy Đủ</strong>: Xuất trọn bộ JSON, CSV và PDF"
+    ],
+    "pro_yr_cta": "Chọn Pro Năm · $24.99",
+    "pro_mo_cta": "Chọn Pro Tháng · $4.99",
+    "single_q": "Chỉ cần xuất 1 báo cáo?",
+    "single_cta": "Mở Khóa Báo Cáo Lẻ $1.99 →",
+    "signin": "Đã có tài khoản? Đăng nhập",
+    "lt_pill": "Giấy Phép Trọn Đời",
+    "lt_name": "Truy Cập Vĩnh Viễn",
+    "lt_tag": "Tiết kiệm $119 · GIẢM 60%",
+    "lt_hint": "Thanh toán một lần · An tâm lâu dài cho người thuê và chủ nhà",
+    "lt_li": [
+      "<strong>Sở hữu vĩnh viễn</strong> không phát sinh phí gia hạn định kỳ",
+      "Bao gồm Giám sát đêm, hồ sơ nhiều ngày và toàn bộ mẫu",
+      "Lưu trữ bằng chứng cục bộ và xuất đầy đủ JSON/CSV/PDF",
+      "Hỗ trợ ưu tiên và mọi bản cập nhật âm học trong tương lai",
+      "Sẵn sàng bất cứ khi nào gặp phiền nhiễu hàng xóm hoặc thuê nhà"
+    ],
+    "lt_cta": "Mua Trọn Đời · $79.99"
+  },
+  "updates": {
+    "h2": "Phát triển công khai với nhật ký thay đổi minh bạch.",
+    "lead": "Mọi cải tiến phát hành đều được ghi trong nhật ký cập nhật — SEO, định tuyến ngôn ngữ, quy trình chứng cứ, lưu trữ và tài khoản.",
+    "cards": [
+      {
+        "badge": "Thương hiệu · SEO",
+        "h3": "Ra mắt thương hiệu & nền tảng SEO SOUNDTEST.PRO",
+        "p": "Chuẩn hóa URL chính tắc, đường dẫn đa ngôn ngữ hreflang, sitemap, robots.txt, manifest và dữ liệu có cấu trúc về soundtest.pro."
+      },
+      {
+        "badge": "Đa ngôn ngữ",
+        "h3": "Ngôn ngữ theo hệ thống hoặc lựa chọn riêng",
+        "p": "Trang web gợi ý ngôn ngữ từ trình duyệt và lưu lựa chọn cục bộ ngay trên thiết bị của người dùng."
+      },
+      {
+        "badge": "Quy trình chứng cứ",
+        "h3": "Gia cố quy trình ghi nhận âm học",
+        "p": "Liên tục hoàn thiện mã chứng cứ, băm SHA-256, bộ lọc trọng số, phân vị thống kê và chụp ảnh đóng dấu HUD."
+      }
+    ]
+  }
+}

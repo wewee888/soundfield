@@ -305,7 +305,7 @@
       <div class="section-header reveal">
         <span class="eyebrow">4つのコア機能</span>
         <h2>測定・録音・タイムスタンプ・書き出し — 静かなワークフロー。</h2>
-        <p class="lead">Built for people who arrive anxious about noise and need a calm, professional way to lock the facts before they speak with a landlord, manager, or adviser.</p>
+        <p class="lead">騒音に悩まされ不安を抱える方が、管理会社や貸主・相談窓口へ伝える前に落ち着いた手順で客観的な事実を記録できるよう設計されています。</p>
       </div>
       <div class="feature-grid-22">
         <div class="card reveal">
@@ -313,28 +313,28 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
           </span>
           <h3>リアルタイム分貝計</h3>
-          <p>Accurate sound level detection: live <strong>dB / dBA</strong>, peak, average, <strong>LAeq</strong>, and L5/L10/L50/L90/L95 percentile summaries — all computed locally on your device.</p>
+          <p>高精度な音響レベル計測：リアルタイムの <strong>dB / dBA</strong>、ピーク値、平均値、<strong>LAeq</strong>、L5/L10/L50/L90/L95 パーセンタイル統計をすべて端末内でローカル演算します。</p>
         </div>
         <div class="card reveal">
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-6 3 14 3-10 2 6 2-4 4 0"/></svg>
           </span>
           <h3>音声・波形録音</h3>
-          <p>Record noise with waveform and spectrum context to keep complete, local sound documentation. Waveform, spectrum chart, and timestamps stay with the file.</p>
+          <p>波形と周波数スペクトラムを添えて録音し、完全なローカル騒音記録を保持。波形チャートやタイムスタンプも端末外へ送信されません。</p>
         </div>
         <div class="card reveal">
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
           </span>
           <h3>自動タイム＆位置スタンプ</h3>
-          <p>Automatically record date, time, and geographic location when permission is granted — the metadata you need to make a complaint hold up under scrutiny.</p>
+          <p>許可された場合のみ日時と GPS 位置情報を自動記録 — 管理会社や相談窓口への提示前に必要な客観的メタデータを揃えます。</p>
         </div>
         <div class="card reveal">
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
           </span>
           <h3>証拠レポート書き出し</h3>
-          <p>Generate structured <strong>PDF</strong>, <strong>CSV</strong>, and <strong>JSON</strong> reports — clear civilian documentation templates ready for property management, HOA mediation, or legal consultation.</p>
+          <p>整理された <strong>PDF</strong>・<strong>CSV</strong>・<strong>JSON</strong> レポートを出力 — 協議や記録整理にすぐ使える明快なテンプレートを備えています。</p>
         </div>
       </div>
     </section>
@@ -346,8 +346,8 @@
       </div>
       <div class="split-asym">
         <div class="chip-cluster reveal">
-          <div class="card-badge">Pick a scenario</div>
-          <h3 style="margin-top:6px">One tap, the recorder loads the right template.</h3>
+          <div class="card-badge">シーンを選ぶ</div>
+          <h3 style="margin-top:6px">ワンタップで最適な計測テンプレートを即座に読み込みます。</h3>
           <div class="chip-floats">
             <a class="chip-float" href="/use-cases/ja/neighbor-noise-evidence.html"><span class="emoji" aria-hidden="true">🏢</span>隣人・マンション騒音</a>
             <a class="chip-float" href="/use-cases/ja/construction-noise-monitoring.html"><span class="emoji" aria-hidden="true">🚧</span>建設・リフォーム騒音</a>
@@ -453,108 +453,83 @@
         <span>初期公開特別キャンペーン：現在早期特別割引価格にてご提供中。キャンペーン終了後は通常価格（単回 4.99ドル / 月額 9.99ドル / 年額 59.99ドル / 永久買切 199ドル）に戻ります。今すぐ特別価格で権利を確保！</span>
       </div>
 
+            <div class="billing-toggle-wrap reveal">
+        <div class="billing-toggle" role="radiogroup" aria-label="Billing cycle selection">
+          <button type="button" class="billing-toggle-btn active" data-billing="yearly" role="radio" aria-checked="true" onclick="setPricingBillingCycle('yearly')">
+            <span>年額プラン</span>
+            <span class="billing-discount-badge">$35 お得 · 約 $2.08/月 🔥</span>
+          </button>
+          <button type="button" class="billing-toggle-btn" data-billing="monthly" role="radio" aria-checked="false" onclick="setPricingBillingCycle('monthly')">
+            <span>月額プラン</span>
+          </button>
+        </div>
+      </div>
+
       <p class="pricing-trust-note">Creem による安全な決済 · ご購入前に<a href="/ja/refund.html">返金ポリシー</a>および<a href="/ja/terms.html">利用規約</a>をご確認ください。</p>
 
-      <div class="pricing-row">
-        <!-- Free Tier -->
+      <div class="pricing-row pricing-three-cards">
         <div class="price-card reveal">
-          <span class="price-pill">無料体験版</span>
-          <span class="price-name">Web測定ツール</span>
+          <span class="price-pill">無料プラン</span>
+          <span class="price-name">ブラウザ簡易チェック</span>
           <div class="price-tag">$0</div>
-          <div class="price-compare-hint">音響規格（IEC基準）に基づくリアルタイム測定と騒音基準値の照合</div>
+          <div class="price-compare-hint">IEC 規格・環境騒音基準を参考にしたスピーディな基本レベル確認</div>
           <ul class="check-list">
-            <li>リアルタイム高精度騒音計（A/C特性）</li>
-            <li>音声録音＆リアルタイム周波数スペクトル波形</li>
-            <li>GPS位置情報および正確なタイムスタンプ自動記録</li>
-            <li>個人参考用ウォーターマーク入りプレビュー出力</li>
-            <li>データはブラウザローカル内のみに安全一時保持</li>
+            <li>リアルタイム騒音計（A/C 周波数特性）</li>
+            <li>ライブ録音と波形グラフ表示</li>
+            <li>日時・GPS 位置情報の自動スタンプ</li>
+            <li>透かし入りプレビュー出力（個人確認用）</li>
+            <li>ブラウザ内のローカルキャッシュへ一時保存</li>
           </ul>
-          <a class="button" href="/soundtest.html?lang=ja">無料測定を開始</a>
+          <a class="button" href="/soundtest.html?lang=ja">無料で測定を試す</a>
         </div>
 
-        <!-- Single Official Report -->
-        <div class="price-card single-report reveal">
-          <div class="price-card-img" style="border-radius:8px;overflow:hidden;margin:0 0 10px;max-height:100px;">
-            <img src="/assets/images/forensic_report_preview.webp" alt="Official forensic PDF vs watermarked preview comparison" loading="lazy" style="width:100%;height:100px;object-fit:cover;object-position:center top;display:block;">
+        <div class="price-card pro reveal">
+          <span class="price-badge-popular">★ 一番人気 · 相談・記録向け</span>
+          <span class="price-pill">Pro プレミアム版</span>
+          <span class="price-name">Pro 証拠記録ガード</span>
+          <div class="price-tag billing-period-yearly">
+            <del class="price-del">$59.99</del>$24.99<small style="font-size:13px;color:var(--soft);">/yr</small>
+            <span class="price-discount-tag" style="background:rgba(44,240,193,0.2);color:#2cf0c1;border-color:rgba(44,240,193,0.5);">$35.00 お得（約 $2.08/月）</span>
           </div>
-          <span class="price-pill">単回正式レポート</span>
-          <span class="price-name">改ざん防止証拠PDF</span>
-          <div class="price-tag">
-            <del class="price-del">$4.99</del>$1.99
-            <span class="price-discount-tag">60% OFF</span>
-          </div>
-          <div class="price-compare-hint">1回買い切り · 「音量を故意に上げた」という相手方の言い逃れを完全排除</div>
-          <ul class="check-list">
-            <li>透かしのない正式な<strong>詳細な民事相談用PDF記録レポート</strong> 1件出力</li>
-            <li><strong>SHA-256 電子署名ハッシュ</strong>＆GPS位置情報刻印</li>
-            <li>公的音響統計指標（LAeq・L10・L90・ピーク値）完全収録</li>
-            <li>現場写真＋緯度経度付き証拠シート添付</li>
-            <li>管理会社・大家・警察相談・調停申立に直ちに利用可能</li>
-          </ul>
-          <a class="button" href="https://www.creem.io/payment/prod_2Xc2ichF1Xk2mmzrhBxyYC" target="_blank" rel="noopener">単回レポートをアンロック · $1.99</a>
-        </div>
-
-        <!-- Pro Monthly -->
-        <div class="price-card monthly reveal">
-          <span class="price-pill">Pro マンスリー</span>
-          <span class="price-name">Pro 月間権利プラン</span>
-          <div class="price-tag">
-            <del class="price-del">$9.99</del>$4.99<small style="font-size:13px;color:var(--soft);">/月</small>
+          <div class="price-tag billing-period-monthly" style="display:none;">
+            <del class="price-del">$9.99</del>$4.99<small style="font-size:13px;color:var(--soft);">/mo</small>
             <span class="price-discount-tag" style="background:rgba(124,155,255,0.2);color:#7c9bff;border-color:rgba(124,155,255,0.4);">50% OFF</span>
           </div>
-          <div class="price-compare-hint">短期賃貸中のトラブル、突発的な解体・リフォーム工事対策に最適</div>
+          <div class="price-compare-hint billing-period-yearly">365 日間の自動監視対応 · 深夜の手動監視の負担を軽減</div>
+          <div class="price-compare-hint billing-period-monthly" style="display:none;">短期トラブル、一時的な工事騒音、賃貸入居時の確認に最適</div>
           <ul class="check-list">
-            <li><strong>30日間無制限</strong>で正式証拠PDFレポートを出力可能</li>
-            <li>🌙 <strong>夜間ノイズ見張り番モード</strong>：基準値超過時に自動記録</li>
-            <li>📊 <strong>連続騒音被害鑑定ファイル</strong>：30日間の推移グラフ集計</li>
-            <li>⚖️ <strong>苦情申入・法的通知書テンプレート</strong>：迅速な書面作成</li>
-            <li>☁️ <strong>暗号化クラウド同期</strong>：端末変更やデータ消去時も証拠を保護</li>
+            <li><strong>無制限</strong>の透かしなし <strong>A4 PDF レポート</strong>（SHA-256 指紋付き）</li>
+            <li>🌙 <strong>夜間監視モード</strong>：しきい値超過時に自動で騒音を録音</li>
+            <li>📊 <strong>複数日トレンド集計</strong>：30 日間の推移と超過傾向を可視化</li>
+            <li>⚖️ <strong>定型相談テンプレート</strong>：管理会社・窓口向けの標準記録書式</li>
+            <li>💾 <strong>完全ローカル保存</strong>：JSON / CSV / PDF の全形式エクスポート</li>
           </ul>
-          <a class="button" href="https://www.creem.io/payment/prod_4jTdMPIau4Pzn1HKHPW9NQ" target="_blank" rel="noopener" style="border-color:rgba(124,155,255,0.45);background:linear-gradient(135deg,rgba(124,155,255,0.2),rgba(255,255,255,0.04));color:#a5b4fc;font-weight:750;">月額Proに加入 · $4.99</a>
+          <a class="button primary billing-period-yearly" href="https://www.creem.io/payment/prod_18imyd506sx0xFOcMiqB2c" target="_blank" rel="noopener">Pro 年額プランへ · $24.99</a>
+          <a class="button primary billing-period-monthly" href="https://www.creem.io/payment/prod_4jTdMPIau4Pzn1HKHPW9NQ" target="_blank" rel="noopener" style="display:none;border-color:rgba(124,155,255,0.45);background:linear-gradient(135deg,rgba(124,155,255,0.2),rgba(255,255,255,0.04));color:#a5b4fc;font-weight:750;">Pro 月額プランへ · $4.99</a>
+          <div class="single-report-link-bar">
+            <span>1 件だけレポートが必要ですか？</span>
+            <a class="single-link" href="https://www.creem.io/payment/prod_2Xc2ichF1Xk2mmzrhBxyYC" target="_blank" rel="noopener">単発レポート解除 $1.99 →</a>
+          </div>
+          <a class="button-link" href="/ja/auth.html" style="margin-top:6px;font-size:12px;">すでにアカウントをお持ちですか？ログイン</a>
         </div>
 
-        <!-- Pro Yearly (Recommended) -->
-        <div class="price-card pro reveal">
-          <div class="price-card-img" style="border-radius:8px;overflow:hidden;margin:0 0 10px;max-height:100px;">
-            <img src="/assets/images/sentry_night_monitor.webp" alt="Overnight Sentry Mode illustration" loading="lazy" style="width:100%;height:100px;object-fit:cover;object-position:center 40%;display:block;">
-          </div>
-          <span class="price-badge-popular">★ 最も選ばれている人気プラン · 月あたり約2.08ドル</span>
-          <span class="price-pill">Pro 年間プレミアム</span>
-          <span class="price-name">長期紛争対策ファイル</span>
-          <div class="price-tag">
-            <del class="price-del">$59.99</del>$24.99<small style="font-size:13px;color:var(--soft);">/年</small>
-            <span class="price-discount-tag" style="background:rgba(44,240,193,0.2);color:#2cf0c1;border-color:rgba(44,240,193,0.5);">35ドルお得</span>
-          </div>
-          <div class="price-compare-hint">365日間の自動監視体制 · 手動での見張りや記録ストレスから完全解放</div>
-          <ul class="check-list">
-            <li><strong>365日間無制限</strong>で公式証拠PDFレポートを出力可能</li>
-            <li>🌙 <strong>夜間ノイズ見張り番モード</strong>：深夜の断続的騒音を逃さず自動記録</li>
-            <li>📊 <strong>連続騒音被害鑑定ファイル</strong>：月単位の騒音推移と頻度マップ</li>
-            <li>⚖️ <strong>苦情申入・法的通知書テンプレート</strong>：交渉書面を網羅</li>
-            <li>☁️ <strong>暗号化クラウド同期</strong>：複数端末同期＆長期証拠バックアップ</li>
-          </ul>
-          <a class="button primary" href="https://www.creem.io/payment/prod_18imyd506sx0xFOcMiqB2c" target="_blank" rel="noopener">年間Proパスを入手 · $24.99</a>
-          <a class="button-link" href="/ja/auth.html" style="margin-top:6px;font-size:12px;">アカウントをお持ちですか？ ログイン</a>
-        </div>
-
-        <!-- Lifetime License -->
         <div class="price-card lifetime reveal">
-          <span class="price-pill">永久ライセンス</span>
-          <span class="price-name">買い切り無制限版</span>
+          <span class="price-pill">買い切りライセンス</span>
+          <span class="price-name">永久フルアクセス</span>
           <div class="price-tag">
             <del class="price-del">$199.00</del>$79.99
-            <span class="price-discount-tag">60% OFF</span>
+            <span class="price-discount-tag">$119 お得 · 60% OFF</span>
           </div>
-          <div class="price-compare-hint">1回のお支払いで永久利用 · 更新料やサブスク課金は一切不要</div>
+          <div class="price-compare-hint">1 回限りのお支払い · 入居者・オーナーの継続的な備えに</div>
           <ul class="check-list">
-            <li><strong>永久利用ライセンス</strong>：継続的な課金リスクなし</li>
-            <li>見張り番モード、被害ファイル、法的書面テンプレートを全網羅</li>
-            <li>マルチデバイス同期＆無制限クラウド証拠保管</li>
-            <li>優先サポート＆今後のすべての高度機能アップデートを永久無料提供</li>
-            <li>近隣トラブル、賃貸更新、住環境防衛に生涯備えられます</li>
+            <li><strong>買い切り永久ライセンス</strong>（月額更新・追加課金なし）</li>
+            <li>夜間監視モード・複数日集計・全テンプレートを含むフル機能</li>
+            <li>ローカル証拠保存と JSON / CSV / PDF フル出力</li>
+            <li>優先サポートおよび今後のアップデートをすべて永続提供</li>
+            <li>賃貸・近隣・店舗騒音トラブルにいつでも即応可能</li>
           </ul>
-          <a class="button" href="https://www.creem.io/payment/prod_18nHbuAQNpc4n334rM9hGV" target="_blank" rel="noopener" style="border-color:rgba(245,158,11,0.5);background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(255,255,255,0.04));color:#fbbf24;font-weight:800;">永久ライセンスを購入 · $79.99</a>
-          <a class="button-link" href="/ja/auth.html" style="margin-top:6px;font-size:12px;">アカウントをお持ちですか？ ログイン</a>
+          <a class="button" href="https://www.creem.io/payment/prod_18nHbuAQNpc4n334rM9hGV" target="_blank" rel="noopener" style="border-color:rgba(245,158,11,0.5);background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(255,255,255,0.04));color:#fbbf24;font-weight:800;">永久版を入手 · $79.99</a>
+          <a class="button-link" href="/ja/auth.html" style="margin-top:6px;font-size:12px;">すでにアカウントをお持ちですか？ログイン</a>
         </div>
       </div>
 
@@ -683,24 +658,24 @@
     <section class="section" id="updates">
       <div class="section-header reveal">
         <span class="eyebrow">最新の更新</span>
-        <h2>Built in public, with a clear product record.</h2>
-        <p class="lead">Every shipped change shows up in the changelog — SEO, language routing, evidence pipeline, storage health, and account hooks.</p>
+        <h2>開発履歴を公開し、改善内容を透明に記録しています。</h2>
+        <p class="lead">すべてのアップデートは更新履歴に反映されます — SEO、多言語ルーティング、証拠出力パイプライン、ローカル保存とアカウント機能。</p>
       </div>
       <div class="grid">
         <a class="card reveal" href="/ja/changelog.html">
-          <div class="card-badge">Brand · SEO</div>
-          <h3>SOUNDTEST.PRO brand and SEO launch</h3>
-          <p>Canonical URLs, hreflang language paths, sitemap, robots, manifest, and structured data now align to soundtest.pro.</p>
+          <div class="card-badge">ブランド · SEO</div>
+          <h3>SOUNDTEST.PRO ブランド & SEO 基盤整備</h3>
+          <p>正規 URL、hreflang 多言語パス、サイトマップ、robots.txt、マニフェスト、構造化データを soundtest.pro に統合。</p>
         </a>
         <a class="card reveal" href="/ja/changelog.html">
-          <div class="card-badge">Internationalization</div>
-          <h3>言語 follows system or choice</h3>
-          <p>The site recommends a language from browser settings and saves the user selection locally on the device.</p>
+          <div class="card-badge">多言語対応</div>
+          <h3>端末環境または手動選択に連動する言語切替</h3>
+          <p>ブラウザ設定に応じた言語案内と、端末内での選択保存に対応し、各言語ページを快適に利用できます。</p>
         </a>
         <a class="card reveal" href="/ja/changelog.html">
-          <div class="card-badge">Evidence workflow</div>
-          <h3>Evidence workflow hardening</h3>
-          <p>Evidence IDs, hashing, weighting, percentile metrics, photo capture, and storage health improvements are tracked.</p>
+          <div class="card-badge">証拠ワークフロー</div>
+          <h3>証拠記録パイプラインの堅牢化</h3>
+          <p>証拠 ID、SHA-256 ハッシュ、重み付け計算、パーセンタイル指標、HUD 写真記録を継続改善しています。</p>
         </a>
       </div>
     </section>

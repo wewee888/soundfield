@@ -1,0 +1,84 @@
+{
+  "lang": "de",
+  "feat": {
+    "lead": "Entwickelt für lärmgeplagte Menschen, die einen ruhigen und sachlichen Weg suchen, Fakten festzuhalten, bevor sie mit Vermieter, Hausverwaltung oder Berater sprechen.",
+    "p": [
+      "Präzise Schallpegelmessung: Live-Werte in <strong>dB / dBA</strong>, Spitzenwert, Durchschnitt, <strong>LAeq</strong> und Perzentile L5/L10/L50/L90/L95 — vollständig lokal auf Ihrem Gerät berechnet.",
+      "Zeichnen Sie Lärm zusammen mit Wellenform und Frequenzspektrum auf. Diagramme und Zeitstempel bleiben vollständig lokal in Ihrer Dokumentation.",
+      "Erfassen Sie Datum, Uhrzeit und GPS-Standort automatisch nach Freigabe — die wichtigsten Kontextdaten vor Gesprächen mit Nachbarn oder Behörden.",
+      "Erzeugen Sie strukturierte <strong>PDF</strong>-, <strong>CSV</strong>- und <strong>JSON</strong>-Berichte als übersichtliche private Protokollvorlagen für Schlichtungen."
+    ]
+  },
+  "chip": {
+    "badge": "Szenario wählen",
+    "h3": "Ein Tipp genügt – der Rekorder lädt sofort die passende Vorlage."
+  },
+  "pricing": {
+    "yearly_btn": "Jährliche Zahlung",
+    "yearly_badge": "35 $ sparen · ~2,08 $/Monat 🔥",
+    "monthly_btn": "Monatliche Zahlung",
+    "free_pill": "Kostenlose Version",
+    "free_name": "Sofortiger Web-Check",
+    "free_hint": "Schnelle Basismessung zum Abgleich mit IEC-Normen und Umgebungsgrenzwerten",
+    "free_li": [
+      "Echtzeit-Dezibelmesser (A/C-Bewertung)",
+      "Live-Tonaufnahme & Wellenform-Ansicht",
+      "Automatischer Zeit- und GPS-Standortstempel",
+      "Vorschaubericht mit Wasserzeichen (nur privat)",
+      "Temporäre Speicherung im lokalen Browser-Cache"
+    ],
+    "free_cta": "Web-Messer Gratis Testen",
+    "pro_pop": "★ Beliebteste Wahl · Schlichtungsbereit",
+    "pro_pill": "Pro Premium-Version",
+    "pro_name": "Pro Lärmschutz-Wächter",
+    "pro_yr_tag": "35,00 $ sparen (~2,08 $/Monat)",
+    "pro_mo_tag": "50% RABATT",
+    "pro_yr_hint": "365 Tage automatisierte Überwachung · Entlastet bei Nachtmessungen",
+    "pro_mo_hint": "Ideal für kurzfristige Fälle, Baustellenlärm oder Wohnungsabnahmen",
+    "pro_li": [
+      "<strong>Unbegrenzte</strong> <strong>private PDF-Berichte</strong> ohne Wasserzeichen (mit SHA-256)",
+      "🌙 <strong>Nachtwächter-Modus</strong>: Automatische Aufnahme bei Grenzwert-Überschreitung",
+      "📊 <strong>Mehrtages-Lärmdossier</strong>: Aggregierte 30-Tage-Verlaufskurven",
+      "⚖️ <strong>Formelle Beschwerde-Vorlagen</strong>: Strukturierte Musterschreiben",
+      "💾 <strong>Komplettes Lokal-Archiv</strong>: Sichere Ablage mit JSON-, CSV- & PDF-Export"
+    ],
+    "pro_yr_cta": "Pro Jährlich wählen · $24.99",
+    "pro_mo_cta": "Pro Monatlich wählen · $4.99",
+    "single_q": "Nur einen Bericht nötig?",
+    "single_cta": "Einzelbericht freischalten $1.99 →",
+    "signin": "Bereits ein Konto? Anmelden",
+    "lt_pill": "Lifetime-Lizenz",
+    "lt_name": "Dauerhafter Vollzugang",
+    "lt_tag": "119 $ sparen · 60% RABATT",
+    "lt_hint": "Einmalzahlung · Dauerhafte Sicherheit für Mieter & Eigentümer",
+    "lt_li": [
+      "<strong>Dauerhafte Lizenz</strong> ohne wiederkehrende Abogebühren",
+      "Inklusive Nachtwächter-Modus, Dossier-Export und aller Vorlagen",
+      "Lokale Beweissicherung und vollständiger JSON/CSV-Export",
+      "Prioritäts-Support und alle künftigen Akustik-Updates inklusive",
+      "Jederzeit einsatzbereit bei Miet-, Nachbarschafts- oder Gewerbelärm"
+    ],
+    "lt_cta": "Lifetime-Zugang sichern · $79.99"
+  },
+  "updates": {
+    "h2": "Transparent entwickelt – mit klar dokumentierter Produkthistorie.",
+    "lead": "Jede Änderung erscheint im Änderungsprotokoll: SEO, Sprachrouting, Beweis-Pipeline, lokaler Speicher und Kontofunktionen.",
+    "cards": [
+      {
+        "badge": "Marke · SEO",
+        "h3": "Marken- und SEO-Start von SOUNDTEST.PRO",
+        "p": "Kanonische URLs, hreflang-Sprachpfade, Sitemap, robots, Manifest und strukturierte Daten auf soundtest.pro vereinheitlicht."
+      },
+      {
+        "badge": "Internationalisierung",
+        "h3": "Sprache folgt System oder eigener Wahl",
+        "p": "Die Website erkennt die Browsersprache als Empfehlung und speichert die Nutzerwahl lokal auf dem Gerät."
+      },
+      {
+        "badge": "Beweis-Workflow",
+        "h3": "Härtung der Dokumentations-Pipeline",
+        "p": "Laufende Verbesserungen bei Beweis-IDs, SHA-256-Hashes, Bewertungsfiltern, Perzentilen und Foto-Erfassung."
+      }
+    ]
+  }
+}
