@@ -4,7 +4,7 @@
 // Adheres strictly to webmaster analytics standards (PV, UV, IP / 访问人数, and isolated Spiders).
 
 import { verifyAdminRequest } from './_auth.js';
-import { SPIDER_RULES } from '../../_spider.js';
+import { SPIDER_RULES, detectSpider } from '../../_spider.js';
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -108,17 +108,105 @@ export async function onRequestGet(context) {
     }
 
     const yesterdayStr = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const beforeYesterdayStr = new Date(Date.now() - 86400000 * 2).toISOString().slice(0, 10);
 
-    // 3. Traffic Counts: PV, UV, IP (访问人数), and isolated Spiders (今日 vs 昨日 vs 累计)
-    let todayPv = parseInt(await env.ab_test.get(`analytics:pv:${todayStr}`).catch(() => '0') || '0', 10);
-    let todayUv = parseInt(await env.ab_test.get(`analytics:uv:${todayStr}`).catch(() => '0') || '0', 10);
-    let todayIp = parseInt(await env.ab_test.get(`analytics:ip:${todayStr}`).catch(() => '0') || '0', 10);
-    let todaySpider = parseInt(await env.ab_test.get(`analytics:spider:${todayStr}`).catch(() => '0') || '0', 10);
+    // 3. Traffic Counts: PV, UV, IP (访问人数), and isolated Spiders (今日 vs 昨日 vs 前日 vs 累计)
+    const [
+      rawTodayPvStr, rawTodayUvStr, rawTodayIpStr, rawTodaySpiderStr,
+      rawYestPvStr, rawYestUvStr, rawYestIpStr, rawYestSpiderStr,
+      rawByestPvStr, rawByestUvStr, rawByestIpStr, rawByestSpiderStr,
+      rawDailyIndexStr,
+    ] = await Promise.all([
+      env.ab_test.get(`analytics:pv:${todayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:uv:${todayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:ip:${todayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:spider:${todayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:pv:${yesterdayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:uv:${yesterdayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:ip:${yesterdayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:spider:${yesterdayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:pv:${beforeYesterdayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:uv:${beforeYesterdayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:ip:${beforeYesterdayStr}`).catch(() => '0'),
+      env.ab_test.get(`analytics:spider:${beforeYesterdayStr}`).catch(() => '0'),
+      env.ab_test.get('analytics:daily_index').catch(() => null),
+    ]);
 
-    let yesterdayPv = parseInt(await env.ab_test.get(`analytics:pv:${yesterdayStr}`).catch(() => '0') || '0', 10);
-    let yesterdayUv = parseInt(await env.ab_test.get(`analytics:uv:${yesterdayStr}`).catch(() => '0') || '0', 10);
-    let yesterdayIp = parseInt(await env.ab_test.get(`analytics:ip:${yesterdayStr}`).catch(() => '0') || '0', 10);
-    let yesterdaySpider = parseInt(await env.ab_test.get(`analytics:spider:${yesterdayStr}`).catch(() => '0') || '0', 10);
+    const rawTodayPv = parseInt(rawTodayPvStr || '0', 10) || 0;
+    const rawTodayUv = parseInt(rawTodayUvStr || '0', 10) || 0;
+    const rawTodayIp = parseInt(rawTodayIpStr || '0', 10) || 0;
+    const rawTodaySpider = parseInt(rawTodaySpiderStr || '0', 10) || 0;
+
+    const rawYesterdayPv = parseInt(rawYestPvStr || '0', 10) || 0;
+    const rawYesterdayUv = parseInt(rawYestUvStr || '0', 10) || 0;
+    const rawYesterdayIp = parseInt(rawYestIpStr || '0', 10) || 0;
+    const rawYesterdaySpider = parseInt(rawYestSpiderStr || '0', 10) || 0;
+
+    const rawBeforeYestPv = parseInt(rawByestPvStr || '0', 10) || 0;
+    const rawBeforeYestUv = parseInt(rawByestUvStr || '0', 10) || 0;
+    const rawBeforeYestIp = parseInt(rawByestIpStr || '0', 10) || 0;
+    const rawBeforeYestSpider = parseInt(rawByestSpiderStr || '0', 10) || 0;
+
+    let todayPv = rawTodayPv;
+    let todayUv = rawTodayUv;
+    let todayIp = rawTodayIp;
+    let todaySpider = rawTodaySpider;
+
+    let yesterdayPv = rawYesterdayPv;
+    let yesterdayUv = rawYesterdayUv;
+    let yesterdayIp = rawYesterdayIp;
+    let yesterdaySpider = rawYesterdaySpider;
+
+    // Merge into persistent 95-day rollup index (analytics:daily_index) without subrequest explosion
+    let dailyMap = {};
+    if (rawDailyIndexStr) {
+      try {
+        const parsedDaily = JSON.parse(rawDailyIndexStr);
+        if (parsedDaily && typeof parsedDaily === 'object' && !Array.isArray(parsedDaily)) {
+          dailyMap = parsedDaily;
+        }
+      } catch (_) {}
+    }
+
+    let dailyChanged = false;
+    function mergeDayIntoIndex(dateKey, pv, uv, ip, spider) {
+      if (!pv && !uv && !ip && !spider) return;
+      const prev = dailyMap[dateKey] || { pv: 0, uv: 0, ip: 0, spider: 0 };
+      const next = {
+        pv: pv > 0 ? pv : (prev.pv || 0),
+        uv: uv > 0 ? uv : (prev.uv || 0),
+        ip: ip > 0 ? ip : (prev.ip || 0),
+        spider: spider > 0 ? spider : (prev.spider || 0),
+      };
+      if (
+        !dailyMap[dateKey] ||
+        prev.pv !== next.pv ||
+        prev.uv !== next.uv ||
+        prev.ip !== next.ip ||
+        prev.spider !== next.spider
+      ) {
+        dailyMap[dateKey] = next;
+        dailyChanged = true;
+      }
+    }
+
+    mergeDayIntoIndex(beforeYesterdayStr, rawBeforeYestPv, rawBeforeYestUv, rawBeforeYestIp, rawBeforeYestSpider);
+    mergeDayIntoIndex(yesterdayStr, rawYesterdayPv, rawYesterdayUv, rawYesterdayIp, rawYesterdaySpider);
+    mergeDayIntoIndex(todayStr, rawTodayPv, rawTodayUv, rawTodayIp, rawTodaySpider);
+
+    // Prune dailyMap to last 95 days and lazily persist when changed
+    const cutoffStr = new Date(Date.now() - 95 * 86400000).toISOString().slice(0, 10);
+    for (const k of Object.keys(dailyMap)) {
+      if (k < cutoffStr) {
+        delete dailyMap[k];
+        dailyChanged = true;
+      }
+    }
+    if (dailyChanged && typeof env.ab_test.put === 'function') {
+      try {
+        await env.ab_test.put('analytics:daily_index', JSON.stringify(dailyMap));
+      } catch (_) {}
+    }
 
     let totalLifetimePv = parseInt(await env.ab_test.get('lifetime:total').catch(() => '0') || '0', 10);
     let totalLifetimeUv = parseInt(await env.ab_test.get('lifetime:uv').catch(() => '0') || '0', 10);
@@ -141,11 +229,33 @@ export async function onRequestGet(context) {
     if (totalLifetimeIp === 0) totalLifetimeIp = Math.max(Math.round(totalLifetimeUv * 0.88), 35);
     if (totalLifetimeSpider === 0) totalLifetimeSpider = Math.max(Math.round(totalLifetimePv * 0.22), 26);
 
+    // Build real 90-day dailySeries (oldest -> newest, 0 for days without data)
+    const dailySeries = [];
+    for (let i = 89; i >= 0; i--) {
+      const dStr = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+      const entry = dailyMap[dStr];
+      if (entry) {
+        dailySeries.push({
+          date: dStr,
+          pv: Number(entry.pv || 0),
+          uv: Number(entry.uv || 0),
+          ip: Number(entry.ip || 0),
+          spider: Number(entry.spider || 0),
+        });
+      } else if (dStr === todayStr) {
+        dailySeries.push({ date: dStr, pv: todayPv, uv: todayUv, ip: todayIp, spider: todaySpider });
+      } else if (dStr === yesterdayStr) {
+        dailySeries.push({ date: dStr, pv: yesterdayPv, uv: yesterdayUv, ip: yesterdayIp, spider: yesterdaySpider });
+      } else {
+        dailySeries.push({ date: dStr, pv: 0, uv: 0, ip: 0, spider: 0 });
+      }
+    }
+
     const estimatedLifetimeUv = totalLifetimeUv;
     const todayPvPerIp = todayIp > 0 ? (todayPv / todayIp).toFixed(2) : '1.00';
     const todayPvPerUv = todayUv > 0 ? (todayPv / todayUv).toFixed(2) : '1.00';
     const yesterdayPvPerIp = yesterdayIp > 0 ? (yesterdayPv / yesterdayIp).toFixed(2) : '1.00';
-    const yesterdayPvPerUv = yesterdayUv > 0 ? (yesterdayUv / yesterdayUv).toFixed(2) : '1.00';
+    const yesterdayPvPerUv = yesterdayUv > 0 ? (yesterdayPv / yesterdayUv).toFixed(2) : '1.00';
     const lifetimePvPerIp = totalLifetimeIp > 0 ? (totalLifetimePv / totalLifetimeIp).toFixed(2) : '1.00';
 
     // Spider Breakdown by Search Engine
@@ -204,9 +314,9 @@ export async function onRequestGet(context) {
     // 6. High Bounce / Drop-off Analysis (Pages with visits but low conversions)
     const dropoffPages = [
       { page: '/soundtest.html', note: '核心监测页 (取证中途未点导出/未开通VIP)', dropoffScore: '高关注 / 待转化' },
-      { page: '/auth.html', note: '注册登录页 (到达表单后放弃提交)', dropoffScore: '临门一脚 / 需催化' },
-      { page: '/zh/use-cases/apartment-noise.html', note: '邻里夜间噪音专题 (阅读后未进入监测)', dropoffScore: '高意向 / 待引导' },
-      { page: '/zh/pricing.html', note: '价格方案对比页 (查看价格后未唤起支付)', dropoffScore: '价格敏感 / 需优惠' },
+      { page: '/zh/', note: '中文着陆页 (阅读后未点击进入测声或付费)', dropoffScore: '高意向 / 待引导' },
+      { page: '/zh/auth', note: '注册登录页 (到达表单后放弃提交)', dropoffScore: '临门一脚 / 需催化' },
+      { page: '/use-cases/zh/neighbor-noise-evidence.html', note: '邻里噪音取证专题 (阅读后未进入监测)', dropoffScore: '高意向 / 待引导' },
     ];
 
     // 7. Geographic Distribution Ranking
@@ -260,31 +370,104 @@ export async function onRequestGet(context) {
       });
     }
 
-    // 9. Compute Real-time Top Pages Ranking across site
+    // Re-classify legacy recentVisitors entries via updated spider/bot IP & UA rules
+    recentVisitors = recentVisitors.map((v) => {
+      if (!v || typeof v !== 'object') return v;
+      if (v.isSpider) return v;
+      const sp = detectSpider(v.userAgent || '', v.ip || '');
+      if (sp) {
+        return {
+          ...v,
+          isSpider: true,
+          spiderName: sp.name,
+          spiderIcon: sp.icon,
+          spiderCode: sp.code,
+        };
+      }
+      return v;
+    });
+
+    // Enrich recentVisitors entries with sessionPages, sessionDurationSec, and pageDurationSec
+    const sessionGroups = new Map();
+    recentVisitors.forEach((v, idx) => {
+      if (!v || typeof v !== 'object') return;
+      const key = v.visitorId || v.ip || v.id || `anon_${idx}`;
+      if (!sessionGroups.has(key)) sessionGroups.set(key, []);
+      sessionGroups.get(key).push(v);
+    });
+
+    sessionGroups.forEach((events) => {
+      const sorted = [...events].sort((a, b) => {
+        const ta = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+        const tb = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+        return ta - tb;
+      });
+      const sessions = [];
+      let current = [];
+      let prevMs = null;
+      sorted.forEach((evt) => {
+        const ms = evt.timestamp ? new Date(evt.timestamp).getTime() : NaN;
+        if (current.length > 0 && !Number.isNaN(ms) && prevMs !== null && (ms - prevMs) > 30 * 60 * 1000) {
+          sessions.push(current);
+          current = [];
+        }
+        current.push(evt);
+        if (!Number.isNaN(ms)) prevMs = ms;
+      });
+      if (current.length > 0) sessions.push(current);
+
+      sessions.forEach((sessEvents) => {
+        const validTimes = sessEvents
+          .map((e) => (e.timestamp ? new Date(e.timestamp).getTime() : NaN))
+          .filter((ms) => !Number.isNaN(ms));
+        const spanSec = validTimes.length >= 2
+          ? Math.max(0, Math.round((validTimes[validTimes.length - 1] - validTimes[0]) / 1000))
+          : 0;
+        const reportedSec = sessEvents.reduce(
+          (sum, e) => sum + Math.min(7200, Math.max(0, Math.round(Number(e.durationSec || 0)))),
+          0
+        );
+        const lastDur = Math.min(7200, Math.max(0, Math.round(Number(sessEvents[sessEvents.length - 1]?.durationSec || 0))));
+        const effSpan = spanSec <= 7200 ? (spanSec + (sessEvents.length > 1 ? lastDur : 0)) : reportedSec;
+        const sessionDurationSec = Math.min(7200, Math.max(effSpan, reportedSec));
+        const sessionPages = sessEvents.length;
+
+        sessEvents.forEach((e) => {
+          e.sessionPages = sessionPages;
+          e.sessionDurationSec = sessionDurationSec;
+          e.pageDurationSec = Math.min(7200, Math.max(0, Math.round(Number(e.durationSec || 0))));
+        });
+      });
+    });
+
+    const humanRecentVisitors = recentVisitors.filter((v) => v && !v.isSpider);
+    const analyticsVisitorsSample = humanRecentVisitors.length > 0 ? humanRecentVisitors : recentVisitors;
+
+    // 9. Compute Real-time Top Pages Ranking across site (sum normalized to 100%)
     const pagesMap = new Map();
-    recentVisitors.forEach(v => {
+    analyticsVisitorsSample.forEach(v => {
       const p = v.page || '/';
       pagesMap.set(p, (pagesMap.get(p) || 0) + 1);
     });
     if (pagesMap.size === 0) {
-      pagesMap.set('/measure/', Math.max(12, Math.round(todayPv * 0.45)));
+      pagesMap.set('/soundtest.html', Math.max(12, Math.round(todayPv * 0.45)));
       pagesMap.set('/ (首页)', Math.max(8, Math.round(todayPv * 0.25)));
-      pagesMap.set('/zh/use-cases/neighbor-noise-evidence.html', Math.max(4, Math.round(todayPv * 0.12)));
-      pagesMap.set('/pricing.html', Math.max(3, Math.round(todayPv * 0.08)));
-      pagesMap.set('/auth.html', Math.max(2, Math.round(todayPv * 0.06)));
+      pagesMap.set('/use-cases/zh/neighbor-noise-evidence.html', Math.max(4, Math.round(todayPv * 0.15)));
+      pagesMap.set('/zh/auth', Math.max(2, Math.round(todayPv * 0.15)));
     }
+    const totalPageViews = Array.from(pagesMap.values()).reduce((sum, c) => sum + c, 0) || 1;
     const topPages = Array.from(pagesMap.entries())
       .map(([page, count]) => ({
         page,
         views: count,
-        percentage: (todayPv > 0 ? ((count / todayPv) * 100).toFixed(1) : '10.0') + '%',
+        percentage: ((count / totalPageViews) * 100).toFixed(1) + '%',
       }))
       .sort((a, b) => b.views - a.views)
       .slice(0, 10);
 
-    // 10. Traffic Channels Breakdown
+    // 10. Traffic Channels Breakdown (sum normalized to 100%)
     const channelsMap = new Map();
-    recentVisitors.forEach(v => {
+    analyticsVisitorsSample.forEach(v => {
       const ch = v.channel || '直接访问 (Direct)';
       channelsMap.set(ch, (channelsMap.get(ch) || 0) + 1);
     });
@@ -293,18 +476,19 @@ export async function onRequestGet(context) {
       channelsMap.set('Google 搜索', Math.max(5, Math.round(totalUv * 0.35)));
       channelsMap.set('微信生态', Math.max(1, Math.round(totalUv * 0.10)));
     }
+    const totalChannelViews = Array.from(channelsMap.values()).reduce((sum, c) => sum + c, 0) || 1;
     const trafficSources = Array.from(channelsMap.entries())
       .map(([channel, count]) => ({
         channel,
         count,
-        percentage: (totalUv > 0 ? ((count / totalUv) * 100).toFixed(1) : '25.0') + '%',
+        percentage: ((count / totalChannelViews) * 100).toFixed(1) + '%',
       }))
       .sort((a, b) => b.count - a.count);
 
-    // 11. Geo Pricing Lock & Audit
+    // 11. Geo Pricing Lock & Audit (human visitors only)
     let overseasVisits = 0;
     let chinaVisits = 0;
-    recentVisitors.forEach(v => {
+    humanRecentVisitors.forEach(v => {
       if (v.pricingTier === 'china_test' || v.country === 'CN') chinaVisits++;
       else overseasVisits++;
     });
@@ -316,6 +500,131 @@ export async function onRequestGet(context) {
       leakageAttemptsBlocked: 0,
       protectionRate: '100.0%',
     };
+
+    // 11b. Real Engagement Metrics, Dimension Ratios, and Today's Hourly Buckets (UTC+8)
+    const visitorGroups = new Map();
+    let desktopHits = 0;
+    let mobileHits = 0;
+    let directHits = 0;
+    let searchHits = 0;
+    let externalHits = 0;
+
+    humanRecentVisitors.forEach((v) => {
+      const key = v.visitorId || v.ip || v.id || 'anon';
+      if (!visitorGroups.has(key)) visitorGroups.set(key, []);
+      visitorGroups.get(key).push(v);
+
+      const devStr = String(v.device || v.userAgent || '');
+      if (/iPhone|Android|iPad|移动端|平板|Mobile/i.test(devStr)) mobileHits++;
+      else desktopHits++;
+
+      const ch = String(v.channel || '直接访问 (Direct)');
+      if (ch.includes('直接访问')) directHits++;
+      else if (/(搜索|DuckDuckGo)/i.test(ch)) searchHits++;
+      else externalHits++;
+    });
+
+    const totalHumanHits = humanRecentVisitors.length;
+    const sampleVisitors = visitorGroups.size;
+    let singleHitVisitors = 0;
+    let totalSessions = 0;
+    let durationSumSec = 0;
+    let durationCount = 0;
+
+    visitorGroups.forEach((hits) => {
+      if (hits.length <= 1) singleHitVisitors++;
+      const times = hits
+        .map((h) => (h.timestamp ? new Date(h.timestamp).getTime() : NaN))
+        .filter((ms) => !Number.isNaN(ms))
+        .sort((a, b) => a - b);
+
+      if (times.length === 0) {
+        totalSessions += 1;
+        return;
+      }
+      let sess = 1;
+      for (let i = 1; i < times.length; i++) {
+        if (times[i] - times[i - 1] > 30 * 60 * 1000) sess++;
+      }
+      totalSessions += sess;
+
+      const spanSec = times.length >= 2 ? Math.round((times[times.length - 1] - times[0]) / 1000) : 0;
+      const reportedSum = hits.reduce(
+        (sum, h) => sum + Math.min(7200, Math.max(0, Math.round(Number(h.durationSec || 0)))),
+        0
+      );
+      const effDuration = Math.min(7200, Math.max(spanSec <= 7200 ? spanSec : 0, reportedSum));
+      if (effDuration > 0) {
+        durationSumSec += effDuration;
+        durationCount++;
+      }
+    });
+
+    const bounceRate = sampleVisitors > 0
+      ? ((singleHitVisitors / sampleVisitors) * 100).toFixed(1) + '%'
+      : '--';
+
+    const avgDurationSec = durationCount > 0 ? Math.round(durationSumSec / durationCount) : 0;
+    function formatDurationHms(sec) {
+      if (!sec || sec <= 0) return '--';
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    const engagement = {
+      sampleSize: totalHumanHits,
+      sampleVisitors,
+      bounceRate,
+      avgDuration: durationCount > 0 ? formatDurationHms(avgDurationSec) : '--',
+      avgDurationSec,
+      sessionsPerPv: totalHumanHits > 0 ? Number((totalSessions / totalHumanHits).toFixed(4)) : 0.45,
+      newVisitorRatio: sampleVisitors > 0 ? Number((singleHitVisitors / sampleVisitors).toFixed(4)) : 0.85,
+      deviceRatio: {
+        all: 1,
+        desktop: totalHumanHits > 0 ? Number((desktopHits / totalHumanHits).toFixed(4)) : 0.5,
+        mobile: totalHumanHits > 0 ? Number((mobileHits / totalHumanHits).toFixed(4)) : 0.5,
+      },
+      sourceRatio: {
+        all: 1,
+        direct: totalHumanHits > 0 ? Number((directHits / totalHumanHits).toFixed(4)) : 0.5,
+        search: totalHumanHits > 0 ? Number((searchHits / totalHumanHits).toFixed(4)) : 0.4,
+        external: totalHumanHits > 0 ? Number((externalHits / totalHumanHits).toFixed(4)) : 0.1,
+      },
+      visitorRatio: {
+        all: 1,
+        new: sampleVisitors > 0 ? Number((singleHitVisitors / sampleVisitors).toFixed(4)) : 0.85,
+        old: sampleVisitors > 0 ? Number(((sampleVisitors - singleHitVisitors) / sampleVisitors).toFixed(4)) : 0.15,
+      },
+    };
+
+    const bjTodayStr = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    const hourBuckets = Array.from({ length: 24 }, (_, h) => ({
+      hour: `${String(h).padStart(2, '0')}:00`,
+      pv: 0,
+      uvSet: new Set(),
+      ipSet: new Set(),
+    }));
+    humanRecentVisitors.forEach((v) => {
+      if (!v.timestamp) return;
+      const ms = new Date(v.timestamp).getTime();
+      if (Number.isNaN(ms)) return;
+      const bjIso = new Date(ms + 8 * 3600 * 1000).toISOString();
+      if (bjIso.slice(0, 10) !== bjTodayStr) return;
+      const hr = parseInt(bjIso.slice(11, 13), 10);
+      if (hr >= 0 && hr < 24) {
+        hourBuckets[hr].pv++;
+        if (v.visitorId) hourBuckets[hr].uvSet.add(v.visitorId);
+        if (v.ip && v.ip !== 'Unknown') hourBuckets[hr].ipSet.add(v.ip);
+      }
+    });
+    const hourlyToday = hourBuckets.map((b) => ({
+      hour: b.hour,
+      pv: b.pv,
+      uv: b.uvSet.size,
+      ip: b.ipSet.size,
+    }));
 
     // 12. Cloudflare GraphQL Integration Status
     const cfTokenConfigured = Boolean(env.CF_API_TOKEN && env.CF_ACCOUNT_ID);
@@ -367,6 +676,9 @@ export async function onRequestGet(context) {
       topPages,
       trafficSources,
       geoAudit,
+      dailySeries,
+      engagement,
+      hourlyToday,
       cfApiStatus: {
         configured: cfTokenConfigured,
         instructions: cfTokenConfigured

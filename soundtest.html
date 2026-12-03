@@ -11814,13 +11814,54 @@ function openAppBookmarkModal() {}
 // Non-blocking visitor telemetry ping for soundtest.html
 (function scheduleAppVisitTelemetry() {
   const sendPing = () => {
+    const pageEnteredAt = Date.now();
+    let lastSentDuration = 0;
+    let cachedVid = '';
+    const pagePath = window.location.pathname + window.location.search;
+
+    const getVid = () => {
+      if (cachedVid) return cachedVid;
+      let vid = localStorage.getItem('sf_vid') || '';
+      if (!vid) {
+        vid = `vid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        localStorage.setItem('sf_vid', vid);
+      }
+      cachedVid = vid;
+      return vid;
+    };
+
+    const sendStayDuration = () => {
+      try {
+        const durationSec = Math.min(7200, Math.round((Date.now() - pageEnteredAt) / 1000));
+        if (durationSec < 1 || durationSec <= lastSentDuration) return;
+        lastSentDuration = durationSec;
+        const payload = JSON.stringify({
+          action: 'duration',
+          visitorId: getVid(),
+          page: pagePath,
+          durationSec,
+        });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/track-visit', new Blob([payload], { type: 'application/json' }));
+        } else {
+          fetch('/api/track-visit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            keepalive: true,
+          }).catch(() => {});
+        }
+      } catch (_) {}
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') sendStayDuration();
+    });
+    window.addEventListener('pagehide', sendStayDuration);
+
     setTimeout(() => {
       try {
-        let vid = localStorage.getItem('sf_vid') || '';
-        if (!vid) {
-          vid = `vid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-          localStorage.setItem('sf_vid', vid);
-        }
+        const vid = getVid();
         let session = null;
         try { session = JSON.parse(localStorage.getItem('soundtest_session_v1') || 'null'); } catch (_) {}
         fetch('/api/track-visit', {
@@ -11830,7 +11871,7 @@ function openAppBookmarkModal() {}
             visitorId: vid,
             sessionToken: session?.token || '',
             email: session?.email || '',
-            page: window.location.pathname + window.location.search,
+            page: pagePath,
             title: document.title || '',
             referrer: document.referrer || '',
           }),

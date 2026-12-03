@@ -183,6 +183,39 @@
     try {
       const vid = getOrCreateVisitorId();
       const session = loadSession();
+      const pagePath = window.location.pathname + window.location.search;
+      const pageEnteredAt = Date.now();
+      let lastSentDuration = 0;
+
+      const sendStayDuration = () => {
+        try {
+          const durationSec = Math.min(7200, Math.round((Date.now() - pageEnteredAt) / 1000));
+          if (durationSec < 1 || durationSec <= lastSentDuration) return;
+          lastSentDuration = durationSec;
+          const payload = JSON.stringify({
+            action: 'duration',
+            visitorId: vid,
+            page: pagePath,
+            durationSec,
+          });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('/api/track-visit', new Blob([payload], { type: 'application/json' }));
+          } else {
+            fetch('/api/track-visit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              keepalive: true,
+            }).catch(() => {});
+          }
+        } catch (_) {}
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') sendStayDuration();
+      });
+      window.addEventListener('pagehide', sendStayDuration);
+
       const resp = await fetch('/api/track-visit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -190,7 +223,7 @@
           visitorId: vid,
           sessionToken: session?.token || '',
           email: session?.email || '',
-          page: window.location.pathname + window.location.search,
+          page: pagePath,
           title: document.title || '',
           referrer: document.referrer || '',
         }),

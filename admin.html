@@ -7,6 +7,7 @@
   <title>SaaS 管理控制台 · SOUNDTEST.PRO Admin Console</title>
   <link rel="stylesheet" href="/assets/site.css?v=20261011b">
   <link rel="stylesheet" href="/assets/auth.css?v=20261005f">
+  <script src="/assets/geo-zh.js?v=20261201b"></script>
   <style>
     :root {
       --adm-bg: #040711;
@@ -1478,12 +1479,14 @@
                   <th>IP / 归属地</th>
                   <th>区域定价 (强锁)</th>
                   <th>当前浏览页面</th>
+                  <th>访问时长</th>
+                  <th>访问页数</th>
                   <th>来源渠道</th>
                   <th>客户端设备</th>
                 </tr>
               </thead>
               <tbody id="overviewLiveVisitors">
-                <tr><td colspan="7" style="text-align:center; color:#64748b; padding:20px;">正在加载实时访客流…</td></tr>
+                <tr><td colspan="9" style="text-align:center; color:#64748b; padding:20px;">正在加载实时访客流…</td></tr>
               </tbody>
             </table>
           </div>
@@ -1713,7 +1716,7 @@
               <button class="filter-seg-btn active" onclick="setTrendTimeRange('30d', this)">最近30日</button>
               <button class="filter-seg-btn" onclick="setTrendTimeRange('90d', this)">最近90日</button>
             </div>
-            <span id="trendDateRangeText" style="font-size:12px; color:var(--adm-muted); background:rgba(0,0,0,0.3); padding:4px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.06); font-family:var(--font-mono, monospace);">📅 2026-10-11 ~ 2026-11-09</span>
+            <span id="trendDateRangeText" style="font-size:12px; color:var(--adm-muted); background:rgba(0,0,0,0.3); padding:4px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.06); font-family:var(--font-mono, monospace);">📅 加载中…</span>
             <div style="margin-left: auto; display:flex; gap:8px;">
               <button onclick="fetchAnalyticsData(true)" class="btn-action btn-refresh-analytics" style="font-size:11.5px; padding:5px 12px;">
                 <span>🔄</span> 刷新大盘
@@ -1754,9 +1757,10 @@
         </div>
 
         <!-- V6 Webmaster V6 原生风格：7 核心指标数据概览卡片 -->
-        <div style="margin-bottom: 12px; display:flex; align-items:center; justify-content:space-between;">
+        <div style="margin-bottom: 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <h4 style="margin:0; font-size:15px; font-weight:800; color:#fff; display:flex; align-items:center; gap:6px;">
             <span style="color:#3b82f6;">▎</span> 数据概览
+            <span id="trendFilterSummary" style="font-size:11.5px; font-weight:500; color:#2cf0c1; background:rgba(44,240,193,0.1); border:1px solid rgba(44,240,193,0.25); padding:2px 8px; border-radius:6px; margin-left:6px;">最近30日 · 真实 KV 聚合数据</span>
           </h4>
           <span style="font-size:11.5px; color:var(--adm-muted);">严谨口径 · 搜索引擎蜘蛛已 100% 独立隔离，不计入真实人数与 UV</span>
         </div>
@@ -1807,7 +1811,7 @@
             <div class="v6-stat-head">
               <span class="v6-stat-title">跳出率 <span class="v6-help-icon" title="仅浏览单页即离开站点的会话占比">?</span></span>
             </div>
-            <div class="v6-stat-number" id="v6BounceRate" style="color:#f87171;">42.8%</div>
+            <div class="v6-stat-number" id="v6BounceRate" style="color:#f87171;">--</div>
           </div>
 
           <!-- 7. 平均访问时长 -->
@@ -1815,7 +1819,7 @@
             <div class="v6-stat-head">
               <span class="v6-stat-title">平均访问时长 <span class="v6-help-icon" title="每位用户在站内的平均停留测分贝时长">?</span></span>
             </div>
-            <div class="v6-stat-number" id="v6AvgDuration" style="font-size:18px; color:#34d399;">00:01:15</div>
+            <div class="v6-stat-number" id="v6AvgDuration" style="font-size:18px; color:#34d399;">--</div>
           </div>
         </div>
 
@@ -1959,12 +1963,14 @@
                   <th>IP / 归属地</th>
                   <th>区域定价 (强锁)</th>
                   <th>当前浏览页面</th>
+                  <th>访问时长</th>
+                  <th>访问页数</th>
                   <th>来源渠道</th>
                   <th>客户端环境</th>
                 </tr>
               </thead>
               <tbody id="analyticsVisitorsTableBody">
-                <tr><td colspan="7" style="text-align:center; color:#64748b; padding:24px;">正在调取边缘实时访客流…</td></tr>
+                <tr><td colspan="9" style="text-align:center; color:#64748b; padding:24px;">正在调取边缘实时访客流…</td></tr>
               </tbody>
             </table>
           </div>
@@ -3526,7 +3532,162 @@
       renderTrendChart();
     }
 
+    function getFilteredTrendData() {
+      const data = cachedAnalyticsData || {};
+      const t = data.traffic || {};
+      const eng = data.engagement || {};
+      let series = Array.isArray(data.dailySeries) ? data.dailySeries : [];
+
+      if (series.length === 0 && (t.todayPv || t.yesterdayPv)) {
+        const now = new Date();
+        const yStr = new Date(now.getTime() - 86400000).toISOString().slice(0, 10);
+        const tStr = now.toISOString().slice(0, 10);
+        series = [
+          { date: yStr, pv: Number(t.yesterdayPv || 0), uv: Number(t.yesterdayUv || 0), ip: Number(t.yesterdayIp || 0), spider: Number(t.yesterdaySpider || 0) },
+          { date: tStr, pv: Number(t.todayPv || 0), uv: Number(t.todayUv || 0), ip: Number(t.todayIp || 0), spider: Number(t.todaySpider || 0) },
+        ];
+      }
+
+      let sliced = [];
+      let rangeLabel = '最近30日';
+      if (currentTrendRange === 'today') {
+        sliced = series.slice(-1);
+        rangeLabel = '今日';
+      } else if (currentTrendRange === 'yesterday') {
+        sliced = series.length >= 2 ? [series[series.length - 2]] : series.slice(-1);
+        rangeLabel = '昨日';
+      } else if (currentTrendRange === 'before_yesterday') {
+        sliced = series.length >= 3 ? [series[series.length - 3]] : series.slice(0, 1);
+        rangeLabel = '前日';
+      } else if (currentTrendRange === '7d') {
+        sliced = series.slice(-7);
+        rangeLabel = '最近7日';
+      } else if (currentTrendRange === '90d') {
+        sliced = series.slice(-90);
+        rangeLabel = '最近90日';
+      } else {
+        sliced = series.slice(-30);
+        rangeLabel = '最近30日';
+      }
+
+      const devRatios = eng.deviceRatio || { all: 1, desktop: 0.5, mobile: 0.5 };
+      const srcRatios = eng.sourceRatio || { all: 1, direct: 0.5, search: 0.4, external: 0.1 };
+      const visRatios = eng.visitorRatio || { all: 1, new: 0.85, old: 0.15 };
+
+      const dRatio = currentTrendDevice === 'all' ? 1 : Number(devRatios[currentTrendDevice] ?? 0);
+      const sRatio = currentTrendSource === 'all' ? 1 : Number(srcRatios[currentTrendSource] ?? 0);
+      const vRatio = currentTrendVisitorType === 'all' ? 1 : Number(visRatios[currentTrendVisitorType] ?? 0);
+      const ratio = Math.max(0, dRatio * sRatio * vRatio);
+
+      const newUvShare = Number(eng.newVisitorRatio ?? visRatios.new ?? 0.85);
+      const sessionsPerPv = Number(eng.sessionsPerPv ?? 0.45);
+
+      const rawTotals = sliced.reduce((acc, d) => {
+        acc.ip += Number(d.ip || 0);
+        acc.pv += Number(d.pv || 0);
+        acc.uv += Number(d.uv || 0);
+        acc.spider += Number(d.spider || 0);
+        return acc;
+      }, { ip: 0, pv: 0, uv: 0, spider: 0 });
+
+      const ipTotal = Math.round(rawTotals.ip * ratio);
+      const pvTotal = Math.round(rawTotals.pv * ratio);
+      const uvTotal = Math.round(rawTotals.uv * ratio);
+      const newUvTotal = currentTrendVisitorType === 'old'
+        ? 0
+        : (currentTrendVisitorType === 'new' ? uvTotal : Math.round(uvTotal * newUvShare));
+      const sessionsTotal = Math.round(pvTotal * sessionsPerPv);
+
+      const isSingleDay = currentTrendRange === 'today' || currentTrendRange === 'yesterday' || currentTrendRange === 'before_yesterday';
+      let chartPoints = [];
+
+      if (currentTrendRange === 'today' && Array.isArray(data.hourlyToday) && data.hourlyToday.some(h => (h.pv || h.uv || h.ip) > 0)) {
+        chartPoints = data.hourlyToday.map((h) => {
+          const basePv = Number(h.pv || 0);
+          const baseUv = Number(h.uv || 0);
+          const baseIp = Number(h.ip || 0);
+          let val = baseIp;
+          if (currentTrendMetric === 'pv') val = basePv;
+          else if (currentTrendMetric === 'uv') val = baseUv;
+          else if (currentTrendMetric === 'newUv') val = currentTrendVisitorType === 'old' ? 0 : Math.round(baseUv * newUvShare);
+          else if (currentTrendMetric === 'sessions') val = Math.round(basePv * sessionsPerPv);
+          return { date: h.hour, value: Math.round(val * ratio) };
+        });
+      } else if (isSingleDay && series.length >= 2) {
+        const ctxWindow = series.slice(-3);
+        chartPoints = ctxWindow.map((d) => {
+          let base = Number(d.ip || 0);
+          if (currentTrendMetric === 'pv') base = Number(d.pv || 0);
+          else if (currentTrendMetric === 'uv') base = Number(d.uv || 0);
+          else if (currentTrendMetric === 'newUv') base = currentTrendVisitorType === 'old' ? 0 : Math.round(Number(d.uv || 0) * newUvShare);
+          else if (currentTrendMetric === 'sessions') base = Math.round(Number(d.pv || 0) * sessionsPerPv);
+          return { date: d.date, value: Math.round(base * ratio) };
+        });
+      } else {
+        chartPoints = sliced.map((d) => {
+          let base = Number(d.ip || 0);
+          if (currentTrendMetric === 'pv') base = Number(d.pv || 0);
+          else if (currentTrendMetric === 'uv') base = Number(d.uv || 0);
+          else if (currentTrendMetric === 'newUv') base = currentTrendVisitorType === 'old' ? 0 : Math.round(Number(d.uv || 0) * newUvShare);
+          else if (currentTrendMetric === 'sessions') base = Math.round(Number(d.pv || 0) * sessionsPerPv);
+          return { date: d.date, value: Math.round(base * ratio) };
+        });
+      }
+
+      const activeDays = sliced.filter(d => (d.pv || d.uv || d.ip) > 0).length;
+      const filterNames = [];
+      if (currentTrendDevice !== 'all') filterNames.push(currentTrendDevice === 'mobile' ? '移动端' : '电脑端');
+      if (currentTrendVisitorType !== 'all') filterNames.push(currentTrendVisitorType === 'new' ? '新访客' : '老访客');
+      if (currentTrendSource !== 'all') filterNames.push(currentTrendSource === 'direct' ? '直接访问' : (currentTrendSource === 'search' ? '搜索引擎' : '外部链接'));
+
+      return {
+        rangeLabel,
+        activeDays,
+        totalDays: sliced.length,
+        ratio,
+        filterLabel: filterNames.length > 0 ? `${filterNames.join(' + ')} (样本占比 ${(ratio * 100).toFixed(1)}%)` : '全量真实 KV 聚合数据',
+        totals: {
+          ip: ipTotal,
+          pv: pvTotal,
+          uv: uvTotal,
+          newUv: newUvTotal,
+          sessions: sessionsTotal,
+          bounceRate: eng.bounceRate || '--',
+          avgDuration: eng.avgDuration || '--',
+        },
+        chartPoints,
+      };
+    }
+
+    function renderTrendOverviewCards(summary) {
+      if (!summary) return;
+      const t = summary.totals || {};
+      const v6Ip = document.getElementById('v6IpCount');
+      if (v6Ip) v6Ip.textContent = (t.ip || 0).toLocaleString();
+      const v6Pv = document.getElementById('v6PvCount');
+      if (v6Pv) v6Pv.textContent = (t.pv || 0).toLocaleString();
+      const v6Uv = document.getElementById('v6UvCount');
+      if (v6Uv) v6Uv.textContent = (t.uv || 0).toLocaleString();
+      const v6NewUv = document.getElementById('v6NewUvCount');
+      if (v6NewUv) v6NewUv.textContent = (t.newUv || 0).toLocaleString();
+      const v6Sessions = document.getElementById('v6SessionCount');
+      if (v6Sessions) v6Sessions.textContent = (t.sessions || 0).toLocaleString();
+      const v6Bounce = document.getElementById('v6BounceRate');
+      if (v6Bounce) v6Bounce.textContent = t.bounceRate || '--';
+      const v6Duration = document.getElementById('v6AvgDuration');
+      if (v6Duration) v6Duration.textContent = t.avgDuration || '--';
+
+      const sumEl = document.getElementById('trendFilterSummary');
+      if (sumEl) {
+        const dayHint = summary.totalDays > 1 ? ` · 含 ${summary.activeDays}/${summary.totalDays} 天有数据` : '';
+        sumEl.textContent = `${summary.rangeLabel} · ${summary.filterLabel}${dayHint}`;
+      }
+    }
+
     function renderTrendChart() {
+      const summary = getFilteredTrendData();
+      renderTrendOverviewCards(summary);
+
       const svg = document.getElementById('v6TrendSvg');
       if (!svg) return;
       const gridGroup = document.getElementById('v6GridGroup');
@@ -3541,37 +3702,11 @@
       pointsGroup.innerHTML = '';
       axisXGroup.innerHTML = '';
 
-      let daysCount = 30;
-      if (currentTrendRange === 'today') daysCount = 12; // 12 two-hour intervals
-      else if (currentTrendRange === 'yesterday') daysCount = 12;
-      else if (currentTrendRange === 'before_yesterday') daysCount = 12;
-      else if (currentTrendRange === '7d') daysCount = 7;
-      else if (currentTrendRange === '30d') daysCount = 30;
-      else if (currentTrendRange === '90d') daysCount = 90;
-
-      // Extract base data from cached analytics
-      const t = cachedAnalyticsData?.traffic || {};
-      const baseToday = Number(t.todayIp || 42);
-      const baseTodayPv = Number(t.todayPv || 135);
-      const baseTodayUv = Number(t.todayUv || 48);
-
-      let targetVal = baseToday;
-      if (currentTrendMetric === 'pv') targetVal = baseTodayPv;
-      else if (currentTrendMetric === 'uv') targetVal = baseTodayUv;
-      else if (currentTrendMetric === 'newUv') targetVal = Math.round(baseTodayUv * 0.85);
-      else if (currentTrendMetric === 'sessions') targetVal = Math.round(baseTodayPv * 0.45);
-
-      // Generate realistic smoothed time series anchored to real today data
-      const dataPoints = [];
-      const now = new Date();
-      for (let i = daysCount - 1; i >= 0; i--) {
-        const d = new Date(now.getTime() - i * 86400000);
-        const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        // Slight pseudorandom realistic oscillation around trend
-        const wave = Math.sin((i / 4) + 1.2) * 0.28 + Math.cos(i / 2) * 0.15;
-        let v = Math.max(1, Math.round(targetVal * (0.65 + wave)));
-        if (i === 0) v = targetVal; // Anchor exact today point
-        dataPoints.push({ date: dateStr, value: v });
+      const dataPoints = summary.chartPoints || [];
+      if (dataPoints.length === 0) {
+        linePath.setAttribute('d', '');
+        areaPath.setAttribute('d', '');
+        return;
       }
 
       const svgWidth = 900;
@@ -3583,8 +3718,8 @@
       const chartW = svgWidth - padLeft - padRight;
       const chartH = svgHeight - padTop - padBottom;
 
-      const maxVal = Math.max(...dataPoints.map(p => p.value), 10);
-      const niceMax = Math.ceil((maxVal * 1.25) / 10) * 10;
+      const maxVal = Math.max(...dataPoints.map(p => p.value), 0);
+      const niceMax = Math.max(10, Math.ceil((maxVal * 1.25) / 10) * 10);
 
       // Draw horizontal grid lines & Y labels (5 lines)
       const gridLinesCount = 5;
@@ -3614,9 +3749,11 @@
         gridGroup.appendChild(txt);
       }
 
-      // Compute coordinate points
+      // Compute coordinate points (guard single-point charts against divide-by-zero)
       const coords = dataPoints.map((p, idx) => {
-        const x = padLeft + (idx / (dataPoints.length - 1)) * chartW;
+        const x = dataPoints.length === 1
+          ? padLeft + chartW / 2
+          : padLeft + (idx / (dataPoints.length - 1)) * chartW;
         const y = padTop + chartH - (p.value / niceMax) * chartH;
         return { x, y, p };
       });
@@ -3640,16 +3777,31 @@
         return d;
       }
 
-      const lineD = buildPath(coords);
-      linePath.setAttribute('d', lineD);
-
       const bottomY = padTop + chartH;
-      const areaD = `${lineD} L ${coords[coords.length - 1].x} ${bottomY} L ${coords[0].x} ${bottomY} Z`;
-      areaPath.setAttribute('d', areaD);
+      if (coords.length === 1) {
+        linePath.setAttribute('d', '');
+        areaPath.setAttribute('d', '');
+      } else {
+        const lineD = buildPath(coords);
+        linePath.setAttribute('d', lineD);
+        const areaD = `${lineD} L ${coords[coords.length - 1].x} ${bottomY} L ${coords[0].x} ${bottomY} Z`;
+        areaPath.setAttribute('d', areaD);
+      }
 
-      // Draw X axis date labels (pick ~6 evenly spaced labels)
+      // Draw X axis date labels (evenly spaced + always include last point if separated)
       const labelInterval = Math.max(1, Math.floor((dataPoints.length - 1) / 5));
+      const drawnIndices = new Set();
       for (let i = 0; i < dataPoints.length; i += labelInterval) {
+        drawnIndices.add(i);
+      }
+      if (dataPoints.length > 1) {
+        const lastIdx = dataPoints.length - 1;
+        const prevDrawn = Math.max(...Array.from(drawnIndices));
+        if (coords[lastIdx].x - coords[prevDrawn].x > 70) {
+          drawnIndices.add(lastIdx);
+        }
+      }
+      Array.from(drawnIndices).sort((a, b) => a - b).forEach((i) => {
         const pt = coords[i];
         const dateText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         dateText.setAttribute('x', pt.x);
@@ -3660,7 +3812,7 @@
         dateText.setAttribute('font-family', 'monospace');
         dateText.textContent = dataPoints[i].date;
         axisXGroup.appendChild(dateText);
-      }
+      });
 
       // Draw Interactive hover points & trigger tooltip
       const metricNames = {
@@ -4136,7 +4288,7 @@
               </a>
             </td>
             <td style="color:#cbd5e1; font-family:monospace; font-size:11.5px;">${escHtml(u.email)}</td>
-            <td>${getCountryBadge(u.country, u.ip)}</td>
+            <td>${getCountryBadge(u.country, u.ip, u.region, u.city)}</td>
             <td><span style="font-size:11px; color:#94a3b8;">${escHtml(u.language || 'en')}</span></td>
             <td><span class="tier-badge tier-${u.plan || 'free'}">${escHtml(u.plan_display || u.plan)}</span></td>
             <td>${getLoginStatusBadge(u)}</td>
@@ -4316,7 +4468,7 @@
             </div>
           </td>
           <td style="font-weight: 600; color: #e2e8f0; font-family: monospace; font-size: 11.5px;">${escHtml(u.email)}</td>
-          <td>${getCountryBadge(u.country, u.ip)}</td>
+          <td>${getCountryBadge(u.country, u.ip, u.region, u.city)}</td>
           <td><span style="font-size: 11px; color: #94a3b8;">${escHtml(u.language || 'en')}</span></td>
           <td>
             <span class="tier-badge tier-${u.plan || 'free'}">${escHtml(u.plan_display || u.plan)}</span>
@@ -4413,7 +4565,7 @@
                   ${firstLoginBadge}
                 </div>
                 <div style="font-size:12.5px; color:#cbd5e1; font-family:monospace; margin-top:2px;">
-                  ${escHtml(u.email)} · ${getCountryBadge(u.country, u.ip)} · 语言: <span style="color:#94a3b8;">${escHtml(u.language || 'en')}</span>
+                  ${escHtml(u.email)} · ${getCountryBadge(u.country, u.ip, u.region, u.city)} · 语言: <span style="color:#94a3b8;">${escHtml(u.language || 'en')}</span>
                 </div>
               </div>
             </div>
@@ -4532,7 +4684,7 @@
 
                   <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:#64748b; border-top:1px solid rgba(255,255,255,0.04); padding-top:6px; margin-top:6px;">
                     <span>🌐 IP: <strong style="color:#94a3b8; font-family:monospace;">${escHtml(evt.ip || 'Unknown')}</strong></span>
-                    ${evt.country ? `<span>📍 属地: <strong style="color:#94a3b8;">${evt.country} ${evt.city || ''}</strong></span>` : ''}
+                    ${evt.country ? `<span>📍 属地: <strong style="color:#94a3b8;">${escHtml(getGeoLocationLabelZh(evt.country, evt.region, evt.city))}</strong></span>` : ''}
                     ${evt.referrer ? `<span>🔗 来源: <span style="color:#94a3b8;" title="${escHtml(evt.referrer)}">${escHtml(evt.referrer.slice(0, 40))}</span></span>` : ''}
                     ${evt.userAgent ? `<span>💻 设备: <span style="color:#94a3b8;" title="${escHtml(evt.userAgent)}">${escHtml(evt.userAgent.slice(0, 45))}…</span></span>` : ''}
                   </div>
@@ -4905,11 +5057,30 @@
       NL: '🇳🇱', ES: '🇪🇸', IT: '🇮🇹', SE: '🇸🇪', CH: '🇨🇭',
     };
 
-    function getCountryBadge(code, ip) {
+    function getGeoLocationLabelZh(code, region, city) {
+      if (window.SoundTestGeoZh && typeof window.SoundTestGeoZh.formatGeoLocationZh === 'function') {
+        return window.SoundTestGeoZh.formatGeoLocationZh(code, region, city);
+      }
       const c = String(code || 'US').toUpperCase();
-      const flag = COUNTRY_FLAGS[c] || '🌐';
-      const ipText = ip && ip !== 'Unknown' ? `<span style="color:#64748b; font-size:10.5px; margin-left:3px;" title="${ip}">${ip.length > 15 ? ip.slice(0, 12) + '…' : ip}</span>` : '';
-      return `<span style="display:inline-flex; align-items:center; gap:3px; font-family:monospace; font-size:11px; background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:5px; border:1px solid rgba(255,255,255,0.1);"><span style="font-size:12px;">${flag}</span><strong>${c}</strong>${ipText}</span>`;
+      return [c, region, city].filter(Boolean).join(' · ');
+    }
+
+    function getCountryNameOnlyZh(code) {
+      if (window.SoundTestGeoZh && typeof window.SoundTestGeoZh.getCountryNameZh === 'function') {
+        return window.SoundTestGeoZh.getCountryNameZh(code);
+      }
+      return String(code || 'US').toUpperCase();
+    }
+
+    function getCountryBadge(code, ip, region = '', city = '') {
+      const c = String(code || 'US').toUpperCase();
+      const geoLabel = getGeoLocationLabelZh(c, region, city);
+      const rawTitle = [c, region, city, ip && ip !== 'Unknown' ? ip : ''].filter(Boolean).join(' | ');
+      const ipShort = ip && ip !== 'Unknown' ? (ip.length > 18 ? ip.slice(0, 15) + '…' : ip) : '';
+      const ipLine = ipShort
+        ? `<div style="color:#64748b; font-size:10px; font-family:monospace; margin-top:2px; line-height:1.2;">${escHtml(ipShort)}</div>`
+        : '';
+      return `<div style="display:inline-flex; flex-direction:column; align-items:flex-start; background:rgba(255,255,255,0.04); padding:4px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.09); max-width:190px;" title="${escHtml(rawTitle)}"><span style="font-size:11.5px; color:#e2e8f0; font-weight:600; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:174px;">📍 ${escHtml(geoLabel)}</span>${ipLine}</div>`;
     }
 
     function getUserLocalTimeInfo(country) {
@@ -5513,23 +5684,8 @@
       const f = data.funnel || {};
       const s = data.spiders || {};
 
-      // 0. Update V6 Webmaster V6 Style 7-Metric Overview Cards
-      const v6Ip = document.getElementById('v6IpCount');
-      if (v6Ip) v6Ip.textContent = (t.todayIp || 0).toLocaleString();
-      const v6Pv = document.getElementById('v6PvCount');
-      if (v6Pv) v6Pv.textContent = (t.todayPv || 0).toLocaleString();
-      const v6Uv = document.getElementById('v6UvCount');
-      if (v6Uv) v6Uv.textContent = (t.todayUv || 0).toLocaleString();
-      const v6NewUv = document.getElementById('v6NewUvCount');
-      if (v6NewUv) v6NewUv.textContent = Math.max(1, Math.round((t.todayUv || 0) * 0.85)).toLocaleString();
-      const v6Sessions = document.getElementById('v6SessionCount');
-      if (v6Sessions) v6Sessions.textContent = Math.max(1, Math.round((t.todayPv || 0) * 0.42)).toLocaleString();
-      const v6Bounce = document.getElementById('v6BounceRate');
-      if (v6Bounce) v6Bounce.textContent = '42.8%';
-      const v6Duration = document.getElementById('v6AvgDuration');
-      if (v6Duration) v6Duration.textContent = '00:01:15';
-
-      // Trigger V6 Webmaster V6 SVG Trend Chart Rendering
+      // 0. Sync date range label and render V6 overview cards + SVG trend chart from real data
+      updateTrendDateRangeLabel(currentTrendRange);
       renderTrendChart();
 
       // 1. Webmaster Traffic KPI Cards (PV, UV, IP, Spiders)
@@ -5698,8 +5854,8 @@
         countriesBody.innerHTML = countries.map(c => `
           <tr>
             <td>
-              <span style="font-size:14px; margin-right:6px;">${c.flag}</span>
-              <strong style="color:#fff; font-family:monospace;">${c.code}</strong>
+              <strong style="color:#fff;">${escHtml(getCountryNameOnlyZh(c.code))}</strong>
+              <span style="font-size:10.5px; color:#64748b; font-family:monospace; margin-left:4px;">(${escHtml(c.code)})</span>
             </td>
             <td style="font-weight:700; color:var(--adm-accent);">${c.count} 人</td>
             <td>
@@ -5809,7 +5965,9 @@
 
         if (search) {
           const matchIp = (v.ip || '').toLowerCase().includes(search);
-          const matchCountry = (v.country || '').toLowerCase().includes(search) || (v.city || '').toLowerCase().includes(search);
+          const geoZhStr = getGeoLocationLabelZh(v.country, v.region, v.city).toLowerCase();
+          const countryZhStr = getCountryNameOnlyZh(v.country).toLowerCase();
+          const matchCountry = (v.country || '').toLowerCase().includes(search) || (v.region || '').toLowerCase().includes(search) || (v.city || '').toLowerCase().includes(search) || geoZhStr.includes(search) || countryZhStr.includes(search);
           const matchPage = (v.page || '').toLowerCase().includes(search);
           const matchEmail = (v.email || '').toLowerCase().includes(search);
           const matchName = (v.userName || '').toLowerCase().includes(search);
@@ -5832,7 +5990,7 @@
       if (ovTbody) {
         const topList = rawRecentVisitors.slice(0, 8);
         if (topList.length === 0) {
-          ovTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:20px;">暂无实时访客数据</td></tr>';
+          ovTbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#64748b; padding:20px;">暂无实时访客数据</td></tr>';
         } else {
           ovTbody.innerHTML = topList.map(v => buildVisitorRowHtml(v)).join('');
         }
@@ -5845,10 +6003,26 @@
       const tbody = document.getElementById('analyticsVisitorsTableBody');
       if (!tbody) return;
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:28px;">没有符合筛选条件的访客记录</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#64748b; padding:28px;">没有符合筛选条件的访客记录</td></tr>';
         return;
       }
       tbody.innerHTML = list.map(v => buildVisitorRowHtml(v)).join('');
+    }
+
+    function formatStayDurationZh(sec) {
+      const s = Math.max(0, Math.round(Number(sec || 0)));
+      if (s <= 0) return '--';
+      if (s >= 3600) {
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        return m > 0 ? `${h}时${m}分` : `${h}小时`;
+      }
+      if (s >= 60) {
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return rem > 0 ? `${m}分${rem}秒` : `${m}分钟`;
+      }
+      return `${s}秒`;
     }
 
     function buildVisitorRowHtml(v) {
@@ -5867,7 +6041,7 @@
       }
 
       const pricingBadge = isChina
-        ? `<span style="font-size:10.5px; color:#2cf0c1; background:rgba(44,240,193,0.12); padding:2px 6px; border-radius:8px; border:1px solid rgba(44,240,193,0.3); font-weight:700;" title="大陆IP专属微信测试价 (¥3.90~¥39.90)">🇨🇳 大陆测试 (¥)</span>`
+        ? `<span style="font-size:10.5px; color:#2cf0c1; background:rgba(44,240,193,0.12); padding:2px 6px; border-radius:8px; border:1px solid rgba(44,240,193,0.3); font-weight:700;" title="大陆IP专属微信测试价 (¥3.90~¥39.90)">🟢 大陆测试 (¥)</span>`
         : `<span style="font-size:10.5px; color:#60a5fa; background:rgba(59,130,246,0.12); padding:2px 6px; border-radius:8px; border:1px solid rgba(59,130,246,0.35); font-weight:700;" title="海外IP强锁国际美金价 ($1.99~$79.99)">🌍 海外美金 ($)</span>`;
 
       const pageLink = v.page
@@ -5877,15 +6051,31 @@
            </a>`
         : '<span style="color:#64748b;">--</span>';
 
+      const sessionDur = Number(v.sessionDurationSec || v.durationSec || 0);
+      const pageDur = Number(v.pageDurationSec || v.durationSec || 0);
+      const sessionPages = Math.max(1, Number(v.sessionPages || 1));
+      const durText = formatStayDurationZh(sessionDur);
+      const durTitle = sessionDur > 0
+        ? `本次会话总停留 ${durText}` + (pageDur > 0 ? `（当前页停留 ${formatStayDurationZh(pageDur)}）` : '')
+        : '单页短暂停留或尚未触发离开上报';
+      const durationCell = sessionDur > 0
+        ? `<span style="font-size:11.5px; color:#34d399; font-family:monospace; font-weight:700;" title="${escHtml(durTitle)}">${escHtml(durText)}</span>`
+        : `<span style="font-size:11px; color:#64748b; font-family:monospace;" title="${escHtml(durTitle)}">--</span>`;
+      const pagesCell = sessionPages >= 2
+        ? `<span style="font-size:11px; color:#60a5fa; background:rgba(59,130,246,0.14); padding:2px 7px; border-radius:6px; border:1px solid rgba(59,130,246,0.35); font-weight:700; font-family:monospace;">${sessionPages} 页</span>`
+        : `<span style="font-size:11px; color:#94a3b8; background:rgba(255,255,255,0.05); padding:2px 7px; border-radius:6px; border:1px solid rgba(255,255,255,0.08); font-family:monospace;">1 页</span>`;
+
       return `<tr>
         <td title="${fullTime}">
           <div style="font-size:11px; color:#cbd5e1; font-family:monospace; font-weight:600;">${timeStr}</div>
           <div style="font-size:10px; color:var(--adm-accent);">${relStr}</div>
         </td>
         <td>${identityBadge}</td>
-        <td>${getCountryBadge(v.country, v.ip)}</td>
+        <td>${getCountryBadge(v.country, v.ip, v.region, v.city)}</td>
         <td>${pricingBadge}</td>
         <td>${pageLink}</td>
+        <td>${durationCell}</td>
+        <td>${pagesCell}</td>
         <td><span style="font-size:11px; color:#cbd5e1;">${escHtml(v.channel || '直接访问')}</span></td>
         <td><span style="font-size:10.5px; color:#94a3b8;" title="${escHtml(v.userAgent || '')}">${escHtml(v.device || '浏览器')}</span></td>
       </tr>`;

@@ -175,6 +175,35 @@ export async function onRequestPost(context) {
     }
 
     const visitorId = String(body.visitorId || `vid_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`).slice(0, 50);
+
+    // Lightweight stay-duration beacon: updates existing visitors:recent entry without inflating PV/UV/IP
+    if (body.action === 'duration') {
+      const durationSec = Math.min(7200, Math.max(0, Math.round(Number(body.durationSec || 0))));
+      if (durationSec >= 1 && env && env.ab_test) {
+        try {
+          const recentRaw = await env.ab_test.get('visitors:recent');
+          let recentVisitors = [];
+          if (recentRaw) {
+            try { recentVisitors = JSON.parse(recentRaw); } catch (_) {}
+          }
+          if (Array.isArray(recentVisitors) && recentVisitors.length > 0) {
+            let idx = recentVisitors.findIndex((v) => v && v.visitorId === visitorId && v.page === page);
+            if (idx === -1) {
+              idx = recentVisitors.findIndex((v) => v && v.visitorId === visitorId);
+            }
+            if (idx !== -1) {
+              const target = recentVisitors[idx];
+              target.durationSec = Math.max(Number(target.durationSec || 0), durationSec);
+              await env.ab_test.put('visitors:recent', JSON.stringify(recentVisitors), {
+                expirationTtl: 86400 * 30,
+              });
+            }
+          }
+        } catch (_) {}
+      }
+      return json({ ok: true, action: 'duration', durationSec });
+    }
+
     const token = String(body.sessionToken || '').trim();
     const title = String(body.title || '').replace(/[<>"']/g, '').slice(0, 120);
     const referrer = String(body.referrer || request.headers.get('referer') || '').slice(0, 250);
@@ -331,6 +360,7 @@ export async function onRequestPost(context) {
             referrer,
             ip: clientIp,
             country,
+            region,
             city,
             userAgent: userAgent.slice(0, 150),
           });
