@@ -35,6 +35,19 @@
     th: 'ไทย',
   };
 
+  // Neutral language code badge (replaces national flags: a flag represents a country, not a language)
+  const CODES = { en: 'EN', zh: '中', es: 'ES', fr: 'FR', de: 'DE', ja: '日', ko: '한', vi: 'VI', th: 'ไทย' };
+  function codeText(primary) {
+    return CODES[primary] || String(primary || '').slice(0, 2).toUpperCase();
+  }
+  function makeCode(primary) {
+    const el = document.createElement('span');
+    el.className = 'lang-picker-code';
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = codeText(primary);
+    return el;
+  }
+
   function primaryFromValue(value) {
     if (!value) return 'en';
     const raw = String(value).trim().toLowerCase().split(/[-_]/)[0];
@@ -83,7 +96,13 @@
     const existingMenu = mount.querySelector('.lang-picker-menu');
     if (existingBtn && existingMenu) {
       const flag = existingBtn.querySelector('.lang-picker-flag');
-      if (flag) flag.src = flagUrl(currentPrimary);
+      if (flag) {
+        const code = makeCode(currentPrimary);
+        flag.replaceWith(code);
+      } else {
+        const code = existingBtn.querySelector('.lang-picker-code');
+        if (code) code.textContent = codeText(currentPrimary);
+      }
       const label = existingBtn.querySelector('.lang-picker-label');
       if (label) label.textContent = currentLabel;
       existingBtn.setAttribute('aria-label', ariaLabel);
@@ -112,14 +131,7 @@
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-label', ariaLabel);
 
-    const flag = document.createElement('img');
-    flag.className = 'lang-picker-flag';
-    flag.src = flagUrl(currentPrimary);
-    flag.alt = '';
-    flag.width = 20;
-    flag.height = 15;
-    flag.loading = 'lazy';
-    flag.decoding = 'async';
+    const flag = makeCode(currentPrimary);
 
     const label = document.createElement('span');
     label.className = 'lang-picker-label';
@@ -146,13 +158,7 @@
       item.dataset.value = opt.value;
       if (opt.value === value) item.setAttribute('aria-selected', 'true');
 
-      const img = document.createElement('img');
-      img.className = 'lang-picker-flag';
-      img.src = flagUrl(primary);
-      img.alt = '';
-      img.width = 20;
-      img.height = 15;
-      img.loading = 'lazy';
+      const img = makeCode(primary);
 
       const text = document.createElement('span');
       text.textContent = opt.label || LABELS[primary] || opt.value;
