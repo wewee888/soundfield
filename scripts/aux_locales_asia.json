@@ -1,0 +1,306 @@
+{
+  "ja": {
+    "dl": {
+      "eyebrow": "アプリ利用形態",
+      "h1": "まずは <em>Web アプリ</em> から。対応ブラウザでは PWA として追加できます。",
+      "lead": "SOUNDTEST.PRO はインストール不要でモダンブラウザから即座に動作します。HTTPS 上の Chrome・Edge・Safari で快適にご利用いただけ、対応端末ではホーム画面への追加（PWA）にも対応しています。",
+      "btn1": "Web アプリを開く",
+      "btn2": "プライバシー方針",
+      "btn3": "更新履歴を見る",
+      "c1_b": "利用可能",
+      "c1_h3": "Web / PWA 版",
+      "c1_p": "HTTPS 経由でそのまま利用可能。iOS では「ホーム画面に追加」、Chrome・Edge ではアプリとしてインストールできます。",
+      "c1_btn": "Web アプリを開く",
+      "c2_b": "開発予定",
+      "c2_h3": "デスクトップオフライン版",
+      "c2_p": "オフライン計測、ローカル書き出し、校正プロファイル管理を広告なしで提供する買い切り型ローカル版を計画しています。",
+      "c3_b": "今後の展開",
+      "c3_h3": "iOS / Android ネイティブ版",
+      "c3_p": "アプリストア向けリリースには OS 固有のバックグラウンド権限や保存フロー、実機審査対応が含まれます。",
+      "req_b": "動作要件",
+      "req_h2": "ブラウザに必要な環境",
+      "req_li": [
+        "セキュア環境：HTTPS、localhost、または 127.0.0.1。",
+        "リアルタイム音量解析のためのマイク権限。",
+        "証拠写真・動画撮影時のみのカメラ権限。",
+        "GPS 座標と地点記録時のみの位置情報権限。",
+        "再読み込み後もメディアを保持する IndexedDB 対応。"
+      ],
+      "notice": "PWA 対応は App Store や Google Play 公開を意味するものではありません。OS ネイティブのバックグラウンド録音等はストア版の別途対応となります。"
+    },
+    "priv": {
+      "eyebrow": "トラストセンター · ローカル優先",
+      "h1": "プライバシーを守る <em>ローカル優先</em> の騒音記録設計。",
+      "lead": "騒音の証拠には会話や生活空間、正確な位置情報が含まれる場合があります。SOUNDTEST.PRO はユーザーが明示的に書き出さない限り、録音・測定データを端末内に留めます。",
+      "cards": [
+        {"b": "マイク", "h3": "端末内リアルタイム解析", "p": "マイク音声はブラウザ内で演算され、録音を開始したときのみ音声ファイルが保存されます。"},
+        {"b": "カメラ", "h3": "任意の証拠撮影のみ", "p": "プレビュー、HUD 透かし写真、動画撮影のためにユーザーの操作時のみ使用します。"},
+        {"b": "位置情報", "h3": "粒度はユーザーが選択", "p": "GPS や地図リンク、レポートの地点表記のためにのみ利用し、不要なら許可せずに使えます。"},
+        {"b": "ローカル保存", "h3": "localStorage + IndexedDB", "p": "設定は localStorage、音声・映像は IndexedDB に保存されます。ブラウザ削除で消えるため重要データは書き出してください。"},
+        {"b": "エクスポート", "h3": "操作時のみ生成", "p": "PDF・CSV・JSON マニフェスト・画像・音声ファイルは書き出しボタンを押したときだけ生成されます。"},
+        {"b": "送信範囲", "h3": "録音音声はクラウド送信なし", "p": "現場の録音音声や映像が外部サーバーへアップロードされることはありません。"}
+      ],
+      "resp_b": "利用上の配慮",
+      "resp_h2": "法令とプライバシーを尊重した記録を。",
+      "resp_li": [
+        "録音・撮影に関する各地域の法令・ルールを遵守してください。",
+        "許可なく人物の顔や部屋番号などの個人情報を外部へ公開しないでください。",
+        "ブラウザキャッシュ消去に備え、重要な記録はこまめにローカルへ保存してください。"
+      ],
+      "notice": "アカウント機能ではログイン用メールアドレスと会員ステータスのみを扱い、音声や撮影データ本体は端末外へ送信されません。"
+    },
+    "about": {
+      "m_b": "私たちの使命",
+      "m_h2": "客観的な音響証拠記録をすべての人に",
+      "m_p1": "集合住宅や市街地での騒音トラブルは多くの人々の平穏な暮らしに影響を与えています。従来、客観的な記録を残すには専門業者への依頼や高額な精密騒音計が必要でした。",
+      "m_p2": "SOUNDTEST.PRO は音響技術者とソフトウェアエンジニアにより開発され、高精度なデシベル計測・周波数分析・改ざん防止記録をブラウザだけで完結し、100% ローカル処理で利用できるよう設計されています。",
+      "t_b": "音響計測技術",
+      "t_h2": "IEC 61672 規格準拠のデジタル処理",
+      "t_p": "音声演算エンジンは IEC 61672-1 Class 2 のデジタル信号処理仕様を参考に設計されています：",
+      "t_li": [
+        "<strong>真値 RMS &amp; 周波数重み付け：</strong> リアルタイム A 特性（人の聴覚）、C 特性（低周波・重機）、Z 特性（平坦）。",
+        "<strong>時間動特性：</strong> 衝撃音向けの Fast (125ms) と連続音向けの Slow (1000ms) カーブ。",
+        "<strong>統計的指標：</strong> 連続等価騒音レベル LAeq と L10・L50・L90 パーセンタイル。",
+        "<strong>暗号化整合性：</strong> SHA-256 電子指紋と GPS タイムスタンプによる客観的な記録保持。"
+      ],
+      "c_b": "お問い合わせ",
+      "c_h2": "サポート窓口",
+      "c_p": "ご利用ユーザー様およびパートナー企業様からのご連絡に迅速に対応いたします：",
+      "c_h3": "公式連絡先",
+      "c_li": [
+        "📬 <strong>一般サポート・ご質問：</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">support@soundtest.pro</a>",
+        "💳 <strong>お支払い・返金に関するお問い合わせ：</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">billing@soundtest.pro</a>",
+        "🌐 <strong>公式サイト：</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+        "⏱️ <strong>対応時間：</strong> 月曜〜金曜（通常 24 時間以内に返信）"
+      ]
+    }
+  },
+  "ko": {
+    "dl": {
+      "eyebrow": "배포 및 설치",
+      "h1": "<em>웹 앱</em>으로 바로 시작하세요. 지원 브라우저에서는 PWA로 설치할 수 있습니다.",
+      "lead": "SOUNDTEST.PRO는 별도 설치 없이 최신 브라우저에서 즉시 실행됩니다. HTTPS 환경의 Chrome, Edge, Safari 사용을 권장하며, 지원 기기에서는 홈 화면 추가(PWA)를 통해 전체 화면 앱처럼 실행할 수 있습니다.",
+      "btn1": "웹 앱 열기",
+      "btn2": "개인정보 보호 우선",
+      "btn3": "업데이트 보기",
+      "c1_b": "바로 사용",
+      "c1_h3": "Web / PWA",
+      "c1_p": "HTTPS에서 즉시 사용 가능하며 iOS 홈 화면에 추가하거나 Chrome/Edge에서 앱으로 설치할 수 있습니다.",
+      "c1_btn": "웹 앱 열기",
+      "c2_b": "로드맵",
+      "c2_h3": "데스크톱 오프라인 버전",
+      "c2_p": "광고 없이 오프라인 측정, 로컬 내보내기, 교정 프로필을 제공하는 1회 결제형 로컬 버전을 준비 중입니다.",
+      "c3_b": "추후 예정",
+      "c3_h3": "iOS / Android 네이티브 앱",
+      "c3_p": "앱스토어 출시는 OS별 권한 정책, 백그라운드 저장 및 실기기 심사 과정을 별도로 거치게 됩니다.",
+      "req_b": "브라우저 지원",
+      "req_h2": "원활한 실행을 위한 조건",
+      "req_li": [
+        "보안 연결 환경: HTTPS, localhost 또는 127.0.0.1.",
+        "실시간 소음 분석을 위한 마이크 권한 허용.",
+        "증거 사진·동영상 촬영 시에만 필요한 카메라 권한.",
+        "GPS 좌표 및 장소 표기를 위한 위치 권한(선택).",
+        "새로고침 후에도 미디어를 유지하기 위한 IndexedDB 지원."
+      ],
+      "notice": "PWA 설치 지원이 App Store 또는 Play Store 출시 완료를 의미하지는 않습니다. 백그라운드 상시 녹음 등 네이티브 기능은 모바일 운영체제 정책의 적용을 받습니다."
+    },
+    "priv": {
+      "eyebrow": "신뢰 센터 · 로컬 우선",
+      "h1": "민감한 소음 기록을 지키는 <em>로컬 우선</em> 개인정보 보호.",
+      "lead": "소음 증거에는 대화 음성, 사적 공간, 정확한 거주지 좌표가 포함될 수 있습니다. SOUNDTEST.PRO는 사용자가 직접 내보내기를 실행하지 않는 한 모든 측정·녹음 데이터를 기기 내부에만 보관합니다.",
+      "cards": [
+        {"b": "마이크", "h3": "기기 내 실시간 분석", "p": "마이크 입력은 브라우저 내부에서만 연산되며, 녹음을 시작할 때만 음성이 저장됩니다."},
+        {"b": "카메라", "h3": "선택적 현장 촬영", "p": "미리보기, HUD 음향 사진 또는 워터마크 영상 촬영 시에만 사용됩니다."},
+        {"b": "위치 정보", "h3": "사용자가 정밀도 선택", "p": "GPS 좌표와 보고서 장소 표기에만 사용되며 원치 않으면 허용하지 않고 측정할 수 있습니다."},
+        {"b": "로컬 저장", "h3": "localStorage + IndexedDB", "p": "설정값은 localStorage에, 미디어 파일은 IndexedDB에 저장됩니다. 브라우저 데이터 삭제 시 지워질 수 있습니다."},
+        {"b": "내보내기", "h3": "사용자 실행 시에만 생성", "p": "PDF, CSV, JSON 매니페스트, 이미지·음성 파일은 내보내기를 누를 때만 생성됩니다."},
+        {"b": "처리 범위", "h3": "음성 파일 서버 업로드 없음", "p": "현장 녹음과 영상은 외부 서버로 전송되지 않으며, 로그인 시 계정 정보만 동기화됩니다."}
+      ],
+      "resp_b": "사용자 주의사항",
+      "resp_h2": "관련 법규를 준수하며 안전하게 기록하세요.",
+      "resp_li": [
+        "거주 지역의 음성·영상 녹음 동의 관련 법령을 준수하세요.",
+        "타인의 얼굴이나 정확한 동·호수 등 민감한 정보는 동의 없이 외부에 공개하지 마세요.",
+        "브라우저 저장소가 초기화될 수 있으므로 중요한 자료는 즉시 파일로 저장해 두세요."
+      ],
+      "notice": "계정 로그인 시 이메일과 이용권 상태만 동기화되며, 어떠한 녹음·촬영 미디어도 기기 외부로 전송되지 않습니다."
+    },
+    "about": {
+      "m_b": "우리의 사명",
+      "m_h2": "누구나 활용할 수 있는 객관적 음향 기록",
+      "m_p1": "층간소음과 생활환경 소음은 전 세계 수많은 아파트·임대주택 거주자들에게 큰 불편을 줍니다. 과거에는 객관적인 소음 기록을 남기려면 고가의 산업용 계측기나 전문 감정 기관이 필요했습니다.",
+      "m_p2": "SOUNDTEST.PRO는 음향 엔지니어와 소프트웨어 설계자들이 개발하여, 별도 앱 설치 없이 브라우저만으로 정밀 데시벨 측정, 스펙트럼 분석 및 위변조 방지 기록을 100% 로컬 환경에서 이용할 수 있도록 만들었습니다.",
+      "t_b": "음향 기술",
+      "t_h2": "IEC 61672 규격 기반 설계",
+      "t_p": "오디오 처리 엔진은 IEC 61672-1 Class 2 디지털 신호 처리 기준을 바탕으로 설계되었습니다:",
+      "t_li": [
+        "<strong>실효값(True RMS) 및 가중 필터:</strong> 실시간 A-가중(청감 보정), C-가중(저주파·기계음) 및 Z-가중(평탄 특성).",
+        "<strong>시간 동특성:</strong> 충격음용 Fast(125ms) 및 지속음용 Slow(1000ms) 응답 곡선.",
+        "<strong>통계 지표:</strong> 실시간 LAeq 및 L10, L50, L90 백분위 수치.",
+        "<strong>암호화 무결성:</strong> 분쟁 협의용 자료 체인을 보호하는 SHA-256 디지털 지문 및 GPS 타임스탬프."
+      ],
+      "c_b": "문의 및 지원",
+      "c_h2": "지원팀에 문의하기",
+      "c_p": "개인 사용자와 파트너를 위해 신속하고 성실한 고객 지원을 제공합니다:",
+      "c_h3": "공식 연락처 안내",
+      "c_li": [
+        "📬 <strong>일반 지원 및 문의:</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">support@soundtest.pro</a>",
+        "💳 <strong>결제 및 환불 지원:</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">billing@soundtest.pro</a>",
+        "🌐 <strong>공식 웹사이트:</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+        "⏱️ <strong>응답 시간:</strong> 월요일~금요일, 보통 24시간 이내 회신."
+      ]
+    }
+  },
+  "vi": {
+    "dl": {
+      "eyebrow": "Cài đặt & Sử dụng",
+      "h1": "Bắt đầu ngay trên <em>ứng dụng web</em>. Cài như PWA nếu trình duyệt hỗ trợ.",
+      "lead": "SOUNDTEST.PRO chạy ngay lập tức trên mọi trình duyệt hiện đại mà không cần cài đặt. Để ổn định nhất hãy dùng Chrome, Edge hoặc Safari qua HTTPS; cài PWA giúp thêm biểu tượng màn hình chính và chế độ toàn màn hình.",
+      "btn1": "Mở ứng dụng web",
+      "btn2": "Ưu tiên riêng tư",
+      "btn3": "Xem cập nhật",
+      "c1_b": "Sẵn sàng ngay",
+      "c1_h3": "Web / PWA",
+      "c1_p": "Dùng trực tiếp qua HTTPS. Trên iOS chọn Thêm vào MH chính hoặc cài đặt từ Chrome/Edge.",
+      "c1_btn": "Mở ứng dụng web",
+      "c2_b": "Lộ trình",
+      "c2_h3": "Bản máy tính ngoại tuyến",
+      "c2_p": "Dự kiến phát hành bản cục bộ mua một lần để đo ngoại tuyến, xuất tệp tại chỗ và lưu hồ sơ hiệu chuẩn không quảng cáo.",
+      "c3_b": "Tiếp theo",
+      "c3_h3": "Ứng dụng iOS / Android",
+      "c3_p": "Phát hành trên kho ứng dụng di động cần quy trình lưu tệp gốc và kiểm duyệt riêng của từng nền tảng.",
+      "req_b": "Hỗ trợ trình duyệt",
+      "req_h2": "Những gì trình duyệt cần",
+      "req_li": [
+        "Ngữ cảnh bảo mật: HTTPS, localhost hoặc 127.0.0.1.",
+        "Quyền micro để phân tích âm thanh trực tiếp.",
+        "Quyền máy ảnh chỉ khi bạn chụp ảnh hoặc quay video bằng chứng.",
+        "Quyền vị trí chỉ khi cần gắn tọa độ GPS và địa điểm.",
+        "IndexedDB để giữ tệp ghi sau khi tải lại trang."
+      ],
+      "notice": "Hỗ trợ PWA không đồng nghĩa đã phát hành trên App Store hay Google Play. Ghi âm chạy nền cấp hệ thống phụ thuộc quy định riêng của hệ điều hành."
+    },
+    "priv": {
+      "eyebrow": "Trung tâm tin cậy · Cục bộ trước tiên",
+      "h1": "Quyền riêng tư <em>xử lý cục bộ</em> cho dữ liệu tiếng ồn nhạy cảm.",
+      "lead": "Bản ghi tiếng ồn có thể chứa giọng nói, không gian riêng tư và địa chỉ chính xác. SOUNDTEST.PRO xử lý mọi dữ liệu ngay trên thiết bị trừ khi bạn chủ động xuất tệp.",
+      "cards": [
+        {"b": "Micro", "h3": "Phân tích trực tiếp tại máy", "p": "Luồng âm thanh được xử lý trong trình duyệt và chỉ lưu khi bạn bấm bắt đầu ghi âm hoặc quay video."},
+        {"b": "Máy ảnh", "h3": "Chỉ chụp khi bạn chọn", "p": "Chỉ dùng cho xem trước, ảnh đóng dấu HUD hoặc video đóng dấu theo thao tác của bạn."},
+        {"b": "Vị trí", "h3": "Bạn quyết định mức chi tiết", "p": "Dùng cho tọa độ GPS và địa điểm trong báo cáo. Bạn có thể không cấp quyền nếu chỉ cần đo mức âm."},
+        {"b": "Lưu trữ", "h3": "localStorage + IndexedDB", "p": "Cài đặt lưu ở localStorage và tệp media lưu ở IndexedDB; xóa dữ liệu trình duyệt có thể làm mất bản lưu tạm."},
+        {"b": "Xuất tệp", "h3": "Chỉ tạo khi bạn yêu cầu", "p": "Báo cáo PDF, CSV, JSON, ảnh, âm thanh và video chỉ được tạo khi bạn nhấn xuất hoặc lưu."},
+        {"b": "Phạm vi cục bộ", "h3": "Không tải âm thanh lên máy chủ", "p": "Bản ghi âm và hình ảnh của bạn không rời khỏi thiết bị; hệ thống chỉ đồng bộ trạng thái tài khoản khi đăng nhập."}
+      ],
+      "resp_b": "Trách nhiệm người dùng",
+      "resp_h2": "Ghi nhận tôn trọng và đúng quy định.",
+      "resp_li": [
+        "Tuân thủ quy định pháp luật địa phương về ghi âm và ghi hình.",
+        "Tránh chia sẻ khuôn mặt, số phòng riêng tư hoặc thông tin nhạy cảm khi chưa được phép.",
+        "Lưu tải các tệp quan trọng sớm vì bộ nhớ tạm của trình duyệt có thể bị dọn dẹp."
+      ],
+      "notice": "Tài khoản chỉ lưu email đăng nhập và trạng thái gói dịch vụ; không có bản ghi âm thanh hay video hiện trường nào bị tải lên đám mây."
+    },
+    "about": {
+      "m_b": "Sứ mệnh",
+      "m_h2": "Đưa công cụ ghi nhận âm học khách quan đến với mọi người",
+      "m_p1": "Ô nhiễm tiếng ồn ảnh hưởng đến hàng trăm triệu người sống tại chung cư, nhà trọ và khu dân cư. Trước đây, để ghi nhận bài bản thường phải thuê đơn vị đo đạc hoặc mua thiết bị công nghiệp đắt tiền.",
+      "m_p2": "SOUNDTEST.PRO được xây dựng bởi kỹ sư âm học và kiến trúc sư phần mềm nhằm mang khả năng đo decibel chính xác, phân tích phổ tần số và lưu dấu chứng cứ ngay trên trình duyệt — không cần cài đặt và bảo mật cục bộ 100%.",
+      "t_b": "Công nghệ âm học",
+      "t_h2": "Thiết kế theo tiêu chuẩn IEC 61672",
+      "t_p": "Bộ xử lý âm thanh được thiết kế bám sát tiêu chuẩn xử lý tín hiệu số IEC 61672-1 Cấp 2:",
+      "t_li": [
+        "<strong>RMS thực &amp; bộ lọc trọng số:</strong> Trọng số A (tai người), C (âm trầm/máy móc) và Z (phẳng) theo thời gian thực.",
+        "<strong>Động học thời gian:</strong> Đường đáp ứng Fast (125 ms) và Slow (1000 ms) cho tiếng va đập lẫn tiếng ồn liên tục.",
+        "<strong>Chỉ số thống kê:</strong> LAeq liên tục cùng các phân vị L10, L50 và L90.",
+        "<strong>Toàn vẹn mật mã:</strong> Dấu vân tay SHA-256 và dấu thời gian GPS bảo vệ chuỗi dữ liệu khách quan."
+      ],
+      "c_b": "Liên hệ &amp; Hỗ trợ",
+      "c_h2": "Liên hệ đội ngũ của chúng tôi",
+      "c_p": "Chúng tôi cam kết phản hồi nhanh chóng và hữu ích cho người dùng cũng như đối tác:",
+      "c_h3": "Thông tin liên hệ chính thức",
+      "c_li": [
+        "📬 <strong>Hỗ trợ chung &amp; giải đáp:</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">support@soundtest.pro</a>",
+        "💳 <strong>Thanh toán &amp; hoàn tiền:</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">billing@soundtest.pro</a>",
+        "🌐 <strong>Trang web chính thức:</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+        "⏱️ <strong>Thời gian hỗ trợ:</strong> Thứ Hai – Thứ Sáu, thường phản hồi trong vòng 24 giờ."
+      ]
+    }
+  },
+  "th": {
+    "dl": {
+      "eyebrow": "การใช้งานและติดตั้ง",
+      "h1": "เริ่มต้นด้วย <em>เว็บแอป</em> ได้ทันที หรือติดตั้งเป็น PWA บนเบราว์เซอร์ที่รองรับ",
+      "lead": "SOUNDTEST.PRO ทำงานได้ทันทีบนเบราว์เซอร์ยุคใหม่โดยไม่ต้องติดตั้งแอป แนะนำให้ใช้ผ่าน HTTPS บน Chrome, Edge หรือ Safari และสามารถเพิ่มลงหน้าจอหลัก (PWA) เพื่อเปิดแบบเต็มหน้าจอได้",
+      "btn1": "เปิดเว็บแอป",
+      "btn2": "ความเป็นส่วนตัวก่อน",
+      "btn3": "ดูการอัปเดต",
+      "c1_b": "พร้อมใช้งานทันที",
+      "c1_h3": "Web / PWA",
+      "c1_p": "ใช้งานตรงผ่าน HTTPS บน iOS กดเพิ่มไปยังหน้าจอโฮม หรือติดตั้งจาก Chrome/Edge ได้เลย",
+      "c1_btn": "เปิดเว็บแอป",
+      "c2_b": "แผนพัฒนา",
+      "c2_h3": "เวอร์ชันเดสก์ท็อปออฟไลน์",
+      "c2_p": "วางแผนเป็นแบบซื้อครั้งเดียวสำหรับการวัดแบบออฟไลน์ ส่งออกไฟล์ในเครื่อง และเก็บโปรไฟล์สอบเทียบแบบไร้โฆษณา",
+      "c3_b": "ในอนาคต",
+      "c3_h3": "แอป iOS / Android",
+      "c3_p": "การปล่อยบนสโตร์มือถือต้องรองรับระบบจัดการสิทธิ์พื้นหลังและการบันทึกไฟล์เฉพาะของแต่ละแพลตฟอร์ม",
+      "req_b": "ความเข้ากันได้",
+      "req_h2": "สิ่งที่เบราว์เซอร์ของคุณต้องการ",
+      "req_li": [
+        "สภาพแวดล้อมปลอดภัย: HTTPS, localhost หรือ 127.0.0.1",
+        "สิทธิ์ไมโครโฟนสำหรับวิเคราะห์ระดับเสียงแบบเรียลไทม์",
+        "สิทธิ์กล้องเฉพาะเมื่อถ่ายภาพหรือวิดีโอหลักฐาน",
+        "สิทธิ์ตำแหน่งเฉพาะเมื่อต้องการแนบพิกัด GPS และสถานที่",
+        "IndexedDB เพื่อรักษาไฟล์บันทึกหลังรีเฟรชหน้าเว็บ"
+      ],
+      "notice": "การรองรับ PWA ไม่ได้หมายถึงการเปิดให้ดาวน์โหลดบน App Store หรือ Google Play การบันทึกเสียงพื้นหลังระดับระบบยังขึ้นอยู่กับข้อกำหนดของแต่ละระบบปฏิบัติการ"
+    },
+    "priv": {
+      "eyebrow": "ศูนย์ความเชื่อมั่น · ประมวลผลในเครื่อง",
+      "h1": "ความเป็นส่วนตัว <em>ในเครื่องเป็นหลัก</em> สำหรับบันทึกเสียงที่ละเอียดอ่อน",
+      "lead": "บันทึกเสียงอาจมีเสียงสนทนา พื้นที่ส่วนตัว และพิกัดที่พักอาศัย SOUNDTEST.PRO ประมวลผลข้อมูลทั้งหมดบนอุปกรณ์ของคุณเท่านั้น เว้นแต่คุณจะสั่งส่งออกไฟล์ด้วยตนเอง",
+      "cards": [
+        {"b": "ไมโครโฟน", "h3": "วิเคราะห์สดในอุปกรณ์", "p": "สัญญาณไมโครโฟนถูกคำนวณภายในเบราว์เซอร์ เสียงจะถูกบันทึกเมื่อคุณกดเริ่มอัดเท่านั้น"},
+        {"b": "กล้อง", "h3": "ถ่ายเมื่อคุณต้องการ", "p": "ใช้เฉพาะการดูตัวอย่าง ภาพถ่าย HUD หรือวิดีโอพร้อมลายน้ำตามคำสั่งของคุณ"},
+        {"b": "ตำแหน่ง", "h3": "คุณเลือกความละเอียดได้", "p": "ใช้สำหรับพิกัด GPS และชื่อสถานที่ในรายงาน หากไม่ต้องการแนบพิกัดสามารถปิดสิทธิ์ได้"},
+        {"b": "การจัดเก็บ", "h3": "localStorage + IndexedDB", "p": "การตั้งค่าเก็บใน localStorage และไฟล์สื่อเก็บใน IndexedDB การล้างแคชเบราว์เซอร์อาจลบข้อมูลเหล่านี้"},
+        {"b": "การส่งออก", "h3": "สร้างเมื่อคุณสั่งเท่านั้น", "p": "ไฟล์ PDF, CSV, JSON, ภาพ เสียง และวิดีโอจะถูกสร้างเฉพาะเมื่อคุณกดส่งออกหรือบันทึก"},
+        {"b": "ขอบเขตข้อมูล", "h3": "ไม่อัปโหลดเสียงขึ้นคลาวด์", "p": "เสียงและภาพจากหน้างานไม่ถูกส่งไปยังเซิร์ฟเวอร์ภายนอก มีเพียงสถานะบัญชีเมื่อเข้าสู่ระบบเท่านั้น"}
+      ],
+      "resp_b": "ความรับผิดชอบของผู้ใช้",
+      "resp_h2": "บันทึกอย่างเหมาะสมและเคารพกฎหมาย",
+      "resp_li": [
+        "ปฏิบัติตามกฎหมายท้องถิ่นเกี่ยวกับการบันทึกเสียงและวิดีโอเสมอ",
+        "หลีกเลี่ยงการเผยแพร่ใบหน้า หมายเลขห้องส่วนตัว หรือข้อมูลอ่อนไหวโดยไม่ได้รับอนุญาต",
+        "ส่งออกไฟล์สำคัญเก็บไว้ทันที เพราะพื้นที่จัดเก็บของเบราว์เซอร์อาจถูกล้างได้"
+      ],
+      "notice": "ระบบบัญชีจะเก็บเฉพาะอีเมลและสถานะแพ็กเกจของคุณเท่านั้น ไม่มีไฟล์เสียงหรือภาพหลักฐานใดถูกส่งออกจากอุปกรณ์"
+    },
+    "about": {
+      "m_b": "พันธกิจของเรา",
+      "m_h2": "ช่วยให้ทุกคนเข้าถึงการบันทึกหลักฐานเสียงที่เป็นกลาง",
+      "m_p1": "มลพิษทางเสียงและเสียงรบกวนในที่พักอาศัยส่งผลกระทบต่อผู้คนนับล้านทั่วโลก แต่เดิมการบันทึกเสียงอย่างเป็นระบบมักต้องจ้างผู้เชี่ยวชาญหรือซื้อเครื่องวัดระดับเสียงราคาสูง",
+      "m_p2": "SOUNDTEST.PRO พัฒนาโดยวิศวกรด้านเสียงและสถาปนิกซอฟต์แวร์ เพื่อให้การวัดเดซิเบล การวิเคราะห์สเปกตรัม และการบันทึกหลักฐานป้องกันการแก้ไขทำได้ทันทีในเบราว์เซอร์ โดยไม่ต้องติดตั้งและรักษาความเป็นส่วนตัวในเครื่อง 100%",
+      "t_b": "เทคโนโลยีทางเสียง",
+      "t_h2": "ออกแบบตามแนวทางมาตรฐาน IEC 61672",
+      "t_p": "ระบบประมวลผลเสียงของเราออกแบบโดยอ้างอิงข้อกำหนดการประมวลผลสัญญาณดิจิทัล IEC 61672-1 Class 2:",
+      "t_li": [
+        "<strong>True RMS &amp; ตัวกรองถ่วงน้ำหนัก:</strong> การถ่วงน้ำหนัก A (การได้ยินมนุษย์), C (เสียงเบส/เครื่องจักร) และ Z (ตอบสนองราบเรียบ) แบบเรียลไทม์",
+        "<strong>การตอบสนองตามเวลา:</strong> โค้ง Fast (125ms) และ Slow (1000ms) สำหรับเสียงกระแทกและเสียงต่อเนื่อง",
+        "<strong>ตัวชี้วัดทางสถิติ:</strong> ค่า LAeq ต่อเนื่องควบคู่กับค่าเปอร์เซ็นไทล์ L10, L50 และ L90",
+        "<strong>ความสมบูรณ์เชิงรหัส:</strong> ลายนิ้วมือดิจิทัล SHA-256 และการประทับเวลา GPS เพื่อรักษาความน่าเชื่อถือของข้อมูล"
+      ],
+      "c_b": "ติดต่อและช่วยเหลือ",
+      "c_h2": "ติดต่อทีมงานของเรา",
+      "c_p": "เราพร้อมให้บริการตอบคำถามและช่วยเหลือผู้ใช้งานและพันธมิตรอย่างรวดเร็ว:",
+      "c_h3": "ช่องทางติดต่ออย่างเป็นทางการ",
+      "c_li": [
+        "📬 <strong>ฝ่ายสนับสนุนทั่วไป:</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">support@soundtest.pro</a>",
+        "💳 <strong>การชำระเงินและการคืนเงิน:</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">billing@soundtest.pro</a>",
+        "🌐 <strong>เว็บไซต์ทางการ:</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+        "⏱️ <strong>เวลาทำการ:</strong> วันจันทร์ – ศุกร์ ปกติตอบกลับภายใน 24 ชั่วโมง"
+      ]
+    }
+  }
+}

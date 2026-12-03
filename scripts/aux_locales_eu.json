@@ -1,0 +1,230 @@
+{
+  "es": {
+    "dl": {
+      "eyebrow": "Distribución",
+      "h1": "Comience con la <em>app web</em>. Instale como PWA cuando su navegador lo permita.",
+      "lead": "SOUNDTEST.PRO funciona al instante en cualquier navegador moderno sin instalación obligatoria. Para la mejor experiencia use Chrome, Edge o Safari sobre HTTPS; instalar la PWA añade icono de inicio y pantalla completa.",
+      "btn1": "Abrir app web",
+      "btn2": "Privacidad primero",
+      "btn3": "Ver novedades",
+      "c1_b": "Disponible ahora",
+      "c1_h3": "Web / PWA",
+      "c1_p": "Úselo directamente desde HTTPS. En iOS añádalo a la pantalla de inicio o instálelo desde Chrome o Edge.",
+      "c1_btn": "Abrir app web",
+      "c2_b": "En desarrollo",
+      "c2_h3": "Versión escritorio sin conexión",
+      "c2_p": "Planificada como licencia local de pago único para monitoreo sin conexión, exportación local, perfiles de calibración y cero anuncios.",
+      "c3_b": "Próximamente",
+      "c3_h3": "Apps nativas iOS / Android",
+      "c3_p": "Las versiones para tiendas oficiales requieren gestión de permisos nativos, guardado local del sistema y validación en dispositivos reales.",
+      "req_b": "Compatibilidad",
+      "req_h2": "Qué necesita su navegador",
+      "req_li": [
+        "Entorno seguro: HTTPS, localhost o 127.0.0.1.",
+        "Permiso de micrófono para el análisis sonoro en vivo.",
+        "Permiso de cámara únicamente para fotos o vídeos de evidencia.",
+        "Permiso de ubicación únicamente para GPS, enlaces de mapa y lugar.",
+        "IndexedDB para conservar grabaciones tras recargar cuando sea compatible."
+      ],
+      "notice": "La compatibilidad con PWA es independiente de una publicación en App Store o Google Play. La grabación en segundo plano nativa y los permisos del sistema operativo siguen ciclos de revisión propios."
+    },
+    "priv": {
+      "eyebrow": "Centro de confianza · Local primero",
+      "h1": "Privacidad <em>local primero</em> para grabaciones de ruido sensibles.",
+      "lead": "Un registro acústico puede incluir voces, personas, espacios privados y ubicación exacta. SOUNDTEST.PRO procesa las grabaciones y mediciones en su dispositivo salvo que usted decida exportarlas.",
+      "cards": [
+        {"b": "Micrófono", "h3": "Análisis en vivo local", "p": "La señal del micrófono se analiza dentro del navegador. El audio solo se guarda cuando inicia una grabación."},
+        {"b": "Cámara", "h3": "Captura opcional", "p": "Solo se usa para vista previa, fotos de evidencia acústica o vídeo con marca de agua bajo su control directo."},
+        {"b": "Ubicación", "h3": "Usted elige el detalle", "p": "Usada para coordenadas GPS y etiqueta de lugar en el informe. La geocodificación inversa consulta solo cuando se solicita."},
+        {"b": "Almacenamiento", "h3": "localStorage + IndexedDB", "p": "Ajustes y metadatos se guardan en localStorage y los archivos multimedia en IndexedDB; limpiar el navegador puede borrarlos."},
+        {"b": "Exportaciones", "h3": "Solo bajo su acción", "p": "Los archivos PDF, CSV, JSON, imágenes, audio y vídeo se generan únicamente cuando usted pulsa exportar o guardar."},
+        {"b": "Alcance local", "h3": "Sin subida de audios", "p": "Sus audios y grabaciones nunca se suben a la nube; únicamente se sincroniza la sesión de cuenta cuando inicia sesión."}
+      ],
+      "resp_b": "Responsabilidad de uso",
+      "resp_h2": "Grabe con respeto y dentro de la ley.",
+      "resp_li": [
+        "Cumpla siempre la normativa local sobre grabación de audio y vídeo.",
+        "Evite compartir rostros, espacios privados, números de vivienda exactos o datos sensibles sin permiso.",
+        "Descargue y guarde sus archivos importantes cuanto antes porque la caché del navegador puede limpiarse."
+      ],
+      "notice": "Las funciones de cuenta conservan únicamente su correo de acceso y estado de suscripción; ningún archivo multimedia o audio de campo abandona su dispositivo."
+    },
+    "about": {
+      "m_b": "Nuestra misión",
+      "m_h2": "Hacer accesible la documentación acústica objetiva",
+      "m_p1": "La contaminación acústica y los ruidos vecinales afectan a millones de personas en apartamentos, zonas comerciales y barrios residenciales. Tradicionalmente, documentar estos episodios requería contratar peritos acústicos o comprar sonómetros industriales costosos.",
+      "m_p2": "SOUNDTEST.PRO fue creado por ingenieros de sonido y arquitectos de software para llevar la medición de decibelios, el análisis espectral y la documentación civil verificable directamente al navegador, sin instalación y con privacidad 100 % local.",
+      "t_b": "Tecnología acústica",
+      "t_h2": "Diseñado conforme a estándares IEC 61672",
+      "t_p": "Nuestro motor de procesamiento de audio sigue los principios de procesamiento digital IEC 61672-1 Clase 2:",
+      "t_li": [
+        "<strong>RMS real y filtros de ponderación:</strong> Ponderación A (oído humano), C (graves y maquinaria) y Z (respuesta plana) en tiempo real.",
+        "<strong>Dinámica temporal:</strong> Curvas de integración Fast (125 ms) y Slow (1000 ms) para impactos breves y ruidos continuos.",
+        "<strong>Métricas estadísticas:</strong> LAeq continuo junto a percentiles L10, L50 y L90.",
+        "<strong>Integridad criptográfica:</strong> Huella digital SHA-256 y sellado horario GPS para resguardar su cadena de documentación."
+      ],
+      "c_b": "Contacto y soporte",
+      "c_h2": "Contacte con nuestro equipo",
+      "c_p": "Ofrecemos atención rápida y útil tanto a usuarios particulares como a socios:",
+      "c_h3": "Canales oficiales de contacto",
+      "c_li": [
+        "📬 <strong>Soporte general y consultas:</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">support@soundtest.pro</a>",
+        "💳 <strong>Facturación y reembolsos:</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">billing@soundtest.pro</a>",
+        "🌐 <strong>Sitio web oficial:</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+        "⏱️ <strong>Horario de atención:</strong> Lunes a viernes, respuesta habitual en menos de 24 horas."
+      ]
+    }
+  },
+  "fr": {
+    "dl": {
+      "eyebrow": "Distribution",
+      "h1": "Démarrez avec <em>l'application web</em>. Installez en PWA si votre navigateur le permet.",
+      "lead": "SOUNDTEST.PRO fonctionne instantanément dans tout navigateur moderne sans installation. Pour une expérience optimale, utilisez Chrome, Edge ou Safari en HTTPS ; l'installation PWA ajoute une icône et un affichage plein écran.",
+      "btn1": "Ouvrir l'app web",
+      "btn2": "Confidentialité d'abord",
+      "btn3": "Voir les nouveautés",
+      "c1_b": "Disponible",
+      "c1_h3": "Web / PWA",
+      "c1_p": "Utilisable directement en HTTPS. Ajoutez à l'écran d'accueil sur iOS ou installez depuis Chrome/Edge.",
+      "c1_btn": "Ouvrir l'app web",
+      "c2_b": "Feuille de route",
+      "c2_h3": "Version bureau hors ligne",
+      "c2_p": "Prévue comme licence locale à achat unique pour le suivi hors ligne, l'export local et les profils d'étalonnage sans publicité.",
+      "c3_b": "Plus tard",
+      "c3_h3": "Applications iOS / Android",
+      "c3_p": "Les sorties sur stores mobiles nécessitent les flux d'enregistrement natifs et la validation sur appareils réels.",
+      "req_b": "Compatibilité",
+      "req_h2": "Ce dont votre navigateur a besoin",
+      "req_li": [
+        "Contexte sécurisé : HTTPS, localhost ou 127.0.0.1.",
+        "Autorisation du microphone pour l'analyse sonore en direct.",
+        "Autorisation de la caméra uniquement pour photos ou vidéos de preuve.",
+        "Autorisation de localisation uniquement pour GPS et adresse.",
+        "IndexedDB pour conserver les médias après actualisation."
+      ],
+      "notice": "Le support PWA est distinct d'une publication sur App Store ou Google Play. L'enregistrement natif en arrière-plan dépend des règles de chaque système mobile."
+    },
+    "priv": {
+      "eyebrow": "Centre de confiance · Local d'abord",
+      "h1": "Confidentialité <em>locale par conception</em> pour vos relevés sensibles.",
+      "lead": "Un enregistrement sonore peut capter des voix, des lieux privés et une position précise. SOUNDTEST.PRO conserve tous vos enregistrements sur votre appareil tant que vous ne les exportez pas.",
+      "cards": [
+        {"b": "Microphone", "h3": "Analyse locale en direct", "p": "Le flux micro est analysé localement dans le navigateur. L'audio n'est conservé que lorsque vous lancez un enregistrement."},
+        {"b": "Caméra", "h3": "Capture facultative", "p": "Utilisée uniquement pour l'aperçu, les photos HUD ou la vidéo filigranée à votre initiative."},
+        {"b": "Localisation", "h3": "Vous choisissez la précision", "p": "Sert au GPS et au libellé d'adresse dans le rapport. Le géocodage inverse n'est sollicité qu'à la demande."},
+        {"b": "Stockage", "h3": "localStorage + IndexedDB", "p": "Les réglages sont en localStorage et les médias dans IndexedDB ; effacer le navigateur peut supprimer ces données locales."},
+        {"b": "Exports", "h3": "Uniquement sur votre action", "p": "Les fichiers PDF, CSV, JSON, photos, audios et vidéos ne sont générés que lorsque vous cliquez sur exporter."},
+        {"b": "Périmètre local", "h3": "Aucun envoi audio cloud", "p": "Vos enregistrements audio et vidéo ne quittent jamais votre appareil ; seul l'état du compte est synchronisé."}
+      ],
+      "resp_b": "Responsabilité",
+      "resp_h2": "Enregistrez dans le respect de la loi.",
+      "resp_li": [
+        "Respectez les lois locales relatives à l'enregistrement audio et vidéo.",
+        "Évitez de partager des visages, logements privés ou données sensibles sans accord.",
+        "Sauvegardez rapidement vos fichiers importants car le cache navigateur peut être vidé."
+      ],
+      "notice": "Les fonctionnalités de compte ne conservent que votre e-mail et votre statut d'abonnement ; aucun fichier audio ou média de terrain n'est téléversé."
+    },
+    "about": {
+      "m_b": "Notre mission",
+      "m_h2": "Rendre la documentation acoustique accessible à tous",
+      "m_p1": "Les nuisances sonores touchent des centaines de millions de personnes dans les logements collectifs, zones urbaines et quartiers résidentiels. Jusqu'ici, documenter ces troubles exigeait un acousticien ou un sonomètre industriel coûteux.",
+      "m_p2": "SOUNDTEST.PRO a été conçu par des ingénieurs acousticiens et développeurs pour rendre la mesure en décibels, l'analyse spectrale et les dossiers civils infalsifiables accessibles dans tout navigateur, sans installation et en local.",
+      "t_b": "Technologie acoustique",
+      "t_h2": "Conçu selon les normes CEI 61672",
+      "t_p": "Notre moteur de traitement suit les principes de traitement numérique CEI 61672-1 Classe 2 :",
+      "t_li": [
+        "<strong>RMS réel et filtres :</strong> Pondérations A (ouïe humaine), C (basses et machines) et Z (linéaire) en temps réel.",
+        "<strong>Dynamique temporelle :</strong> Courbes Fast (125 ms) et Slow (1000 ms) pour chocs brefs et bruits continus.",
+        "<strong>Indicateurs statistiques :</strong> LAeq continu accompagné des percentiles L10, L50 et L90.",
+        "<strong>Intégrité cryptographique :</strong> Empreinte SHA-256 et horodatage GPS pour sécuriser vos dossiers."
+      ],
+      "c_b": "Contact et support",
+      "c_h2": "Contacter notre équipe",
+      "c_p": "Nous offrons une assistance réactive aux utilisateurs comme aux partenaires :",
+      "c_h3": "Coordonnées officielles",
+      "c_li": [
+        "📬 <strong>Support général :</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">support@soundtest.pro</a>",
+        "💳 <strong>Facturation et remboursements :</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">billing@soundtest.pro</a>",
+        "🌐 <strong>Site officiel :</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+        "⏱️ <strong>Disponibilité :</strong> Du lundi au vendredi, réponse sous 24 heures en moyenne."
+      ]
+    }
+  },
+  "de": {
+    "dl": {
+      "eyebrow": "Bereitstellung",
+      "h1": "Starten Sie mit der <em>Web-App</em>. Bei Unterstützung direkt als PWA installierbar.",
+      "lead": "SOUNDTEST.PRO läuft sofort in jedem modernen Browser ohne Installation. Für beste Ergebnisse nutzen Sie Chrome, Edge oder Safari über HTTPS; eine PWA-Installation fügt Startbildschirm-Symbol und Vollbildmodus hinzu.",
+      "btn1": "Web-App öffnen",
+      "btn2": "Datenschutz zuerst",
+      "btn3": "Änderungen ansehen",
+      "c1_b": "Jetzt verfügbar",
+      "c1_h3": "Web / PWA",
+      "c1_p": "Direkt über HTTPS nutzbar. Auf iOS zum Home-Bildschirm hinzufügen oder in Chrome/Edge installieren.",
+      "c1_btn": "Web-App öffnen",
+      "c2_b": "Geplant",
+      "c2_h3": "Desktop-Offline-Version",
+      "c2_p": "Geplant als lokale Einmal-Lizenz für Offline-Messung, lokalen Export und Kalibrierprofile ohne Werbung.",
+      "c3_b": "Später",
+      "c3_h3": "iOS / Android Apps",
+      "c3_p": "Native Store-Releases erfordern plattformspezifische Speicherabläufe und Gerätefreigaben.",
+      "req_b": "Browser-Support",
+      "req_h2": "Was Ihr Browser benötigt",
+      "req_li": [
+        "Sichere Umgebung: HTTPS, localhost oder 127.0.0.1.",
+        "Mikrofonfreigabe für die Live-Schallanalyse.",
+        "Kamerafreigabe nur für Beweisfotos oder Videos.",
+        "Standortfreigabe nur für GPS und Ortsangaben.",
+        "IndexedDB zum Erhalt von Aufnahmen nach dem Neuladen."
+      ],
+      "notice": "PWA-Unterstützung ersetzt keine Store-Zulassung im App Store oder Play Store. Native Hintergrundaufnahmen unterliegen eigenen Systemvorgaben."
+    },
+    "priv": {
+      "eyebrow": "Trust Center · Lokal zuerst",
+      "h1": "<em>Lokaler Datenschutz</em> für sensible Lärmaufzeichnungen.",
+      "lead": "Schallaufnahmen können Stimmen, private Räume und genaue Standorte enthalten. SOUNDTEST.PRO verarbeitet Ihre Daten ausschließlich lokal auf dem Gerät, bis Sie sie selbst exportieren.",
+      "cards": [
+        {"b": "Mikrofon", "h3": "Lokale Live-Analyse", "p": "Der Mikrofonstream wird direkt im Browser ausgewertet. Audio wird nur gespeichert, wenn Sie eine Aufnahme starten."},
+        {"b": "Kamera", "h3": "Optionale Erfassung", "p": "Wird nur auf Ihren Wunsch für Vorschau, Akustik-Fotos oder Videos mit Wasserzeichen genutzt."},
+        {"b": "Standort", "h3": "Sie wählen die Genauigkeit", "p": "Für GPS und Ortsangaben im Bericht. Eine Rückwärts-Geokodierung erfolgt nur bei entsprechender Freigabe."},
+        {"b": "Speicher", "h3": "localStorage + IndexedDB", "p": "Einstellungen liegen im localStorage, Mediendateien in IndexedDB; das Löschen von Browserdaten kann sie entfernen."},
+        {"b": "Exporte", "h3": "Nur auf Ihre Anweisung", "p": "PDF, CSV, JSON, Fotos, Audio und Video werden erst erzeugt, wenn Sie aktiv auf Exportieren klicken."},
+        {"b": "Lokal-Prinzip", "h3": "Kein Cloud-Audio-Upload", "p": "Ihre Ton- und Videoaufnahmen werden niemals hochgeladen; nur der Anmeldestatus wird bei Konto-Login synchronisiert."}
+      ],
+      "resp_b": "Verantwortung",
+      "resp_h2": "Rücksichtsvoll und rechtskonform aufnehmen.",
+      "resp_li": [
+        "Beachten Sie die örtlichen Gesetze zu Ton- und Videoaufnahmen.",
+        "Teilen Sie keine Gesichter, Privaträume oder sensiblen Daten ohne Einwilligung.",
+        "Sichern Sie wichtige Aufnahmen zeitnah lokal, da Browserspeicher geleert werden kann."
+      ],
+      "notice": "Kontofunktionen speichern lediglich Ihre E-Mail-Adresse und Ihren Lizenzstatus; keinerlei Audio- oder Mediendateien verlassen Ihr Gerät."
+    },
+    "about": {
+      "m_b": "Unsere Mission",
+      "m_h2": "Objektive Lärmdokumentation für alle zugänglich machen",
+      "m_p1": "Umgebungs- und Nachbarschaftslärm belastet weltweit Millionen Menschen in Mietwohnungen und Wohngebieten. Bisher erforderten belastbare Nachweise teure Akustikgutachter oder professionelle Schallpegelmesser.",
+      "m_p2": "SOUNDTEST.PRO wurde von Akustikingenieuren und Softwarearchitekten entwickelt, um präzise Dezibelmessung, Spektralanalyse und manipulationssichere Dokumentation direkt im Browser bereitzustellen — ohne Installation und 100 % lokal.",
+      "t_b": "Akustik-Technologie",
+      "t_h2": "Entwickelt nach IEC-61672-Standards",
+      "t_p": "Unsere Audio-Engine orientiert sich an den digitalen Signalverarbeitungsnormen IEC 61672-1 Klasse 2:",
+      "t_li": [
+        "<strong>Echtes RMS &amp; Bewertungsfilter:</strong> A-Bewertung (menschliches Gehör), C-Bewertung (Tiefton/Maschinen) und Z-Bewertung (linear) in Echtzeit.",
+        "<strong>Zeitdynamik:</strong> Fast- (125 ms) und Slow-Kurven (1000 ms) für kurze Impulse wie dauerhaften Lärm.",
+        "<strong>Statistische Kennwerte:</strong> Kontinuierlicher LAeq sowie L10-, L50- und L90-Perzentile.",
+        "<strong>Kryptografische Integrität:</strong> SHA-256-Fingerabdruck und GPS-Zeitstempel für nachvollziehbare Protokolle."
+      ],
+      "c_b": "Kontakt &amp; Support",
+      "c_h2": "Kontakt zu unserem Team",
+      "c_p": "Wir unterstützen Privatnutzer und Partner schnell und zuverlässig:",
+      "c_h3": "Offizielle Kontaktdaten",
+      "c_li": [
+        "📬 <strong>Allgemeiner Support:</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">support@soundtest.pro</a>",
+        "💳 <strong>Abrechnung &amp; Erstattungen:</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:700;\">billing@soundtest.pro</a>",
+        "🌐 <strong>Offizielle Website:</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+        "⏱️ <strong>Erreichbarkeit:</strong> Montag bis Freitag, Antwort meist innerhalb von 24 Stunden."
+      ]
+    }
+  }
+}

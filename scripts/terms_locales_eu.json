@@ -1,0 +1,164 @@
+{
+  "es": {
+    "eyebrow": "Acuerdo Legal",
+    "h1": "Términos del Servicio",
+    "lead": "Fecha de vigor: 5 de octubre de 2026 · Términos oficiales que regulan el uso de SOUNDTEST.PRO, suscripciones, facturación, cancelaciones y derechos del cliente.",
+    "sum_b": "Resumen",
+    "sum_h3": "Puntos Clave",
+    "sum_p": "SOUNDTEST.PRO ofrece medición acústica de alta precisión y documentación digital criptográfica. Todo el análisis de audio se realiza en su dispositivo (local primero). Las suscripciones se pueden cancelar en cualquier momento en un clic y las compras elegibles cuentan con nuestra garantía de reembolso de 14 días. Soporte directo en <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">support@soundtest.pro</a>.",
+    "s1_h2": "1. Aceptación de los Términos",
+    "s1_p": "Al acceder a nuestro sitio web (<a href=\"https://soundtest.pro/\">soundtest.pro</a>), utilizar la aplicación web o adquirir cualquier licencia digital de pago, acepta quedar vinculado por estos Términos del Servicio («Términos») y nuestra <a href=\"/es/privacy.html\" style=\"color:var(--accent);\">Política de Privacidad</a>. Si no está de acuerdo, deje de utilizar el Servicio de inmediato.",
+    "s2_h2": "2. Descripción del Servicio",
+    "s2_p1": "SOUNDTEST.PRO ofrece una plataforma web nativa de medición acústica y documentación digital: estimación de decibelios en tiempo real (dBA, dBC, dBZ), nivel continuo equivalente (LAeq), percentiles estadísticos (L10, L50, L90), ponderación temporal Fast/Slow, espectro FFT, huella criptográfica SHA-256, etiquetado GPS y exportación de informes PDF/CSV.",
+    "s2_p2": "Nuestros algoritmos siguen principios de medición acústica IEC 61672-1 Clase 2. Todo el análisis de micrófono y las grabaciones permanecen localmente en su navegador y dispositivo.",
+    "s3_h2": "3. Suscripciones, Precios y Facturación",
+    "s3_p1": "SOUNDTEST.PRO ofrece acceso gratuito de referencia y planes de pago:",
+    "s3_li": [
+      "<strong>Pase Único ($1.99)</strong>: Desbloqueo único de informe civil sin marca de agua con sello SHA-256.",
+      "<strong>Pro Mensual ($4.99 / mes)</strong>: Acceso completo al Modo Centinela Nocturno, dossiers multidía y exportación PDF limpia ilimitada durante 30 días.",
+      "<strong>Pro Anual ($24.99 / año)</strong>: Acceso completo durante 365 días con actualizaciones prioritarias y plantillas.",
+      "<strong>Licencia Vitalicia ($79.99)</strong>: Acceso perpetuo completo mediante pago único sin cuotas recurrentes."
+    ],
+    "s3_p2": "Todos los pagos internacionales se procesan de forma segura mediante nuestro comerciante autorizado <strong>Creem.io</strong> (o socios autorizados), que gestiona facturación, impuestos (IVA) y seguridad. El precio se muestra claramente antes de confirmar el pedido.",
+    "s4_h2": "4. Renovación Automática y Cancelación",
+    "s4_p": "Para planes de suscripción recurrente (Pro Mensual y Pro Anual):",
+    "s4_li": [
+      "<strong>Renovación automática</strong>: Las suscripciones se renuevan al final de cada periodo salvo cancelación previa.",
+      "<strong>Cancelación en 1 clic</strong>: Puede cancelar en cualquier momento sin penalización desde su panel (<a href=\"/es/auth.html\" style=\"color:var(--accent);\">soundtest.pro/auth.html</a>) o escribiendo a <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);\">support@soundtest.pro</a>.",
+      "<strong>Acceso tras cancelar</strong>: Mantiene acceso completo a las funciones Pro hasta finalizar el periodo ya abonado sin cargos adicionales."
+    ],
+    "s5_h2": "5. Política de Reembolso de 14 Días",
+    "s5_p1": "Respaldamos la calidad de SOUNDTEST.PRO con una garantía justa de reembolso de 14 días:",
+    "s5_li": [
+      "<strong>Reembolso de suscripciones</strong>: Si no queda satisfecho con Pro Mensual o Pro Anual dentro de los 14 días desde la compra o renovación inicial, escriba a <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);\">support@soundtest.pro</a> o <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);\">billing@soundtest.pro</a>.",
+      "<strong>Informes únicos</strong>: Debido a la entrega inmediata del bien digital, los desbloqueos únicos ya generados y exportados no son reembolsables salvo error técnico que impida su generación."
+    ],
+    "s5_p2": "Para más detalles, consulte nuestra <a href=\"/es/refund.html\" style=\"color:var(--accent);\">Política de Reembolso</a>.",
+    "s6_h2": "6. Propiedad de los Datos y Privacidad",
+    "s6_p1": "Usted conserva el 100 % de los derechos de propiedad sobre todos los datos acústicos, clips de audio, vídeos, fotografías e informes generados. Nunca subimos, almacenamos ni monetizamos sus grabaciones en servidores externos.",
+    "s6_p2": "Dado que los datos residen en el almacenamiento de su navegador (IndexedDB y localStorage), es responsable de exportar copias de seguridad antes de limpiar los datos del navegador.",
+    "s7_h2": "7. Uso Lícito y Normativa de Grabación",
+    "s7_p": "Acepta utilizar el Servicio exclusivamente para fines lícitos. Al grabar audio o captar imágenes, es el único responsable de cumplir la normativa local sobre consentimiento de grabaciones. SOUNDTEST.PRO declina cualquier responsabilidad por usos ilícitos.",
+    "s8_h2": "8. Límites Metrológicos y Verificación Profesional",
+    "s8_p1": "SOUNDTEST.PRO está diseñado para referencia acústica ambiental, mediación entre propietarios e inquilinos, comunidades de vecinos e investigación preliminar. Aunque nuestro filtrado sigue especificaciones IEC 61672-1 Clase 2, los micrófonos de consumo presentan tolerancias físicas propias.",
+    "s8_p2": "Para sanciones administrativas, inspecciones laborales o procedimientos judiciales que exijan valor metrológico certificado, las lecturas deben corroborarse con sonómetros calibrados Clase 1 o Clase 2 operados por técnicos acreditados.",
+    "s9_h2": "9. Limitación de Responsabilidad",
+    "s9_p": "En la máxima medida permitida por la ley aplicable, SOUNDTEST.PRO no será responsable de daños indirectos, especiales o consecuentes derivados del uso o imposibilidad de uso del Servicio, incluidos resultados de disputas o pérdidas de datos por borrado de caché.",
+    "s10_h2": "10. Atención al Cliente y Contacto",
+    "s10_p": "Si tiene dudas sobre estos Términos o necesita asistencia con su suscripción, contacte con nuestro equipo:",
+    "s10_li": [
+      "<strong>Soporte al cliente:</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">support@soundtest.pro</a>",
+      "<strong>Facturación y pagos:</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">billing@soundtest.pro</a>",
+      "<strong>Sitio web:</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+      "<strong>Compromiso de respuesta:</strong> En 24 a 48 horas laborables"
+    ]
+  },
+  "fr": {
+    "eyebrow": "Accord Juridique",
+    "h1": "Conditions d'Utilisation",
+    "lead": "Date d'effet : 5 octobre 2026 · Conditions officielles régissant votre utilisation de SOUNDTEST.PRO, les abonnements, la facturation, les résiliations et vos droits.",
+    "sum_b": "Résumé",
+    "sum_h3": "En bref",
+    "sum_p": "SOUNDTEST.PRO fournit des mesures acoustiques de précision et une documentation numérique horodatée. Toute l'analyse audio s'effectue sur votre appareil (local d'abord). Les abonnements sont résiliables en un clic à tout moment et couverts par notre politique de remboursement sous 14 jours. Support : <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">support@soundtest.pro</a>.",
+    "s1_h2": "1. Acceptation des Conditions",
+    "s1_p": "En accédant à <a href=\"https://soundtest.pro/\">soundtest.pro</a>, en utilisant l'application web ou en achetant une licence payante, vous acceptez les présentes Conditions et notre <a href=\"/fr/privacy.html\" style=\"color:var(--accent);\">Politique de Confidentialité</a>. En cas de désaccord, cessez immédiatement d'utiliser le Service.",
+    "s2_h2": "2. Description du Service",
+    "s2_p1": "SOUNDTEST.PRO propose une plateforme web de mesure acoustique et de documentation : estimation en direct des décibels (dBA, dBC, dBZ), niveau équivalent continu (LAeq), percentiles statistiques (L10, L50, L90), pondération temporelle Fast/Slow, spectre FFT, empreinte SHA-256, géolocalisation GPS et exports PDF/CSV.",
+    "s2_p2": "Nos algorithmes suivent les principes CEI 61672-1 Classe 2. L'analyse micro et les enregistrements restent strictement locaux sur votre navigateur et appareil.",
+    "s3_h2": "3. Abonnements, Tarifs et Facturation",
+    "s3_p1": "SOUNDTEST.PRO propose un accès gratuit de référence ainsi que des offres payantes :",
+    "s3_li": [
+      "<strong>Pass Unique ($1.99)</strong> : Déblocage ponctuel d'un rapport civil propre sans filigrane avec sceau SHA-256.",
+      "<strong>Pro Mensuel ($4.99 / mois)</strong> : Accès complet au Mode Sentinelle Nocturne, dossiers multijours et exports PDF propres illimités pendant 30 jours.",
+      "<strong>Pro Annuel ($24.99 / an)</strong> : Accès complet pendant 365 jours avec mises à jour prioritaires et modèles inclus.",
+      "<strong>Licence à Vie ($79.99)</strong> : Accès perpétuel complet sans aucun frais récurrent."
+    ],
+    "s3_p2": "Les paiements internationaux sont sécurisés par notre revendeur officiel <strong>Creem.io</strong> (ou partenaires agréés), qui gère la facturation, la TVA et la conformité. Les tarifs s'affichent clairement avant validation.",
+    "s4_h2": "4. Renouvellement Automatique et Résiliation",
+    "s4_p": "Pour les abonnements récurrents (Pro Mensuel et Pro Annuel) :",
+    "s4_li": [
+      "<strong>Renouvellement automatique</strong> : Chaque formule se renouvelle automatiquement sauf résiliation avant la date d'échéance.",
+      "<strong>Résiliation en 1 clic</strong> : Résiliez sans frais à tout moment depuis votre tableau de bord (<a href=\"/fr/auth.html\" style=\"color:var(--accent);\">soundtest.pro/auth.html</a>) ou via <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);\">support@soundtest.pro</a>.",
+      "<strong>Accès après résiliation</strong> : Vous conservez l'accès Pro jusqu'à la fin de la période déjà réglée sans nouveau prélèvement."
+    ],
+    "s5_h2": "5. Politique de Remboursement de 14 Jours",
+    "s5_p1": "Nous garantissons nos services avec une politique de remboursement transparente sous 14 jours :",
+    "s5_li": [
+      "<strong>Remboursement d'abonnement</strong> : Si Pro Mensuel ou Pro Annuel ne vous convient pas dans les 14 jours suivant l'achat ou le renouvellement initial, contactez <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);\">support@soundtest.pro</a> ou <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);\">billing@soundtest.pro</a>.",
+      "<strong>Rapports uniques</strong> : Compte tenu de la livraison numérique immédiate, un rapport unique déjà généré et exporté n'est pas remboursable sauf erreur technique avérée."
+    ],
+    "s5_p2": "Consultez le détail complet dans notre <a href=\"/fr/refund.html\" style=\"color:var(--accent);\">Politique de Remboursement</a>.",
+    "s6_h2": "6. Propriété des Données et Confidentialité",
+    "s6_p1": "Vous conservez 100 % des droits de propriété sur tous les relevés acoustiques, audios, vidéos, photos et rapports créés. Nous ne téléversons, ne stockons ni n'exploitons jamais vos enregistrements.",
+    "s6_p2": "Les données étant conservées dans votre navigateur (IndexedDB et localStorage), il vous appartient d'exporter vos sauvegardes avant de vider les données du navigateur.",
+    "s7_h2": "7. Usage Licite et Règles d'Enregistrement",
+    "s7_p": "Vous vous engagez à utiliser le Service uniquement à des fins légales et à respecter les lois locales relatives au consentement lors d'enregistrements audio ou vidéo. SOUNDTEST.PRO décline toute responsabilité en cas d'usage illégal.",
+    "s8_h2": "8. Limites Métrologiques et Vérification Officielle",
+    "s8_p1": "SOUNDTEST.PRO est conçu comme aide de référence acoustique, pour la médiation locative ou de copropriété et le suivi préliminaire. Bien que le filtrage suive les spécifications CEI 61672-1 Classe 2, les microphones grand public possèdent des tolérances matérielles inhérentes.",
+    "s8_p2": "Pour toute procédure administrative, inspection du travail ou action judiciaire exigeant une preuve métrologique officielle, faites confirmer les mesures par un sonomètre étalonné Classe 1 ou Classe 2.",
+    "s9_h2": "9. Limitation de Responsabilité",
+    "s9_p": "Dans les limites permises par la loi applicable, SOUNDTEST.PRO ne pourra être tenu responsable des dommages indirects ou consécutifs résultant de l'utilisation du Service, y compris l'issue d'un litige ou la perte de données liée au cache navigateur.",
+    "s10_h2": "10. Support Client et Contact",
+    "s10_p": "Pour toute question concernant ces Conditions ou votre abonnement, contactez notre équipe :",
+    "s10_li": [
+      "<strong>Support client :</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">support@soundtest.pro</a>",
+      "<strong>Facturation :</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">billing@soundtest.pro</a>",
+      "<strong>Site web :</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+      "<strong>Délai de réponse :</strong> Sous 24 à 48 heures ouvrées"
+    ]
+  },
+  "de": {
+    "eyebrow": "Rechtliche Vereinbarung",
+    "h1": "Nutzungsbedingungen",
+    "lead": "Gültig ab: 5. Oktober 2026 · Offizielle Bedingungen für die Nutzung von SOUNDTEST.PRO, Abonnements, Abrechnung, Kündigung und Kundenrechte.",
+    "sum_b": "Zusammenfassung",
+    "sum_h3": "Auf einen Blick",
+    "sum_p": "SOUNDTEST.PRO bietet präzise Schallpegel-Dokumentation und kryptografische Nachweise. Alle Audioanalysen erfolgen lokal auf Ihrem Gerät. Abos sind jederzeit per Klick kündbar und durch unsere 14-Tage-Rückerstattungsrichtlinie abgesichert. Support: <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">support@soundtest.pro</a>.",
+    "s1_h2": "1. Zustimmung zu den Bedingungen",
+    "s1_p": "Mit dem Besuch von <a href=\"https://soundtest.pro/\">soundtest.pro</a>, der Nutzung der Web-App oder dem Erwerb einer Lizenz akzeptieren Sie diese Nutzungsbedingungen sowie unsere <a href=\"/de/privacy.html\" style=\"color:var(--accent);\">Datenschutzerklärung</a>. Falls Sie nicht zustimmen, beenden Sie die Nutzung bitte umgehend.",
+    "s2_h2": "2. Leistungsbeschreibung",
+    "s2_p1": "SOUNDTEST.PRO stellt eine browserbasierte Plattform für Schallmessung und digitale Dokumentation bereit: Live-Dezibelschatzung (dBA, dBC, dBZ), äquivalenter Dauerschallpegel (LAeq), statistische Perzentile (L10, L50, L90), Fast/Slow-Zeitbewertung, FFT-Spektrum, SHA-256-Hashing, GPS-Markierung und PDF/CSV-Export.",
+    "s2_p2": "Unsere Signalverarbeitung orientiert sich an IEC 61672-1 Klasse 2. Sämtliche Mikrofonanalysen und Aufnahmen verbleiben lokal in Ihrem Browser und auf Ihrem Gerät.",
+    "s3_h2": "3. Abonnements, Preise &amp; Abrechnung",
+    "s3_p1": "SOUNDTEST.PRO bietet kostenlose Basismessung sowie kostenpflichtige Tarife:",
+    "s3_li": [
+      "<strong>Einzelbericht ($1.99)</strong>: Einmalige Freischaltung eines sauberen Privatberichts ohne Wasserzeichen mit SHA-256-Siegel.",
+      "<strong>Pro Monatlich ($4.99 / Monat)</strong>: Voller Zugriff auf Nachtwächter-Modus, Mehrtages-Dossiers und unbegrenzte PDF-Exporte für 30 Tage.",
+      "<strong>Pro Jährlich ($24.99 / Jahr)</strong>: 365 Tage Vollzugriff inklusive Prioritäts-Updates und Vorlagen.",
+      "<strong>Lifetime-Lizenz ($79.99)</strong>: Dauerhafter Vollzugang per Einmalzahlung ohne laufende Gebühren."
+    ],
+    "s3_p2": "Alle internationalen Zahlungen werden sicher über unseren autorisierten Merchant of Record <strong>Creem.io</strong> abgewickelt, inklusive Rechnungsstellung, Umsatzsteuer und Sicherheit. Preise werden vor Abschluss klar angezeigt.",
+    "s4_h2": "4. Automatische Verlängerung &amp; Kündigung",
+    "s4_p": "Für wiederkehrende Abonnements (Pro Monatlich und Pro Jährlich):",
+    "s4_li": [
+      "<strong>Automatische Verlängerung</strong>: Abonnements verlängern sich automatisch am Ende jedes Zeitraums, sofern sie nicht vorher gekündigt werden.",
+      "<strong>1-Klick-Kündigung</strong>: Sie können jederzeit kostenfrei über Ihr Konto (<a href=\"/de/auth.html\" style=\"color:var(--accent);\">soundtest.pro/auth.html</a>) oder per E-Mail an <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);\">support@soundtest.pro</a> kündigen.",
+      "<strong>Zugriff nach Kündigung</strong>: Bis zum Ende des bezahlten Zeitraums behalten Sie vollen Pro-Zugriff ohne weitere Belastung."
+    ],
+    "s5_h2": "5. 14-Tage-Rückerstattungsrichtlinie",
+    "s5_p1": "Wir stehen für die Qualität von SOUNDTEST.PRO und gewähren eine faire 14-Tage-Geld-zurück-Regelung:",
+    "s5_li": [
+      "<strong>Abo-Erstattungen</strong>: Bei Unzufriedenheit mit Pro Monatlich oder Pro Jährlich innerhalb von 14 Tagen nach Erstkauf oder Verlängerung schreiben Sie an <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);\">support@soundtest.pro</a> oder <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);\">billing@soundtest.pro</a>.",
+      "<strong>Einzelberichte</strong>: Bereits erzeugte und exportierte Einzelberichte sind aufgrund sofortiger digitaler Bereitstellung von der Erstattung ausgenommen, sofern kein technischer Fehler vorlag."
+    ],
+    "s5_p2": "Details finden Sie in unserer <a href=\"/de/refund.html\" style=\"color:var(--accent);\">Rückerstattungsrichtlinie</a>.",
+    "s6_h2": "6. Dateneigentum &amp; Datenschutz",
+    "s6_p1": "Sie behalten 100 % der Rechte an allen erzeugten Akustikdaten, Audioclips, Videos, Fotos und Berichten. Wir laden Ihre Aufnahmen niemals auf externe Server hoch.",
+    "s6_p2": "Da Daten im Browserspeicher (IndexedDB und localStorage) abgelegt werden, sichern Sie wichtige Berichte bitte rechtzeitig vor dem Leeren des Browser-Caches.",
+    "s7_h2": "7. Rechtmäßige Nutzung",
+    "s7_p": "Sie verpflichten sich zur ausschließlich rechtmäßigen Nutzung und zur Einhaltung örtlicher Vorschriften zu Ton- und Bildaufnahmen. SOUNDTEST.PRO haftet nicht für unzulässige Aufzeichnungen durch Nutzer.",
+    "s8_h2": "8. Messtechnische Grenzen &amp; Gutachten",
+    "s8_p1": "SOUNDTEST.PRO dient der sachlichen Lärmdokumentation für Mietgespräche, Hausverwaltungen und erste Bewertungen. Verbraucher-Mikrofone unterliegen physischen Toleranzen trotz IEC-61672-1-Klasse-2-Filtermodellierung.",
+    "s8_p2": "Für behördliche Anordnungen oder Gerichtsverfahren mit amtlicher Beweiskraft sollten Messungen durch geeichte Klasse-1/2-Schallpegelmesser von Fachstellen bestätigt werden.",
+    "s9_h2": "9. Haftungsbeschränkung",
+    "s9_p": "Soweit gesetzlich zulässig haftet SOUNDTEST.PRO nicht für mittelbare oder Folgeschäden aus der Nutzung des Dienstes, einschließlich Streitausgängen oder Datenverlust durch Cache-Löschung.",
+    "s10_h2": "10. Kundensupport &amp; Kontakt",
+    "s10_p": "Bei Fragen zu diesen Bedingungen oder Ihrem Abonnement erreichen Sie uns unter:",
+    "s10_li": [
+      "<strong>Kundensupport:</strong> <a href=\"mailto:support@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">support@soundtest.pro</a>",
+      "<strong>Abrechnung:</strong> <a href=\"mailto:billing@soundtest.pro\" style=\"color:var(--accent);font-weight:600;\">billing@soundtest.pro</a>",
+      "<strong>Website:</strong> <a href=\"https://soundtest.pro/\" style=\"color:var(--accent);\">https://soundtest.pro/</a>",
+      "<strong>Antwortzeit:</strong> Innerhalb von 24 bis 48 Geschäftsstunden"
+    ]
+  }
+}
