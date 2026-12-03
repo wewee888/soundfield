@@ -1,0 +1,191 @@
+{
+  "lang": "vi",
+  "html_lang": "vi",
+  "og_locale": "vi_VN",
+  "title": "Mẫu Báo Cáo & Bằng Chứng Âm Thanh · SOUNDTEST.PRO",
+  "meta_desc": "Xem trước các mẫu xuất thực tế từ SOUNDTEST.PRO: Báo cáo PDF Pro khổ A4, ảnh đóng dấu HUD âm học có tọa độ GPS, nhật ký giám sát đêm, dữ liệu CSV và manifest JSON SHA-256.",
+  "meta_kw": "mẫu báo cáo tiếng ồn, bằng chứng tiếng ồn hàng xóm pdf, đo độ ồn decibel csv, hồ sơ khiếu nại tiếng ồn, nhật ký giám sát đêm",
+  "bc_home": "Trang chủ",
+  "bc_samples": "Mẫu Báo Cáo Âm Học",
+  "nav": {
+    "home": "Trang chủ",
+    "app": "Mở ứng dụng",
+    "samples": "Mẫu báo cáo",
+    "acc": "Độ chính xác",
+    "std": "Tiêu chuẩn",
+    "lvl": "Thang decibel",
+    "acct": "Tài khoản",
+    "up": "Nâng cấp Pro"
+  },
+  "hero": {
+    "badge": "100% Kết Quả Thực Tế · Xử Lý Cục Bộ Không Tải Lên Đám Mây",
+    "eyebrow": "Định Dạng Xuất Chứng Cứ",
+    "h1_main": "Mẫu Bằng Chứng Âm Thanh Khách Quan",
+    "h1_em": "Bản Xuất Chính Thức",
+    "lead": "SOUNDTEST.PRO chuyển đổi tiếng ồn gây phiền nhiễu thành hồ sơ có cấu trúc, chống sửa đổi: Báo cáo Pro khổ A4, ảnh hiện trường đóng dấu HUD âm học, nhật ký vượt ngưỡng chế độ Giám sát đêm, bảng CSV từng giây và tệp JSON mã hóa SHA-256. Toàn bộ mẫu đều xuất trực tiếp từ hệ thống mà không dàn dựng.",
+    "cta_start": "Bắt đầu đo trực tiếp",
+    "cta_acc": "Xem chuẩn hiệu chuẩn",
+    "t1": "Chờ 24/7 · Kích hoạt 1 chạm",
+    "t2": "Micro trực tiếp · Không rò rỉ dữ liệu",
+    "t3": "Chuẩn âm học · Đối chiếu minh bạch",
+    "hud_lbl": "Giám sát"
+  },
+  "tabs": {
+    "all": "Tất cả mẫu",
+    "pro": "Báo cáo A4 Pro",
+    "hud": "Ảnh HUD âm học",
+    "cmp": "Miễn phí vs Pro",
+    "sentry": "Giám sát ban đêm",
+    "csv": "Dữ liệu thô CSV",
+    "json": "Manifest SHA-256"
+  },
+  "s1": {
+    "tag": "Bản Pro · Không hình mờ",
+    "badge": "Tranh chấp dân sự · Tiếng bước chân & rung trần căn hộ",
+    "title": "Chứng Nhận Đo Âm Học Khổ A4 (Bản Pro Sạch)",
+    "desc": "Thiết kế phục vụ trao đổi với ban quản lý tòa nhà, hòa giải giữa chủ nhà và người thuê, phản ánh địa phương và tham vấn ban đầu. Trình bày theo chuẩn ISO A4 kèm đối chiếu ngưỡng tham khảo, tính mức vượt, biểu đồ LAeq và mã kiểm tra SHA-256.",
+    "alt": "Báo cáo chứng nhận âm học khổ A4 sạch không hình mờ của SOUNDTEST.PRO",
+    "m": ["Đỉnh cao nhất", "LAeq liên tục", "Phân vị L10", "Độ chính xác GPS"],
+    "c": [
+      "<strong>Không hình mờ quảng cáo:</strong> Bố cục trang nhã, rõ ràng cho hồ sơ hòa giải và ghi chép dân sự.",
+      "<strong>Tham chiếu IEC 61672 Cấp 1:</strong> Ghi rõ bộ lọc trọng số A, hằng số thời gian FAST (125 ms) và độ lệch hiệu chuẩn (-12.0 dB).",
+      "<strong>Dấu vân tay SHA-256 bất biến:</strong> Tích hợp mã băm mật mã giúp phát hiện mọi chỉnh sửa sau khi xuất.",
+      "<strong>Địa chỉ định vị ngược:</strong> Gắn tọa độ và khu vực để duy trì chuỗi thời gian sự việc liên tục."
+    ],
+    "zoom": "Phóng to toàn màn hình",
+    "dl": "Tải ảnh mẫu PNG",
+    "go": "Tạo báo cáo của bạn",
+    "pill": "Nhấn để phóng to"
+  },
+  "s2": {
+    "tag": "HUD âm học · Đóng dấu ảnh/video",
+    "badge": "Ghi tại hiện trường · Ảnh chụp tiếng ồn phòng ngủ ban đêm",
+    "title": "Ảnh Chứng Cứ HUD Âm Học",
+    "desc": "Kết hợp Camera và Web Audio API của trình duyệt để ghi trực tiếp bảng thông số decibel lên điểm ảnh ngay khoảnh khắc bấm máy. Gồm mức dB tức thời, 4 thẻ chỉ số (LAeq, AVG, PEAK, MIN), tọa độ GPS và độ lệch hiệu chuẩn.",
+    "alt": "Ảnh chứng cứ âm thanh SOUNDTEST.PRO có dấu thời gian và tọa độ GPS",
+    "m": ["Mức trực tiếp", "Trung bình (Avg)", "Nền thấp (Min)", "Định dạng âm"],
+    "c": [
+      "<strong>Đóng dấu Canvas tăng tốc phần cứng:</strong> Gộp số đo dB, ngày giờ, GPS và thiết bị vào thẳng lớp ảnh.",
+      "<strong>Tối ưu ánh sáng yếu ban đêm:</strong> Thẻ nền tối bán trong suốt dễ đọc trong phòng ngủ thiếu sáng.",
+      "<strong>Đối chiếu phân vị thống kê:</strong> Kèm L5, L10, L50, L95 để phân biệt ồn kéo dài với tiếng động đơn lẻ.",
+      "<strong>Ghi chú pháp lý thận trọng:</strong> Xác định rõ là tài liệu ghi nhận dân sự khách quan phục vụ tham khảo."
+    ],
+    "dl": "Tải ảnh PNG",
+    "go": "Chụp ảnh trực tiếp",
+    "pill": "Nhấn để xem lớn"
+  },
+  "s3": {
+    "badge": "So sánh minh bạch · Không thổi phồng",
+    "title": "Bản Xem Trước Miễn Phí vs Gói Pro",
+    "desc": "Chúng tôi cam kết minh bạch. Người dùng miễn phí vẫn đo đạc không giới hạn kèm bản xem trước có hình mờ; nâng cấp Pro mở khóa báo cáo A4 sạch không hình mờ, xuất PDF vector và chuỗi băm SHA-256.",
+    "free_tag": "Gói Miễn Phí · Có hình mờ",
+    "free_title": "Bản Xem Trước Miễn Phí",
+    "free_alt": "Báo cáo miễn phí có dấu chéo xem trước",
+    "free_c": [
+      "Có dấu chéo xem trước: \"SOUNDTEST.PRO Xem Trước · Chỉ Tham Khảo Cá Nhân\".",
+      "Hỗ trợ đầy đủ đo dB, ghi âm và biểu đồ sóng âm trực tiếp.",
+      "Phù hợp để tự kiểm tra tại nhà và theo dõi sơ bộ.",
+      "Không bao gồm xuất PDF sạch không hình mờ."
+    ],
+    "free_btn": "Xem chi tiết hình mờ",
+    "free_pill": "Xem mẫu hình mờ",
+    "pro_tag": "Gói Pro · Tài liệu sạch chính thức",
+    "pro_title": "Cấp Độ Hồ Sơ Pro",
+    "pro_alt": "Báo cáo Pro sạch không hình mờ",
+    "pro_c": [
+      "<strong>Không hình mờ:</strong> Văn bản gọn gàng, nghiêm túc để trao đổi với ban quản lý hoặc hòa giải.",
+      "<strong>Mã kiểm tra SHA-256 tích hợp:</strong> Mã tài liệu riêng và hàm băm chống chỉnh sửa.",
+      "<strong>Xuất PDF vector khổ A4:</strong> Định dạng chuẩn sẵn sàng in ấn và đính kèm hồ sơ.",
+      "<strong>Mở khóa Giám sát đêm:</strong> Tự động ghi nhận khi tiếng ồn ban đêm vượt ngưỡng đặt trước."
+    ],
+    "pro_btn": "Kiểm tra chất lượng Pro",
+    "pro_up": "Nâng cấp Pro",
+    "pro_pill": "Xem bản Pro sạch"
+  },
+  "s4": {
+    "tag": "Giám sát đêm · Bắt vượt ngưỡng tự động",
+    "badge": "Quản lý đô thị · Tiếng ồn thi công ban đêm vượt chuẩn",
+    "title": "Báo Cáo Giám Sát Tiếng Ồn Thi Công Ban Đêm",
+    "desc": "Tối ưu cho ghi nhận thi công ngoài giờ từ 22:00 đến 06:00 (máy ép cọc, máy xúc, bơm bê tông). Chế độ Giám sát chạy nền tiết kiệm pin và tự động khóa các đỉnh ồn vượt giới hạn đêm 55 dB.",
+    "alt": "Nhật ký giám sát tiếng ồn thi công ban đêm SOUNDTEST.PRO",
+    "m": ["Đỉnh đột biến", "LAeq liên tục", "Mức vượt chuẩn", "Giới hạn đêm"],
+    "c": [
+      "<strong>Đối chiếu ngưỡng tham khảo:</strong> Đặt số đo cạnh mức giới hạn quy chuẩn và tô nổi phần vượt.",
+      "<strong>Tách xung va đập mạnh:</strong> Phân biệt tiếng máy móc nặng với tiếng ồn nền đô thị.",
+      "<strong>Sẵn sàng gửi phản ánh:</strong> Kèm tọa độ GPS và dấu giờ chính xác để trình báo địa phương."
+    ],
+    "guide": "Đọc hướng dẫn thi công"
+  },
+  "s5": {
+    "badge": "Phân tích thống kê · Nghiên cứu · Kiểm tra kỹ thuật",
+    "title": "Bảng Dữ Liệu Thô CSV Từng Giây",
+    "desc": "Mỗi phiên đo xuất thành tệp CSV chuẩn UTF-8 có BOM. Mở trực tiếp trong Microsoft Excel, Google Sheets, Python Pandas hoặc R để phân tích chuỗi thời gian chi tiết.",
+    "c": [
+      "<strong>Đầy đủ trường đo:</strong> Dấu thời gian, thời lượng, LAeq, Avg, Peak, Min, L5/L10/L50/L90/L95, bộ lọc và GPS.",
+      "<strong>Mã toàn vẹn theo dòng:</strong> Mỗi dòng gắn với mã băm SHA-256 và biên độ sai số ước tính.",
+      "<strong>Cột chuẩn RFC 4180:</strong> Tương thích trực tiếp với bảng tính và quy trình xử lý tự động."
+    ],
+    "copy": "Sao chép mẫu CSV",
+    "dl": "Tải tệp mẫu .CSV",
+    "hdrs": ["Giờ", "Trực tiếp (dB)", "Đỉnh", "Bộ lọc", "GPS Lat, Lng", "Mã SHA-256"],
+    "copied": "✓ Đã sao chép vào bộ nhớ tạm"
+  },
+  "s6": {
+    "badge": "Tính toàn vẹn điện tử · Kiểm chứng độc lập",
+    "title": "Hồ Sơ Manifest Mật Mã (JSON)",
+    "desc": "Trong tranh chấp, tệp âm thanh hay ảnh rời dễ bị nghi ngờ chỉnh sửa. SOUNDTEST.PRO tạo kèm mỗi phiên đo một tệp JSON bất biến chứa dấu vân tay SHA-256 và thông số thiết bị.",
+    "c": [
+      "<strong>Chuỗi lưu giữ rõ ràng:</strong> Liên kết mã chứng cứ duy nhất với mốc thời gian ISO và hai mã băm SHA-256.",
+      "<strong>Ảnh chụp cấu hình thiết bị:</strong> Lưu độ lợi micro, hệ điều hành và phiên bản trình duyệt.",
+      "<strong>Kiểm tra độc lập:</strong> Bất kỳ ai cũng có thể đối chiếu lại bằng công cụ sha256sum tiêu chuẩn."
+    ],
+    "copy": "Sao chép JSON Manifest",
+    "dl": "Tải tệp mẫu .JSON",
+    "copied": "✓ Đã sao chép JSON",
+    "addr": "Quận 1, TP. Hồ Chí Minh (Hồ Sơ Tranh Chấp Dân Sự)",
+    "disc": "Tạo bằng thuật toán âm học trên thiết bị nhằm ghi nhận dân sự khách quan; giám định pháp lý chính thức cần máy đo âm thanh đã kiểm định."
+  },
+  "guide": {
+    "g1_badge": "Nguyên tắc ghi nhận",
+    "g1_title": "Xây dựng chuỗi bằng chứng dân sự thuyết phục",
+    "g1_c": [
+      "<strong>Ba yếu tố cốt lõi:</strong> Tính xác thực (dấu HUD và âm thanh nguyên bản), tính liên quan (khớp thời điểm bị ảnh hưởng) và tính hợp pháp (ghi trong không gian riêng của bạn).",
+      "<strong>Ghi nhận tính lặp lại:</strong> Một lần đo đơn lẻ ít sức nặng; hãy dùng Giám sát đêm qua nhiều ngày liên tiếp.",
+      "<strong>Trao đổi theo từng bước:</strong> Gửi trước cho chủ nhà hoặc ban quản lý, sau đó đến hòa giải hoặc cơ quan địa phương."
+    ],
+    "g2_badge": "Giới hạn & Quyền riêng tư",
+    "g2_title": "Giới hạn tuân thủ & Bảo mật dữ liệu",
+    "g2_p1": "SOUNDTEST.PRO là công cụ hỗ trợ ghi nhận âm thanh dân sự. Do khác biệt phần cứng micro và Web Audio API, sai số ước tính khoảng ±1.2 dB.",
+    "g2_p2": "Khi chia sẻ công khai, hãy che số căn hộ riêng tư và khuôn mặt người khác. Luôn đo đạc trong khuôn khổ pháp luật địa phương."
+  },
+  "lb": {
+    "title": "Xem Trước Độ Phân Giải Cao",
+    "newtab": "↗ Mở tab mới"
+  },
+  "footer": {
+    "desc": "Công cụ hỗ trợ ghi nhận tiếng ồn đa ngôn ngữ chạy trực tiếp trên trình duyệt và xử lý cục bộ. Các phép đo chính thức cần xác minh bằng máy đo âm thanh đạt chuẩn.",
+    "prod": "Sản phẩm",
+    "res": "Tài nguyên",
+    "legal": "Pháp lý",
+    "langs": "Ngôn ngữ",
+    "support": "Hỗ trợ khách hàng",
+    "copy": "© SOUNDTEST.PRO · Nền tảng đo âm học & ghi nhận chứng cứ số · Tham chiếu IEC 61672.",
+    "l_app": "Mở ứng dụng",
+    "l_meter": "Máy đo decibel",
+    "l_samples": "Mẫu báo cáo",
+    "l_acc": "Độ chính xác micro",
+    "l_dl": "Cài đặt PWA",
+    "l_std": "Tiêu chuẩn tiếng ồn",
+    "l_lvl": "Bảng mức decibel",
+    "l_log": "Nhật ký cập nhật",
+    "l_nb": "Hướng dẫn ồn hàng xóm",
+    "l_con": "Hướng dẫn ồn thi công",
+    "l_rent": "Hướng dẫn tranh chấp thuê nhà",
+    "l_priv": "Chính sách bảo mật",
+    "l_about": "Giới thiệu & Liên hệ",
+    "l_terms": "Điều khoản dịch vụ",
+    "l_disc": "Tuyên bố miễn trừ",
+    "l_gdpr": "GDPR & Đồng thuận",
+    "l_acct": "Tài khoản & Gói dịch vụ"
+  }
+}

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#070B14">
-<meta name="description" content="SOUNDTEST.PRO 返金ポリシー — Pro 会員、Team チーム版、および買い切りプランの返金条件、申請手順、処理日数（3〜5営業日）について。">
-<meta name="keywords" content="返金ポリシー, サブスクリプション解約, クーリングオフ規定, 返金手続き 案内">
+<meta name="description" content="SOUNDTEST.PRO 返金ポリシー — 単発レポート、Pro 月額・年額、買い切りプランの 14 日間返金条件、申請手順、処理日数（3〜5 営業日）について。">
+<meta name="keywords" content="返金ポリシー, サブスクリプション解約, 14日間返金保証, 返金手続き">
 <meta name="application-name" content="SOUNDTEST.PRO Refund">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://soundtest.pro/ja/refund">
@@ -19,7 +19,6 @@
 <link rel="alternate" hreflang="th" href="https://soundtest.pro/th/refund"/>
 <link rel="alternate" hreflang="vi" href="https://soundtest.pro/vi/refund"/>
 <link rel="alternate" hreflang="zh" href="https://soundtest.pro/zh/refund"/>
-
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
 <title>返金ポリシー · Refund Policy · SOUNDTEST.PRO</title>
@@ -32,13 +31,10 @@
   --bg:#060A12;--surf:#0D1525;--surf2:#111E30;--surf3:#16263A;
   --bdr:rgba(255,255,255,.075);--bdr2:rgba(255,255,255,.145);
   --accent:#2AFFD4;--accent-d:rgba(42,255,212,.13);
-  --amber:#FFB520;--amber-d:rgba(255,181,32,.13);
-  --red:#FF3F50;--red-d:rgba(255,63,80,.13);
   --tx1:#E6F0FF;--tx2:#B6C4D8;--tx3:#7A8AA0;
   --r:14px;--rs:9px;
   --polish-shadow:0 14px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045);
-  --polish-glow:0 0 28px rgba(42,255,212,.10);
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Meiryo',sans-serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN','Meiryo','Malgun Gothic','Microsoft YaHei',sans-serif;
   --display:'Plus Jakarta Sans','Inter',sans-serif;
   --mono:'SF Mono','Cascadia Code','Consolas',monospace;
   --maxw:880px;
@@ -53,169 +49,88 @@ body{
 }
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-
 .topbar{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px clamp(16px,4vw,32px);
-  background:rgba(6,10,18,.72);backdrop-filter:blur(18px);
-  border-bottom:.5px solid var(--bdr);
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,32px);background:rgba(6,10,18,.72);backdrop-filter:blur(18px);border-bottom:.5px solid var(--bdr);
 }
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.07em;color:var(--tx1)}
 .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-
-main{
-  flex:1;width:100%;max-width:var(--maxw);
-  margin:0 auto;padding:clamp(28px,6vw,56px) clamp(16px,4vw,32px);
-}
-.kicker{
-  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:14px;display:inline-flex;align-items:center;gap:8px;
-}
+main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:clamp(28px,6vw,56px) clamp(16px,4vw,32px)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:inline-flex;align-items:center;gap:8px}
 .kicker::before{content:"";width:18px;height:1px;background:var(--accent)}
-h1{
-  font-family:var(--display);font-weight:800;
-  font-size:clamp(28px,6vw,42px);line-height:1.15;letter-spacing:-.02em;
-  margin-bottom:14px;color:var(--tx1);
-}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,42px);line-height:1.15;letter-spacing:-.02em;margin-bottom:14px;color:var(--tx1)}
 .lead{font-size:clamp(14px,3.4vw,16px);color:var(--tx2);max-width:64ch;margin-bottom:32px}
-.meta{
-  display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:36px;padding:14px 16px;
-  background:var(--surf);border:.5px solid var(--bdr2);border-radius:var(--r);
-  box-shadow:var(--polish-shadow);
-}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:36px;padding:14px 16px;background:var(--surf);border:.5px solid var(--bdr2);border-radius:var(--r);box-shadow:var(--polish-shadow)}
 .meta-item{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--tx3);text-transform:uppercase}
 .meta-item strong{color:var(--tx1);font-weight:600;margin-left:6px}
-
 section{margin-bottom:28px}
-section h2{
-  font-family:var(--display);font-weight:700;font-size:clamp(18px,4.2vw,22px);
-  color:var(--tx1);margin-bottom:14px;letter-spacing:-.01em;
-  display:flex;align-items:baseline;gap:12px;
-}
-section h2 .num{
-  font-family:var(--mono);font-weight:700;font-size:11px;
-  color:var(--accent);background:var(--accent-d);
-  padding:3px 8px;border-radius:6px;letter-spacing:.08em;
-}
-.policy-pill{
-  padding:14px 16px;border:.5px solid var(--bdr2);border-radius:var(--rs);
-  background:rgba(255,255,255,.025);font-size:13px;line-height:1.65;color:var(--tx2);
-  margin-bottom:10px;
-}
+section h2{font-family:var(--display);font-weight:700;font-size:clamp(18px,4.2vw,22px);color:var(--tx1);margin-bottom:14px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+section h2 .num{font-family:var(--mono);font-weight:700;font-size:11px;color:var(--accent);background:var(--accent-d);padding:3px 8px;border-radius:6px;letter-spacing:.08em}
+.policy-pill{padding:14px 16px;border:.5px solid var(--bdr2);border-radius:var(--rs);background:rgba(255,255,255,.025);font-size:13px;line-height:1.65;color:var(--tx2);margin-bottom:10px}
 .policy-pill strong{display:block;color:var(--tx1);font-size:13px;margin-bottom:4px;font-weight:600}
-
 ul.checks{list-style:none;padding:0;margin:0}
-ul.checks li{
-  position:relative;padding:11px 0 11px 30px;font-size:13.5px;color:var(--tx2);line-height:1.6;
-  border-bottom:.5px solid var(--bdr);
-}
+ul.checks li{position:relative;padding:11px 0 11px 30px;font-size:13.5px;color:var(--tx2);line-height:1.6;border-bottom:.5px solid var(--bdr)}
 ul.checks li:last-child{border-bottom:0}
-ul.checks li::before{
-  content:"";position:absolute;left:0;top:14px;width:16px;height:16px;
-  border-radius:50%;background:var(--accent-d);border:.5px solid var(--accent);
-}
-ul.checks li::after{
-  content:"";position:absolute;left:4px;top:19px;width:6px;height:9px;
-  border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);
-  transform:rotate(45deg);
-}
-
-.cta{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;
-  padding:12px 18px;border-radius:10px;border:0;cursor:pointer;
-  background:linear-gradient(135deg,#2AFFD4,#8DFFE9);color:#07090F;
-}
+ul.checks li::before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:50%;background:var(--accent-d);border:.5px solid var(--accent)}
+ul.checks li::after{content:"";position:absolute;left:4px;top:19px;width:6px;height:9px;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(45deg)}
+.cta{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;padding:12px 18px;border-radius:10px;border:0;cursor:pointer;background:linear-gradient(135deg,#2AFFD4,#8DFFE9);color:#07090F}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-footer{
-  margin-top:auto;padding:24px clamp(16px,4vw,32px);
-  border-top:.5px solid var(--bdr);background:rgba(6,10,18,.5);
-  font-family:var(--mono);font-size:10px;letter-spacing:.08em;
-  color:var(--tx3);text-transform:uppercase;text-align:center;
-}
+footer{margin-top:auto;padding:24px clamp(16px,4vw,32px);border-top:.5px solid var(--bdr);background:rgba(6,10,18,.5);font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--tx3);text-transform:uppercase;text-align:center}
 footer a{color:var(--tx2)}
 footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:8px}
 </style>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-81TT89GC8L"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-81TT89GC8L');
-  </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81TT89GC8L"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-81TT89GC8L');</script>
 </head>
 <body>
-
 <header class="topbar">
-  <a href="/soundtest.html?lang=ja" class="brand" aria-label="SOUNDTEST.PRO">
-    <span class="brand-dot"></span>
-    SOUNDTEST.PRO
-  </a>
+  <a href="/soundtest.html?lang=ja" class="brand" aria-label="SOUNDTEST.PRO"><span class="brand-dot"></span>SOUNDTEST.PRO</a>
 </header>
-
 <main>
   <div class="kicker">返金規約 · REFUND POLICY</div>
   <h1>返金ポリシー</h1>
-  <p class="lead">SOUNDTEST.PRO では、お客様に安心してご利用いただけるよう、透明で公正な返金ポリシーを定めています。ご購入後14日以内の保証とサポートをご提供します。</p>
-
+  <p class="lead">SOUNDTEST.PRO では、すべての有料プラン（単発レポート、Pro 月額・年額、買い切り版）に対し、ご購入後 14 日以内の透明で公正な返金保証をご提供しています。</p>
   <div class="meta">
-    <div class="meta-item">適用開始日<strong>2026年10月</strong></div>
-    <div class="meta-item">決済事業者<strong>Lemon Squeezy</strong></div>
-    <div class="meta-item">保証期間<strong>初回購入から14日間</strong></div>
-    <div class="meta-item">処理日数<strong>3〜5営業日</strong></div>
+    <div class="meta-item">適用開始日<strong>2026-10</strong></div>
+    <div class="meta-item">決済事業者<strong>Creem</strong></div>
+    <div class="meta-item">保証期間<strong>購入から 14 日間</strong></div>
+    <div class="meta-item">処理日数<strong>3〜5 営業日</strong></div>
   </div>
-
   <section>
-    <h2><span class="num">01</span>返金保証の対象条件</h2>
-    <div class="policy-pill">
-      <strong>14日以内の初回購入保証</strong>
-      SOUNDTEST.PRO の有料ライセンス（Pro月額・年額・買い切り）をご購入後、端末環境の互換性等により正常に機能しなかった場合、または誤って重複決済された場合は、初回購入後14日以内であれば全額返金の対象となります。
-    </div>
+    <h2><span class="num">01</span>14 日間の返金対象条件</h2>
+    <div class="policy-pill"><strong>14 日以内の初回購入保証</strong>有料プランご購入後 14 日以内に、端末・ブラウザ互換性により正常に機能しなかった場合、誤って重複決済された場合、または初期利用での解約をご希望の場合は全額返金の対象となります。</div>
     <ul class="checks">
-      <li><strong>端末の互換性問題：</strong>お使いのブラウザやマイクで測定・録音が正常に動作しなかった場合</li>
-      <li><strong>重複購入：</strong>同一アカウントまたは同一人物による誤った二重決済</li>
-      <li><strong>未利用状態：</strong>購入後、大量のPro公式レポート出力を伴わない初期利用での解約申請</li>
+      <li><strong>端末の互換性問題：</strong> お使いのブラウザやマイクで測定・録音が正常に動作しなかった場合。</li>
+      <li><strong>重複購入：</strong> 同一アカウントまたは同一決済手段による誤った二重決済。</li>
+      <li><strong>初期利用の解約：</strong> 大量の商業出力悪用を伴わない、購入・更新後 14 日以内の申請。</li>
     </ul>
   </section>
-
   <section>
     <h2><span class="num">02</span>返金の申請方法</h2>
-    <div class="policy-pill">
-      <strong>カスタマーサポートへのご連絡</strong>
-      返金をご希望の場合は、ご注文時にご登録いただいたメールアドレスより、サポート窓口（<a href="mailto:support@soundtest.pro">support@soundtest.pro</a>）まで以下の情報をご送信ください。
-    </div>
+    <div class="policy-pill"><strong>カスタマーサポートへのご連絡</strong>ご注文時のメールアドレスからサポート窓口（<a href="mailto:support@soundtest.pro">support@soundtest.pro</a>）へ下記をお送りください。</div>
     <ul class="checks">
-      <li><strong>ご注文番号（Order ID）：</strong>決済完了メールに記載された番号</li>
-      <li><strong>ご購入時のメールアドレス：</strong>ライセンスと紐づくアドレス</li>
-      <li><strong>返金理由：</strong>不具合の状況または解約の理由（サービス改善のためご協力ください）</li>
+      <li><strong>ご注文番号（Order ID）：</strong> Creem の決済確認メールに記載の番号。</li>
+      <li><strong>ご購入時のメールアドレス：</strong> ライセンスと紐づくアドレス。</li>
+      <li><strong>返金理由：</strong> 不具合の状況または解約の理由（任意・サービス改善に活用します）。</li>
     </ul>
   </section>
-
   <section>
-    <h2><span class="num">03</span>返金処理の流れと時効</h2>
-    <div class="policy-pill">
-      <strong>迅速な返金手続き</strong>
-      申請受領後、通常24時間以内に内容を確認いたします。承認後、Lemon Squeezy 経由でお支払い元のクレジットカードまたは決済手段へ3〜5営業日以内に返金されます。
-    </div>
+    <h2><span class="num">03</span>返金処理の流れと日数</h2>
+    <div class="policy-pill"><strong>迅速な確認・お支払い元へ返金</strong>申請受領後、営業日 24 時間以内に確認いたします。承認後、Creem 経由でお支払い元のカードまたは決済方法へ 3〜5 営業日以内に全額返金されます。</div>
   </section>
-
   <div class="cta-row">
     <a href="mailto:support@soundtest.pro?subject=Refund%20Request" class="cta">返金を申請する (support@soundtest.pro)</a>
     <a href="/ja/" class="cta" style="background:transparent;border:.5px solid var(--bdr2);color:var(--tx1);">トップページに戻る</a>
   </div>
 </main>
-
 <footer>
   <div class="row">
     <a href="/ja/">ホーム</a>
     <a href="/ja/terms.html">利用規約</a>
     <a href="/ja/privacy.html">プライバシー</a>
-    <a href="/ja/about.html">会社概要</a>
+    <a href="/ja/about.html">運営情報</a>
   </div>
   <div>© SOUNDTEST.PRO · ALL RIGHTS RESERVED.</div>
 </footer>
-
 </body>
 </html>

@@ -1,0 +1,191 @@
+{
+  "lang": "es",
+  "html_lang": "es",
+  "og_locale": "es_ES",
+  "title": "Muestras de Informes y Pruebas Acústicas · SOUNDTEST.PRO",
+  "meta_desc": "Vea ejemplos auténticos exportados por SOUNDTEST.PRO: informes PDF Pro en A4, fotos con marca de agua HUD, registros nocturnos Centinela, datos CSV y manifiestos JSON SHA-256.",
+  "meta_kw": "ejemplo informe de ruido, modelo prueba ruido vecinos, certificado acustico pdf, denuncia ruido comunidad vecinos, registro decibelios csv",
+  "bc_home": "Inicio",
+  "bc_samples": "Muestras de Informes Acústicos",
+  "nav": {
+    "home": "Inicio",
+    "app": "Abrir app",
+    "samples": "Muestras",
+    "acc": "Precisión",
+    "std": "Estándares",
+    "lvl": "Niveles de ruido",
+    "acct": "Cuenta",
+    "up": "Mejorar a Pro"
+  },
+  "hero": {
+    "badge": "100% Salidas Auténticas · Procesamiento Local Sin Subida",
+    "eyebrow": "Muestras de Evidencia Acústica",
+    "h1_main": "Pruebas Acústicas Objetivas",
+    "h1_em": "Muestras Oficiales Exportadas",
+    "lead": "SOUNDTEST.PRO convierte las molestias por ruido en documentación estructurada e inalterable: informes forenses A4, fotografías con marca de agua HUD, registros automáticos del Modo Centinela, series temporales CSV por segundo y manifiestos JSON con huella SHA-256. Todas las muestras provienen directamente de nuestro motor sin montajes artificiales.",
+    "cta_start": "Iniciar monitoreo en vivo",
+    "cta_acc": "Ver estándares de calibración",
+    "t1": "En espera 24/7 · Arranque en 1 toque",
+    "t2": "Micrófono directo · Sin fugas a la nube",
+    "t3": "Normas acústicas · Registro verificable",
+    "hud_lbl": "Centinela"
+  },
+  "tabs": {
+    "all": "Todas las muestras",
+    "pro": "Informe A4 Pro",
+    "hud": "Foto con HUD acústico",
+    "cmp": "Gratis vs. Pro",
+    "sentry": "Modo Centinela",
+    "csv": "Datos CSV sin procesar",
+    "json": "Manifiesto SHA-256"
+  },
+  "s1": {
+    "tag": "Edición Pro · Sin marca de agua",
+    "badge": "Disputa vecinal · Impactos de pisadas y ruidos en vivienda",
+    "title": "Certificado Acústico Oficial A4 (Edición Limpia Pro)",
+    "desc": "Diseñado para mediación entre inquilinos y propietarios, comunidades de vecinos, quejas municipales y consultas legales previas. Maquetado en formato ISO A4 con comparativa de umbrales, cálculo de excesos, curva LAeq y verificación criptográfica SHA-256.",
+    "alt": "Certificado acústico oficial SOUNDTEST.PRO en formato A4 limpio sin marca de agua",
+    "m": ["Pico máximo", "LAeq continuo", "Percentil L10", "Precisión GPS"],
+    "c": [
+      "<strong>Cero marcas de agua:</strong> Presentación sobria y profesional para mediaciones y expedientes civiles sin sellos promocionales.",
+      "<strong>Referencia IEC 61672 Clase 1:</strong> Indica filtro de ponderación A, constante temporal FAST (125 ms) y compensación de calibración (-12.0 dB).",
+      "<strong>Huella SHA-256 inmutable:</strong> Suma de verificación criptográfica integrada para impedir alteraciones posteriores.",
+      "<strong>Dirección geocodificada:</strong> Etiqueta de ubicación con coordenadas para mantener una cadena de hechos continua."
+    ],
+    "zoom": "Ampliar en alta resolución",
+    "dl": "Descargar PNG de muestra",
+    "go": "Generar tu informe",
+    "pill": "Clic para ampliar"
+  },
+  "s2": {
+    "tag": "HUD acústico · Sello en foto y vídeo",
+    "badge": "Captura in situ · Registro nocturno en dormitorio",
+    "title": "Foto de Evidencia con HUD Acústico",
+    "desc": "Utiliza la cámara y Web Audio del navegador para grabar el panel de decibelios directamente sobre los píxeles de la imagen en el instante del disparo. Incluye nivel en vivo, tarjetas de cuatro métricas (LAeq, AVG, PEAK, MIN), coordenadas GPS y ajustes de calibración.",
+    "alt": "Fotografía de evidencia acústica SOUNDTEST.PRO con marca de tiempo y GPS",
+    "m": ["Nivel en vivo", "Promedio (Avg)", "Mínimo (Floor)", "Formato audio"],
+    "c": [
+      "<strong>Estampado Canvas acelerado por hardware:</strong> Fusiona lecturas dB, marca de tiempo, GPS y dispositivo en la capa de imagen.",
+      "<strong>Optimización nocturna:</strong> Tarjetas translúcidas de alto contraste legibles en dormitorios con poca luz.",
+      "<strong>Percentiles estadísticos:</strong> Incluye L5, L10, L50 y L95 para demostrar ruido sostenido frente a picos aislados.",
+      "<strong>Descargo legal prudente:</strong> Encuadra el documento como registro civil objetivo de referencia."
+    ],
+    "dl": "Descargar foto PNG",
+    "go": "Tomar foto en vivo",
+    "pill": "Clic para ampliar foto"
+  },
+  "s3": {
+    "badge": "Comparativa transparente · Sin promesas falsas",
+    "title": "Vista Previa Gratuita vs. Nivel Pro",
+    "desc": "Creemos en la transparencia total. Los usuarios gratuitos tienen medición ilimitada en tiempo real con informes de vista previa con marca de agua; el plan Pro desbloquea certificados limpios sin marcas de agua, exportación PDF en A4 y cadena criptográfica SHA-256.",
+    "free_tag": "Plan Gratuito · Con marca de agua",
+    "free_title": "Vista Previa Gratuita",
+    "free_alt": "Informe gratuito con marca de agua diagonal de vista previa",
+    "free_c": [
+      "Incluye marca de agua diagonal: \"SOUNDTEST.PRO Vista Previa · Uso Personal\".",
+      "Ofrece medición completa en dB, grabación de audio y curva de forma de onda.",
+      "Pensado para comprobación personal en el hogar y evaluación inicial.",
+      "No incluye exportación PDF limpia sin marca de agua."
+    ],
+    "free_btn": "Ver detalle de marca de agua",
+    "free_pill": "Ver detalles de marca",
+    "pro_tag": "Plan Pro · Documento oficial limpio",
+    "pro_title": "Edición Profesional Pro",
+    "pro_alt": "Informe oficial Pro limpio sin marca de agua",
+    "pro_c": [
+      "<strong>Sin marcas de agua:</strong> Documento nítido y ordenado listo para mediación y seguimiento.",
+      "<strong>Sumas SHA-256 integradas:</strong> Identificador único de documento y hash criptográfico anti-manipulación.",
+      "<strong>Exportación PDF vectorial A4:</strong> Formato estándar listo para impresión y adjuntar a escritos.",
+      "<strong>Modo Centinela incluido:</strong> Vigilancia continua autónoma durante toda la noche."
+    ],
+    "pro_btn": "Inspeccionar calidad Pro",
+    "pro_up": "Pasar a Pro",
+    "pro_pill": "Ver edición limpia Pro"
+  },
+  "s4": {
+    "tag": "Modo Centinela · Captura de excesos",
+    "badge": "Normativa municipal · Obras nocturnas fuera de límite",
+    "title": "Informe Centinela de Obras Nocturnas",
+    "desc": "Adaptado para obras nocturnas fuera de horario autorizado (martillos neumáticos, excavadoras o bombas de hormigón entre 22:00 y 06:00). El Modo Centinela permanece en espera con bajo consumo y captura automáticamente los picos que superen el límite nocturno de 55 dB.",
+    "alt": "Registro Centinela SOUNDTEST.PRO de ruido en obra nocturna",
+    "m": ["Pico máximo", "LAeq continuo", "Exceso sobre límite", "Tope nocturno"],
+    "c": [
+      "<strong>Referencia frente a límites:</strong> Contrasta las mediciones con umbrales de referencia destacando los excesos.",
+      "<strong>Aislamiento de picos impulsivos:</strong> Distingue golpes de maquinaria pesada del ruido urbano de fondo.",
+      "<strong>Listo para aviso municipal:</strong> Incluye coordenadas GPS y sellos horarios para respaldar la denuncia."
+    ],
+    "guide": "Leer guía de obras"
+  },
+  "s5": {
+    "badge": "Análisis estadístico · Investigación · Revisión técnica",
+    "title": "Tabla de Datos CSV Segundo a Segundo",
+    "desc": "Cada sesión se exporta en un archivo CSV estándar UTF-8 con BOM. Ábralo directamente en Microsoft Excel, Google Sheets, Python Pandas o R para analizar la evolución temporal del nivel sonoro.",
+    "c": [
+      "<strong>Métricas completas por fila:</strong> Marca temporal, duración, LAeq, Avg, Peak, Min, L5/L10/L50/L90/L95, filtros y GPS.",
+      "<strong>Integridad por registro:</strong> Cada línea vincula la huella criptográfica SHA-256 y el margen estimado de tolerancia.",
+      "<strong>Columnas estandarizadas:</strong> Estructura RFC 4180 compatible con hojas de cálculo y análisis automático."
+    ],
+    "copy": "Copiar fragmento CSV",
+    "dl": "Descargar .CSV de muestra",
+    "hdrs": ["Hora", "En vivo (dB)", "Pico", "Filtro", "GPS Lat, Lng", "Suma SHA-256"],
+    "copied": "✓ Copiado al portapapeles"
+  },
+  "s6": {
+    "badge": "Integridad electrónica · Cadena verificable",
+    "title": "Manifiesto Criptográfico de Evidencia (JSON)",
+    "desc": "En disputas formales, un audio o captura suelta puede ser cuestionado. SOUNDTEST.PRO acompaña cada sesión con un manifiesto JSON inmutable que guarda la huella SHA-256 del archivo, parámetros del equipo y sello de verificación.",
+    "c": [
+      "<strong>Trazabilidad estructurada:</strong> Une un ID único de evidencia con marcas ISO y dobles resúmenes SHA-256.",
+      "<strong>Instantánea de calibración:</strong> Conserva ganancia del micrófono, sistema del dispositivo y navegador.",
+      "<strong>Verificación independiente:</strong> Cualquier perito o revisor puede comprobar el archivo con sha256sum."
+    ],
+    "copy": "Copiar manifiesto JSON",
+    "dl": "Descargar .JSON de muestra",
+    "copied": "✓ JSON copiado",
+    "addr": "Chamberí, Madrid (Registro de Disputa Vecinal)",
+    "disc": "Generado por algoritmos acústicos en el dispositivo para documentación civil objetiva; la certificación legal formal requiere sonómetro calibrado."
+  },
+  "guide": {
+    "g1_badge": "Criterios de prueba",
+    "g1_title": "Cómo construir una cadena de registro civil sólida",
+    "g1_c": [
+      "<strong>Tres pilares básicos:</strong> Autenticidad (sellos HUD y audio sin editar), pertinencia (horarios coincidentes) y legalidad (grabación dentro de tu propio domicilio).",
+      "<strong>Registrar reiteración:</strong> Una sola lectura aislada tiene poco peso; usa el Modo Centinela para documentar episodios repetidos durante varios días.",
+      "<strong>Escalada progresiva:</strong> Presenta primero el registro al propietario o administración de fincas, luego a mediación y por último ante la autoridad municipal."
+    ],
+    "g2_badge": "Límites y privacidad",
+    "g2_title": "Límites de cumplimiento y privacidad de datos",
+    "g2_p1": "SOUNDTEST.PRO es una herramienta de documentación acústica civil. Al operar mediante Web Audio API del navegador, las diferencias de hardware del micrófono pueden introducir una tolerancia estimada de ±1.2 dB.",
+    "g2_p2": "Al compartir informes públicamente, oculta números de vivienda privados y rostros de terceros. Realiza siempre las mediciones dentro del marco legal aplicable."
+  },
+  "lb": {
+    "title": "Vista Previa de Evidencia Acústica",
+    "newtab": "↗ Nueva pestaña"
+  },
+  "footer": {
+    "desc": "Herramienta de documentación acústica para registro de ruido ambiental. Nativa en el navegador, procesamiento local y multilingüe. Las mediciones oficiales deben verificarse con un sonómetro certificado.",
+    "prod": "Producto",
+    "res": "Recursos",
+    "legal": "Legal",
+    "langs": "Idiomas",
+    "support": "Soporte al cliente",
+    "copy": "© SOUNDTEST.PRO · Plataforma de Medición Acústica y Evidencia Digital · Referencia IEC 61672.",
+    "l_app": "Abrir app",
+    "l_meter": "Sonómetro",
+    "l_samples": "Muestras de informes",
+    "l_acc": "Precisión del micrófono",
+    "l_dl": "Instalar PWA",
+    "l_std": "Normas de ruido",
+    "l_lvl": "Tabla de decibelios",
+    "l_log": "Registro de cambios",
+    "l_nb": "Guía ruido vecinal",
+    "l_con": "Guía ruido de obras",
+    "l_rent": "Guía disputas alquiler",
+    "l_priv": "Política de privacidad",
+    "l_about": "Acerca de y contacto",
+    "l_terms": "Términos de servicio",
+    "l_disc": "Aviso legal",
+    "l_gdpr": "RGPD y consentimiento",
+    "l_acct": "Cuenta y planes"
+  }
+}

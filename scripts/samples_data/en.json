@@ -1,0 +1,191 @@
+{
+  "lang": "en",
+  "html_lang": "en",
+  "og_locale": "en_US",
+  "title": "Acoustic Evidence Samples &amp; Reports · SOUNDTEST.PRO",
+  "meta_desc": "Preview authentic acoustic evidence outputs from SOUNDTEST.PRO: A4 Pro Forensic PDF Reports, timestamped acoustic watermark photos, Sentry night violation logs, CSV data, and SHA-256 JSON manifests.",
+  "meta_kw": "noise complaint report sample, neighbor noise evidence template, small claims court noise proof, landlord noise log PDF, HOA dispute evidence template",
+  "bc_home": "Home",
+  "bc_samples": "Forensic Evidence Dossier Samples",
+  "nav": {
+    "home": "Home",
+    "app": "Open App",
+    "samples": "Samples",
+    "acc": "Accuracy",
+    "std": "Standards",
+    "lvl": "Noise Levels",
+    "acct": "Account",
+    "up": "Upgrade Pro"
+  },
+  "hero": {
+    "badge": "100% Authentic Outputs · Cryptographic Chain of Custody",
+    "eyebrow": "Forensic Evidence Outputs",
+    "h1_main": "Forensic Acoustic Evidence",
+    "h1_em": "Official Output Samples",
+    "lead": "SOUNDTEST.PRO transforms disruptive noise disturbances into structured, tamper-resistant documentation: A4 Official Forensic Reports, field photos with acoustic HUD watermarks, Sentry Mode exceedance logs, second-by-second CSV time series, and immutable SHA-256 JSON manifests. All samples shown are 100% authentic exports from our engine with zero artificial mockups.",
+    "cta_start": "Start Live Monitoring",
+    "cta_acc": "Review Calibration Standards",
+    "t1": "24/7 Standby · 1-Tap Wake",
+    "t2": "Direct Mic · Zero Cloud Leak",
+    "t3": "Acoustic Standards · Forensic Proof",
+    "hud_lbl": "Sentry"
+  },
+  "tabs": {
+    "all": "All Sample Outputs",
+    "pro": "A4 Pro Forensic Report",
+    "hud": "Acoustic HUD Photo",
+    "cmp": "Free vs. Pro Preview",
+    "sentry": "Sentry Mode Report",
+    "csv": "Raw Time-Series Data",
+    "json": "Cryptographic Manifest"
+  },
+  "s1": {
+    "tag": "Pro Edition · Watermark-Free",
+    "badge": "Civil Dispute · Apartment Noise Impact &amp; Footstep Thumps",
+    "title": "A4 Official Forensic Certificate (Pro Clean Edition)",
+    "desc": "Engineered for landlord-tenant mediation, HOA dispute hearings, municipal noise complaints, and preliminary legal consultation. Formatted to ISO A4 standard with automated national noise threshold comparisons, exceedance calculations, Leq trendline curves, and cryptographic SHA-256 integrity verification.",
+    "alt": "SOUNDTEST.PRO Official Acoustic Forensic Certificate (A4 Clean View)",
+    "m": ["Peak Maximum", "Continuous LAeq", "Percentile L10", "GPS Precision"],
+    "c": [
+      "<strong>Zero Watermarks:</strong> Clean, dignified presentation for mediation and civilian records without promotional stamps.",
+      "<strong>IEC 61672 Class 1 Reference:</strong> Explicitly states A-weighting filter, FAST 125ms time constant, and calibrated offset (-12.0 dB).",
+      "<strong>Immutable SHA-256 Fingerprint:</strong> Embedded cryptographic checksum ensuring zero post-export tampering.",
+      "<strong>Reverse Geocoded Address:</strong> Location tags with coordinates to build an unbroken factual chain of custody."
+    ],
+    "zoom": "Full Screen High-Res",
+    "dl": "Download Sample PNG",
+    "go": "Generate Your Report",
+    "pill": "Click to Zoom High-Res"
+  },
+  "s2": {
+    "tag": "Acoustic HUD · Video/Photo Stamp",
+    "badge": "On-Site Capture · Bedroom Night Disturbance Snapshot",
+    "title": "Acoustic HUD Evidence Photo",
+    "desc": "Leverages browser-native Camera and Web Audio APIs to burn the live decibel HUD directly into the pixel raster at the exact microsecond of shutter capture. Includes live dB, acoustic classification, four-quadrant metric cards (LAeq, AVG, PEAK, MIN), GPS coordinates, and calibration offsets.",
+    "alt": "SOUNDTEST.PRO Timestamped Acoustic Evidence Photo",
+    "m": ["Live Level", "Average (Avg)", "Floor (Min)", "Stream Format"],
+    "c": [
+      "<strong>Hardware-Accelerated Canvas Stamping:</strong> Merges dB readings, timestamps, GPS, and device info into the pixel layer.",
+      "<strong>Low-Light Bedroom Optimization:</strong> Translucent shaded cards maintain high contrast in dark evening environments.",
+      "<strong>Statistical Percentile Correlation:</strong> Incorporates L5, L10, L50, L95 to demonstrate sustained impact versus isolated spikes.",
+      "<strong>Conservative Legal Disclaimer:</strong> Safeguards your submission by framing it as objective civilian documentation."
+    ],
+    "dl": "Download Photo PNG",
+    "go": "Snap Live Photo",
+    "pill": "Click to Zoom Photo"
+  },
+  "s3": {
+    "badge": "Transparent Comparison · No False Claims",
+    "title": "Free Screening vs. Pro Forensic Tier",
+    "desc": "We believe in complete transparency. Free users have unlimited access to high-accuracy live sound metering with watermarked previews; upgrading to Pro unlocks unwatermarked official certificates, 300 DPI vector PDF exports, and SHA-256 cryptographic chain of custody.",
+    "free_tag": "Free Tier · Watermarked",
+    "free_title": "Free Screening Tier",
+    "free_alt": "Free tier report with diagonal preview watermark",
+    "free_c": [
+      "Includes diagonal watermark stamp: \"SOUNDTEST.PRO Free Preview · Personal Reference Only\".",
+      "Provides full dB measurement, audio recording, and live waveform trends.",
+      "Designed for personal home screening and baseline self-audits.",
+      "Does not include clean unwatermarked PDF export."
+    ],
+    "free_btn": "Inspect Free Watermark",
+    "free_pill": "View Watermark Details",
+    "pro_tag": "Pro Tier · Official Clean Document",
+    "pro_title": "Pro Forensic Tier",
+    "pro_alt": "Pro tier clean unwatermarked forensic report",
+    "pro_c": [
+      "<strong>Zero Watermarks:</strong> Crisp, dignified, authoritative civilian documentation.",
+      "<strong>Built-in SHA-256 Checksums:</strong> Unique document ID and cryptographic hash for tamper resistance.",
+      "<strong>300 DPI Vector PDF Export:</strong> Formatted for standard ISO A4 paper printing.",
+      "<strong>Sentry Mode Unlocked:</strong> Autonomous overnight continuous background monitoring."
+    ],
+    "pro_btn": "Inspect Pro Quality",
+    "pro_up": "Upgrade Pro",
+    "pro_pill": "View Clean Pro Edition"
+  },
+  "s4": {
+    "tag": "Sentry Mode · Exceedance Lock",
+    "badge": "Municipal Enforcement · Night Construction Boundary Violation",
+    "title": "Night Construction Sentry Audit Report",
+    "desc": "Tailored for illegal night construction activities (pile drivers, excavators, and concrete pumps between 22:00 and 06:00). Sentry Mode runs quietly in low-power standby and automatically locks onto severe spikes exceeding statutory night limits (55 dB boundary limits).",
+    "alt": "SOUNDTEST.PRO Sentry Mode Construction Noise Log",
+    "m": ["Spike Peak", "Continuous LAeq", "Exceedance Delta", "Night Boundary Cap"],
+    "c": [
+      "<strong>Statutory Limit Benchmarking:</strong> Compares readings against reference thresholds with exceedance highlighted.",
+      "<strong>Impulsive Spike Isolation:</strong> Differentiates heavy machinery impacts from steady urban background hum.",
+      "<strong>Municipal Complaint Ready:</strong> Formatted with GPS coordinates and timestamps to support formal reporting."
+    ],
+    "guide": "Read Construction Guide"
+  },
+  "s5": {
+    "badge": "Statistical Analysis · Academic Research · Forensic Review",
+    "title": "Raw Second-by-Second CSV Data Table",
+    "desc": "Every monitoring session exports into a standard UTF-8 BOM-encoded CSV time series. Open directly in Microsoft Excel, Google Sheets, Python Pandas, or R for advanced temporal and spectral acoustic analysis.",
+    "c": [
+      "<strong>Comprehensive Field Metrics:</strong> Timestamps, duration, LAeq, Avg, Peak, Min, L5/L10/L50/L90/L95, filters, and GPS coords.",
+      "<strong>Per-Row Integrity Hashes:</strong> Each session row binds to its cryptographic SHA-256 hash and estimated margin of error.",
+      "<strong>Standardized Columns:</strong> RFC 4180 compliant CSV structure ready for automated data pipelines."
+    ],
+    "copy": "Copy CSV Snippet",
+    "dl": "Download Sample .CSV",
+    "hdrs": ["Time", "Live (dB)", "Peak", "Filter", "GPS Lat, Lng", "SHA-256 Checksum"],
+    "copied": "✓ Copied to Clipboard"
+  },
+  "s6": {
+    "badge": "Electronic Discovery Standard · Cryptographic Integrity",
+    "title": "Cryptographic Evidence Manifest (JSON)",
+    "desc": "In disputes and documentation workflows, standalone clips are vulnerable to alteration claims. SOUNDTEST.PRO pairs each session with an immutable JSON manifest containing the SHA-256 fingerprint, environment snapshots, and verification parameters.",
+    "c": [
+      "<strong>Chain of Custody Standard:</strong> Links unique evidence IDs with ISO timestamps and dual media/metadata SHA-256 digests.",
+      "<strong>Hardware &amp; Calibration Snapshot:</strong> Preserves microphone gain parameters, device OS, and browser rendering engines.",
+      "<strong>Independent Verification:</strong> Any reviewer can verify integrity using standard sha256sum tools."
+    ],
+    "copy": "Copy JSON Manifest",
+    "dl": "Download Sample .JSON",
+    "copied": "✓ Copied JSON",
+    "addr": "Midtown Manhattan, New York (Civil Dispute Investigation)",
+    "disc": "Generated by client-side acoustic algorithms for objective civilian documentation; formal legal certification requires calibrated sound level meter hardware."
+  },
+  "guide": {
+    "g1_badge": "Evidence Rules",
+    "g1_title": "Building an Effective Civilian Evidence Chain",
+    "g1_c": [
+      "<strong>Triad of Admissibility:</strong> Authenticity (HUD stamps &amp; unedited audio), relevance (timestamps matched to disturbances), and legality (recorded inside your private residence).",
+      "<strong>Documenting Habitual Nuisance:</strong> Single isolated readings lack persuasive weight; use Sentry Mode to capture multi-day consecutive exceedance curves.",
+      "<strong>Progressive Escalation:</strong> Present evidence first to building management, then to mediation boards, followed by municipal non-emergency hotlines."
+    ],
+    "g2_badge": "Boundaries &amp; Privacy",
+    "g2_title": "Compliance Boundaries &amp; Data Privacy",
+    "g2_p1": "SOUNDTEST.PRO is a civilian acoustic documentation aid. Operating on browser Web Audio APIs, microphone hardware differences may introduce an estimated tolerance of ±1.2 dB.",
+    "g2_p2": "When sharing reports publicly, blur private apartment numbers and bystanders' faces. Always conduct noise monitoring strictly within lawful dispute resolution boundaries."
+  },
+  "lb": {
+    "title": "Acoustic Evidence Preview",
+    "newtab": "↗ New Tab"
+  },
+  "footer": {
+    "desc": "Acoustic evidence aid for global noise documentation. Browser-native, local-first, multilingual. Formal measurements should be verified with a certified sound level meter.",
+    "prod": "Product",
+    "res": "Resources",
+    "legal": "Legal",
+    "langs": "Languages",
+    "support": "Customer Support",
+    "copy": "© SOUNDTEST.PRO · Acoustic Measurement &amp; Digital Evidence Platform · Engineered to IEC 61672 Standards.",
+    "l_app": "Open App",
+    "l_meter": "Decibel Meter",
+    "l_samples": "Sample Reports",
+    "l_acc": "Mic Accuracy",
+    "l_dl": "Install PWA",
+    "l_std": "Noise Standards",
+    "l_lvl": "Decibel Scale Chart",
+    "l_log": "Changelog &amp; Blog",
+    "l_nb": "Neighbor Noise Guide",
+    "l_con": "Construction Noise Guide",
+    "l_rent": "Rental Dispute Guide",
+    "l_priv": "Privacy Policy",
+    "l_about": "About &amp; Contact",
+    "l_terms": "Terms of Service",
+    "l_disc": "Legal Disclaimer",
+    "l_gdpr": "GDPR &amp; Consent",
+    "l_acct": "Account &amp; Plans"
+  }
+}

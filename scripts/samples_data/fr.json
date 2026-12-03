@@ -1,0 +1,191 @@
+{
+  "lang": "fr",
+  "html_lang": "fr",
+  "og_locale": "fr_FR",
+  "title": "Exemples de Rapports et Preuves Acoustiques · SOUNDTEST.PRO",
+  "meta_desc": "Découvrez des exemples authentiques exportés par SOUNDTEST.PRO : rapports PDF Pro A4, photos horodatées avec HUD acoustique, journaux nocturnes Sentinelle, CSV et manifestes JSON SHA-256.",
+  "meta_kw": "exemple rapport bruit voisinage, modèle constat sonore pdf, preuve nuisance sonore appartement, relevé décibels csv, dossier bruit locatif",
+  "bc_home": "Accueil",
+  "bc_samples": "Exemples de Rapports Acoustiques",
+  "nav": {
+    "home": "Accueil",
+    "app": "Ouvrir l'app",
+    "samples": "Exemples",
+    "acc": "Précision",
+    "std": "Normes",
+    "lvl": "Niveaux de bruit",
+    "acct": "Compte",
+    "up": "Passer à Pro"
+  },
+  "hero": {
+    "badge": "100 % Sorties Authentiques · Traitement Local Sans Envoi Cloud",
+    "eyebrow": "Exemples de Preuves Acoustiques",
+    "h1_main": "Preuves Acoustiques Objectives",
+    "h1_em": "Exemples Officiels Exportés",
+    "lead": "SOUNDTEST.PRO transforme les nuisances sonores en dossiers structurés et vérifiables : rapports A4 Pro, photos de terrain avec incrustation HUD, journaux automatiques du mode Sentinelle, séries temporelles CSV seconde par seconde et manifestes JSON SHA-256. Tous les exemples présentés sont issus directement de notre moteur sans montage.",
+    "cta_start": "Démarrer la mesure en direct",
+    "cta_acc": "Consulter les normes d'étalonnage",
+    "t1": "Veille 24/7 · Lancement en 1 geste",
+    "t2": "Micro direct · Zéro fuite vers le cloud",
+    "t3": "Normes acoustiques · Traçabilité locale",
+    "hud_lbl": "Sentinelle"
+  },
+  "tabs": {
+    "all": "Tous les exemples",
+    "pro": "Rapport A4 Pro",
+    "hud": "Photo HUD acoustique",
+    "cmp": "Gratuit vs Pro",
+    "sentry": "Mode Sentinelle",
+    "csv": "Données brutes CSV",
+    "json": "Manifeste SHA-256"
+  },
+  "s1": {
+    "tag": "Édition Pro · Sans filigrane",
+    "badge": "Litige civil · Bruits de pas et chocs en appartement",
+    "title": "Certificat Acoustique Officiel A4 (Édition Pro Propre)",
+    "desc": "Conçu pour la médiation entre locataires et propriétaires, les syndics de copropriété, les démarches en mairie et l'avis juridique préliminaire. Mis en page au format ISO A4 avec comparaison de seuils, calcul des dépassements, courbe LAeq et empreinte cryptographique SHA-256.",
+    "alt": "Certificat acoustique officiel SOUNDTEST.PRO au format A4 propre sans filigrane",
+    "m": ["Pic maximal", "LAeq continu", "Percentile L10", "Précision GPS"],
+    "c": [
+      "<strong>Zéro filigrane :</strong> Présentation sobre et professionnelle pour vos échanges amiables ou dossiers de médiation.",
+      "<strong>Référence CEI 61672 Classe 1 :</strong> Indique explicitement la pondération A, la constante FAST (125 ms) et le décalage (-12,0 dB).",
+      "<strong>Empreinte SHA-256 immuable :</strong> Somme de contrôle cryptographique intégrée garantissant l'intégrité après export.",
+      "<strong>Adresse géocodée :</strong> Coordonnées et localisation pour constituer une chronologie factuelle continue."
+    ],
+    "zoom": "Plein écran haute résolution",
+    "dl": "Télécharger l'exemple PNG",
+    "go": "Générer votre rapport",
+    "pill": "Cliquer pour zoomer"
+  },
+  "s2": {
+    "tag": "HUD acoustique · Horodatage photo/vidéo",
+    "badge": "Capture sur site · Nuisance nocturne en chambre",
+    "title": "Photo de Preuve avec HUD Acoustique",
+    "desc": "S'appuie sur la caméra et la Web Audio API du navigateur pour incruster le tableau de bord sonore directement dans les pixels au moment exact de la prise de vue : niveau en direct, quatre indicateurs (LAeq, AVG, PEAK, MIN), coordonnées GPS et réglages d'étalonnage.",
+    "alt": "Photo de preuve acoustique SOUNDTEST.PRO avec horodatage et coordonnées GPS",
+    "m": ["Niveau en direct", "Moyenne (Avg)", "Plancher (Min)", "Format audio"],
+    "c": [
+      "<strong>Incrustation Canvas matérielle :</strong> Fusionne décibels, horodatage, GPS et appareil directement dans l'image.",
+      "<strong>Mode faible luminosité :</strong> Cartes translucides très lisibles la nuit dans une chambre peu éclairée.",
+      "<strong>Percentiles statistiques :</strong> Intègre L5, L10, L50 et L95 pour distinguer un bruit durable d'un pic isolé.",
+      "<strong>Mention légale prudente :</strong> Encadre le cliché comme documentation civile objective à titre indicatif."
+    ],
+    "dl": "Télécharger la photo PNG",
+    "go": "Prendre une photo en direct",
+    "pill": "Cliquer pour agrandir"
+  },
+  "s3": {
+    "badge": "Comparaison transparente · Sans fausses promesses",
+    "title": "Aperçu Gratuit vs Édition Pro",
+    "desc": "Nous privilégions la transparence totale. L'offre gratuite donne un accès illimité au sonomètre en temps réel avec aperçus filigranés ; l'offre Pro débloque les certificats propres sans filigrane, l'export PDF vectoriel A4 et le scellement SHA-256.",
+    "free_tag": "Offre Gratuite · Avec filigrane",
+    "free_title": "Aperçu Gratuit",
+    "free_alt": "Rapport gratuit avec filigrane diagonal d'aperçu",
+    "free_c": [
+      "Comporte un filigrane diagonal : « SOUNDTEST.PRO Aperçu Gratuit · Usage Personnel ».",
+      "Inclut la mesure complète en dB, l'enregistrement audio et la courbe en temps réel.",
+      "Conçu pour le repérage personnel à domicile et l'auto-évaluation.",
+      "N'inclut pas l'export PDF propre sans filigrane."
+    ],
+    "free_btn": "Inspecter le filigrane gratuit",
+    "free_pill": "Voir les détails du filigrane",
+    "pro_tag": "Offre Pro · Document officiel propre",
+    "pro_title": "Édition Pro",
+    "pro_alt": "Rapport officiel Pro propre sans filigrane",
+    "pro_c": [
+      "<strong>Zéro filigrane :</strong> Document net, lisible et soigné pour vos démarches de médiation.",
+      "<strong>Empreintes SHA-256 intégrées :</strong> Identifiant unique et hash cryptographique anti-altération.",
+      "<strong>Export PDF vectoriel A4 :</strong> Format standard prêt pour l'impression ou l'envoi numérique.",
+      "<strong>Mode Sentinelle débloqué :</strong> Surveillance continue autonome pendant toute la nuit."
+    ],
+    "pro_btn": "Inspecter la qualité Pro",
+    "pro_up": "Passer à Pro",
+    "pro_pill": "Voir l'édition Pro propre"
+  },
+  "s4": {
+    "tag": "Mode Sentinelle · Capture des dépassements",
+    "badge": "Règlement municipal · Chantier nocturne hors seuil",
+    "title": "Rapport Sentinelle de Chantier Nocturne",
+    "desc": "Adapté aux travaux nocturnes non autorisés (marteaux-piqueurs, pelleteuses et pompes à béton entre 22h00 et 06h00). Le Mode Sentinelle veille en basse consommation et capture automatiquement les pics dépassant le seuil de 55 dB.",
+    "alt": "Journal Sentinelle SOUNDTEST.PRO pour bruit de chantier nocturne",
+    "m": ["Pic maximal", "LAeq continu", "Dépassement", "Seuil nocturne"],
+    "c": [
+      "<strong>Comparaison aux seuils :</strong> Met en évidence les mesures dépassant les valeurs de référence.",
+      "<strong>Isolement des chocs impulsifs :</strong> Sépare les impacts d'engins lourds du bruit urbain constant.",
+      "<strong>Prêt pour signalement :</strong> Inclut coordonnées GPS et horodatage pour appuyer une réclamation."
+    ],
+    "guide": "Lire le guide chantier"
+  },
+  "s5": {
+    "badge": "Analyse statistique · Recherche · Contrôle technique",
+    "title": "Tableau CSV Brut Seconde par Seconde",
+    "desc": "Chaque session s'exporte dans un fichier CSV UTF-8 avec BOM. Ouvrez-le directement dans Microsoft Excel, Google Sheets, Python Pandas ou R pour analyser l'évolution temporelle détaillée.",
+    "c": [
+      "<strong>Mesures complètes par ligne :</strong> Horodatage, durée, LAeq, Avg, Peak, Min, L5/L10/L50/L90/L95, filtres et GPS.",
+      "<strong>Intégrité par enregistrement :</strong> Chaque ligne est liée à son empreinte SHA-256 et à sa marge estimée.",
+      "<strong>Colonnes normalisées :</strong> Structure RFC 4180 compatible avec tout outil tableur."
+    ],
+    "copy": "Copier l'extrait CSV",
+    "dl": "Télécharger l'exemple .CSV",
+    "hdrs": ["Heure", "Direct (dB)", "Pic", "Filtre", "GPS Lat, Lng", "Somme SHA-256"],
+    "copied": "✓ Copié dans le presse-papiers"
+  },
+  "s6": {
+    "badge": "Intégrité électronique · Chaîne vérifiable",
+    "title": "Manifeste Cryptographique de Preuve (JSON)",
+    "desc": "Lors d'un différend, un fichier isolé peut être contesté. SOUNDTEST.PRO associe à chaque session un manifeste JSON immuable contenant l'empreinte SHA-256, les paramètres matériels et la référence d'horodatage.",
+    "c": [
+      "<strong>Traçabilité structurée :</strong> Relie un identifiant unique aux horodatages ISO et doubles empreintes SHA-256.",
+      "<strong>Instantanné d'étalonnage :</strong> Conserve le gain micro, le système d'exploitation et le navigateur.",
+      "<strong>Vérification indépendante :</strong> Tout tiers peut contrôler l'intégrité via sha256sum."
+    ],
+    "copy": "Copier le manifeste JSON",
+    "dl": "Télécharger l'exemple .JSON",
+    "copied": "✓ JSON copié",
+    "addr": "11e Arrondissement, Paris (Constat Voisinage)",
+    "disc": "Généré par des algorithmes acoustiques locaux pour documentation civile objective ; toute certification officielle requiert un sonomètre homologué."
+  },
+  "guide": {
+    "g1_badge": "Règles de preuve",
+    "g1_title": "Constituer un dossier de constatation civile solide",
+    "g1_c": [
+      "<strong>Trois critères essentiels :</strong> Authenticité (incrustations HUD et audio brut), pertinence (heures concordantes) et légalité (enregistrement depuis votre logement).",
+      "<strong>Documenter la répétition :</strong> Un relevé isolé pèse peu ; utilisez le Mode Sentinelle sur plusieurs jours consécutifs.",
+      "<strong>Démarche progressive :</strong> Présentez d'abord les faits au bailleur ou au syndic, puis en conciliation ou auprès de la mairie."
+    ],
+    "g2_badge": "Limites et confidentialité",
+    "g2_title": "Limites d'usage et protection des données",
+    "g2_p1": "SOUNDTEST.PRO est une aide civile à la documentation acoustique. Sur navigateur Web Audio API, les écarts de microphone peuvent induire une tolérance estimée de ±1,2 dB.",
+    "g2_p2": "Avant de partager un rapport publiquement, masquez les numéros d'appartement et les visages. Respectez toujours le cadre légal local."
+  },
+  "lb": {
+    "title": "Aperçu Haute Résolution",
+    "newtab": "↗ Nouvel onglet"
+  },
+  "footer": {
+    "desc": "Outil d'aide à la documentation acoustique pour le suivi des nuisances sonores. Natif navigateur, traitement local et multilingue. Les mesures officielles doivent être vérifiées avec un sonomètre certifié.",
+    "prod": "Produit",
+    "res": "Ressources",
+    "legal": "Mentions légales",
+    "langs": "Langues",
+    "support": "Support client",
+    "copy": "© SOUNDTEST.PRO · Plateforme de Mesure Acoustique et Documentation Numérique · Référence CEI 61672.",
+    "l_app": "Ouvrir l'app",
+    "l_meter": "Sonomètre",
+    "l_samples": "Exemples de rapports",
+    "l_acc": "Précision du micro",
+    "l_dl": "Installer PWA",
+    "l_std": "Normes de bruit",
+    "l_lvl": "Échelle des décibels",
+    "l_log": "Journal des versions",
+    "l_nb": "Guide bruit voisinage",
+    "l_con": "Guide bruit chantier",
+    "l_rent": "Guide litige locatif",
+    "l_priv": "Confidentialité",
+    "l_about": "À propos et contact",
+    "l_terms": "Conditions d'utilisation",
+    "l_disc": "Avertissement légal",
+    "l_gdpr": "RGPD et consentement",
+    "l_acct": "Compte et formules"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "lang": "de",
+  "html_lang": "de",
+  "og_locale": "de_DE",
+  "title": "Beispiele für Lärmprotokolle & Messberichte · SOUNDTEST.PRO",
+  "meta_desc": "Sehen Sie echte Exporte von SOUNDTEST.PRO: A4 Pro-Berichte ohne Wasserzeichen, Beweisfotos mit Akustik-HUD, Nachtwächter-Logs, CSV-Zeitreihen und SHA-256-JSON-Manifeste.",
+  "meta_kw": "lärmprotokoll muster pdf, nachbarschaftslärm beweis vorlage, dezibel bericht beispiel, baulärm protokoll csv, schallpegel dokumentation",
+  "bc_home": "Startseite",
+  "bc_samples": "Berichtsbeispiele & Nachweise",
+  "nav": {
+    "home": "Startseite",
+    "app": "App öffnen",
+    "samples": "Beispiele",
+    "acc": "Genauigkeit",
+    "std": "Normen",
+    "lvl": "Dezibel-Tabelle",
+    "acct": "Konto",
+    "up": "Auf Pro upgraden"
+  },
+  "hero": {
+    "badge": "100 % Echte Exporte · Lokale Verarbeitung ohne Cloud-Upload",
+    "eyebrow": "Akustische Beweis-Beispiele",
+    "h1_main": "Objektive Lärmdokumentation",
+    "h1_em": "Echte Export-Beispiele",
+    "lead": "SOUNDTEST.PRO verwandelt wiederkehrende Lärmstörungen in strukturierte, überprüfbare Unterlagen: A4-Pro-Berichte, Vor-Ort-Fotos mit eingebranntem Akustik-HUD, automatische Nachtwächter-Protokolle, sekundengenaue CSV-Tabellen und unveränderliche SHA-256-JSON-Manifeste — direkt aus unserer Engine ohne Nachbearbeitung.",
+    "cta_start": "Live-Messung starten",
+    "cta_acc": "Kalibrierungsstandards ansehen",
+    "t1": "24/7 bereit · 1-Tipp-Start",
+    "t2": "Direktes Mikrofon · Kein Cloud-Leak",
+    "t3": "Akustiknormen · Nachvollziehbare Daten",
+    "hud_lbl": "Wächter"
+  },
+  "tabs": {
+    "all": "Alle Beispiele",
+    "pro": "A4 Pro-Bericht",
+    "hud": "Akustik-HUD-Foto",
+    "cmp": "Gratis vs. Pro",
+    "sentry": "Nachtwächter-Bericht",
+    "csv": "CSV-Rohdaten",
+    "json": "SHA-256-Manifest"
+  },
+  "s1": {
+    "tag": "Pro-Edition · Ohne Wasserzeichen",
+    "badge": "Ziviler Nachweis · Trittschall & Wohnungslärm",
+    "title": "Offizielles A4-Lärmprotokoll (Saubere Pro-Edition)",
+    "desc": "Entwickelt für Gespräche mit Vermietern, Hausverwaltungen, Schlichtungsstellen, Ordnungsämtern und zur ersten rechtlichen Einschätzung. Formatiert nach ISO A4 mit Richtwertvergleich, Überschreitungsberechnung, LAeq-Verlaufskurve und SHA-256-Prüfsumme.",
+    "alt": "Offizielles SOUNDTEST.PRO A4-Lärmprotokoll ohne Wasserzeichen",
+    "m": ["Maximalwert", "Dauer-LAeq", "Perzentil L10", "GPS-Genauigkeit"],
+    "c": [
+      "<strong>Ohne Wasserzeichen:</strong> Sachliches, sauberes Layout für Schlichtung und private Dokumentation ohne Werbestempel.",
+      "<strong>IEC 61672 Klasse-1-Referenz:</strong> Dokumentiert A-Bewertung, FAST-Zeitkonstante (125 ms) und Kalibrier-Offset (-12,0 dB).",
+      "<strong>Unveränderlicher SHA-256-Hash:</strong> Eingebettete kryptografische Prüfsumme gegen nachträgliche Manipulation.",
+      "<strong>Geokodierter Standort:</strong> Ortsangabe und Koordinaten für eine lückenlose zeitliche Nachvollziehbarkeit."
+    ],
+    "zoom": "Vollbild in hoher Auflösung",
+    "dl": "Beispiel-PNG herunterladen",
+    "go": "Eigenen Bericht erstellen",
+    "pill": "Klicken zum Vergrößern"
+  },
+  "s2": {
+    "tag": "Akustik-HUD · Foto-/Videostempel",
+    "badge": "Vor-Ort-Aufnahme · Nächtliche Störung im Schlafzimmer",
+    "title": "Akustik-HUD-Beweisfoto",
+    "desc": "Nutzt Kamera und Web Audio API des Browsers, um das Live-Dezibel-HUD im Moment der Auslösung direkt in die Bildpixel einzubrennen. Enthält Live-Pegel, vier Kennzahlenkarten (LAeq, AVG, PEAK, MIN), GPS-Koordinaten und Kalibrierdaten.",
+    "alt": "SOUNDTEST.PRO Akustik-Beweisfoto mit Zeitstempel und GPS-Daten",
+    "m": ["Live-Pegel", "Durchschnitt (Avg)", "Basispegel (Min)", "Audioformat"],
+    "c": [
+      "<strong>Hardware-Canvas-Stempel:</strong> Verbindet dB-Werte, Zeitstempel, GPS und Geräteinformationen untrennbar mit dem Bild.",
+      "<strong>Nachtlicht-Optimierung:</strong> Kontraststarke, halbtransparente Kacheln bleiben auch im dunklen Schlafzimmer klar lesbar.",
+      "<strong>Statistische Perzentile:</strong> Zeigt L5, L10, L50 und L95 zur Unterscheidung von Dauerlärm und Einzelspitzen.",
+      "<strong>Sachlicher Hinweis:</strong> Kennzeichnet den Export eindeutig als zivile Orientierungsdokumentation."
+    ],
+    "dl": "Foto-PNG herunterladen",
+    "go": "Live-Foto aufnehmen",
+    "pill": "Klicken zum Vergrößern"
+  },
+  "s3": {
+    "badge": "Transparenter Vergleich · Keine falschen Versprechen",
+    "title": "Kostenlose Vorschau vs. Pro-Edition",
+    "desc": "Wir setzen auf volle Transparenz. In der kostenlosen Version messen Sie unbegrenzt live mit Wasserzeichen-Vorschau; Pro schaltet saubere A4-Berichte ohne Wasserzeichen, PDF-Export und SHA-256-Integritätsnachweis frei.",
+    "free_tag": "Kostenlos · Mit Wasserzeichen",
+    "free_title": "Kostenlose Vorschau",
+    "free_alt": "Kostenloser Vorschau-Bericht mit diagonalem Wasserzeichen",
+    "free_c": [
+      "Enthält diagonales Wasserzeichen: „SOUNDTEST.PRO Vorschau · Nur für private Zwecke“.",
+      "Volle dB-Messung, Tonaufnahme und Live-Wellenformanzeige enthalten.",
+      "Ideal für den eigenen Schnellcheck zu Hause und erste Einschätzungen.",
+      "Kein sauberer PDF-Export ohne Wasserzeichen."
+    ],
+    "free_btn": "Wasserzeichen ansehen",
+    "free_pill": "Wasserzeichen-Details",
+    "pro_tag": "Pro-Edition · Sauberes Dokument",
+    "pro_title": "Pro-Dokumentationsstufe",
+    "pro_alt": "Sauberer Pro-Bericht ohne Wasserzeichen",
+    "pro_c": [
+      "<strong>Keine Wasserzeichen:</strong> Klare, ruhige Darstellung für Hausverwaltung und Schlichtung.",
+      "<strong>SHA-256-Prüfsummen:</strong> Eindeutige Dokument-ID und Hashwert gegen nachträgliche Änderungen.",
+      "<strong>A4-Vektor-PDF-Export:</strong> Druckfertig formatiert für Standard-ISO-A4-Papier.",
+      "<strong>Nachtwächter-Modus:</strong> Automatische Langzeitüberwachung während der gesamten Nacht."
+    ],
+    "pro_btn": "Pro-Qualität prüfen",
+    "pro_up": "Auf Pro upgraden",
+    "pro_pill": "Saubere Pro-Version ansehen"
+  },
+  "s4": {
+    "tag": "Nachtwächter · Grenzwert-Erfassung",
+    "badge": "Kommunale Vorgaben · Nächtlicher Baulärm",
+    "title": "Nachtwächter-Bericht für Baulärm",
+    "desc": "Speziell für nächtliche Bauarbeiten außerhalb erlaubter Zeiten (Presslufthammer, Bagger und Betonpumpen zwischen 22:00 und 06:00 Uhr). Der Nachtwächter läuft stromsparend mit und speichert automatisch Spitzen über 55 dB.",
+    "alt": "SOUNDTEST.PRO Nachtwächter-Protokoll für nächtlichen Baulärm",
+    "m": ["Spitzenpegel", "Dauer-LAeq", "Überschreitung", "Nachtrichtwert"],
+    "c": [
+      "<strong>Richtwertvergleich:</strong> Stellt Messwerte direkt neben Referenzgrenzwerte und markiert Überschreitungen.",
+      "<strong>Impulsspitzen-Trennung:</strong> Unterscheidet schwere Maschinenstöße vom gleichmäßigen Stadtgrundrauschen.",
+      "<strong>Bereit zur Meldung:</strong> Enthält GPS-Koordinaten und genaue Uhrzeiten für Behördenhinweise."
+    ],
+    "guide": "Baulärm-Leitfaden lesen"
+  },
+  "s5": {
+    "badge": "Statistische Auswertung · Forschung · Technische Prüfung",
+    "title": "Sekundengenaue CSV-Rohdatentabelle",
+    "desc": "Jede Messsitzung lässt sich als standardisierte UTF-8-CSV-Datei mit BOM exportieren. Direkt in Microsoft Excel, Google Sheets, Python Pandas oder R für detaillierte Zeitreihenanalysen nutzbar.",
+    "c": [
+      "<strong>Vollständige Messfelder:</strong> Zeitstempel, Dauer, LAeq, Avg, Peak, Min, L5/L10/L50/L90/L95, Filter und GPS.",
+      "<strong>Integrität pro Zeile:</strong> Jeder Datensatz verknüpft den SHA-256-Hash sowie den geschätzten Toleranzbereich.",
+      "<strong>Standardisierte Spalten:</strong> RFC-4180-konforme Struktur für automatisierte Auswertungen."
+    ],
+    "copy": "CSV-Ausschnitt kopieren",
+    "dl": "Beispiel-.CSV herunterladen",
+    "hdrs": ["Zeit", "Live (dB)", "Peak", "Filter", "GPS Lat, Lng", "SHA-256-Prüfsumme"],
+    "copied": "✓ In Zwischenablage kopiert"
+  },
+  "s6": {
+    "badge": "Elektronische Nachvollziehbarkeit · Integrität",
+    "title": "Kryptografisches Beweis-Manifest (JSON)",
+    "desc": "Bei Streitfällen können einzelne Audiodateien oder Screenshots angezweifelt werden. SOUNDTEST.PRO erstellt zu jeder Sitzung ein unveränderliches JSON-Manifest mit SHA-256-Fingerabdruck und Geräteparametern.",
+    "c": [
+      "<strong>Strukturierte Nachweiskette:</strong> Verknüpft eindeutige IDs mit ISO-Zeitstempeln und doppelten SHA-256-Hashes.",
+      "<strong>Hardware-Schnappschuss:</strong> Speichert Mikrofon-Gain, Betriebssystem und Browser-Umgebung.",
+      "<strong>Unabhängige Prüfung:</strong> Jeder Prüfer kann die Datei mit sha256sum gegenprüfen."
+    ],
+    "copy": "JSON-Manifest kopieren",
+    "dl": "Beispiel-.JSON herunterladen",
+    "copied": "✓ JSON kopiert",
+    "addr": "Prenzlauer Berg, Berlin (Miet- & Nachbarschaftsprotokoll)",
+    "disc": "Lokal im Browser für objektive zivile Dokumentation erstellt; amtliche Gutachten erfordern ein geeichtes Schallpegelmessgerät."
+  },
+  "guide": {
+    "g1_badge": "Dokumentationsregeln",
+    "g1_title": "Wie ein belastbares privates Lärmprotokoll entsteht",
+    "g1_c": [
+      "<strong>Drei Grundpfeiler:</strong> Echtheit (HUD-Stempel und ungeschnittenes Audio), Relevanz (passende Uhrzeiten) und Rechtmäßigkeit (Aufnahme in den eigenen Räumen).",
+      "<strong>Wiederholung belegen:</strong> Einzelwerte überzeugen selten; nutzen Sie den Nachtwächter über mehrere aufeinanderfolgende Tage.",
+      "<strong>Stufenweises Vorgehen:</strong> Legen Sie das Protokoll zuerst der Hausverwaltung, danach einer Schlichtungsstelle oder dem Ordnungsamt vor."
+    ],
+    "g2_badge": "Grenzen & Datenschutz",
+    "g2_title": "Rechtliche Grenzen & Datenschutz",
+    "g2_p1": "SOUNDTEST.PRO ist ein ziviles Hilfsmittel zur Lärmdokumentation. Durch Unterschiede bei Browser- und Mikrofon-Hardware kann eine geschätzte Toleranz von ±1,2 dB auftreten.",
+    "g2_p2": "Unkenntlichmachen Sie vor einer Veröffentlichung private Wohnungsnummern und Gesichter. Messen Sie stets im Rahmen des geltenden Rechts."
+  },
+  "lb": {
+    "title": "Hochauflösende Vorschau",
+    "newtab": "↗ Neuer Tab"
+  },
+  "footer": {
+    "desc": "Akustisches Dokumentationswerkzeug für Umgebungs- und Nachbarschaftslärm. Browser-nativ, lokal und mehrsprachig. Amtliche Nachweise erfordern ein geeichtes Schallpegelmessgerät.",
+    "prod": "Produkt",
+    "res": "Ressourcen",
+    "legal": "Rechtliches",
+    "langs": "Sprachen",
+    "support": "Kundensupport",
+    "copy": "© SOUNDTEST.PRO · Plattform für Schallpegelmessung und digitale Dokumentation · Referenz IEC 61672.",
+    "l_app": "App öffnen",
+    "l_meter": "Dezibelmesser",
+    "l_samples": "Berichtsbeispiele",
+    "l_acc": "Mikrofon-Genauigkeit",
+    "l_dl": "PWA installieren",
+    "l_std": "Lärmnormen",
+    "l_lvl": "Dezibel-Tabelle",
+    "l_log": "Änderungsprotokoll",
+    "l_nb": "Leitfaden Nachbarlärm",
+    "l_con": "Leitfaden Baulärm",
+    "l_rent": "Leitfaden Mietrecht",
+    "l_priv": "Datenschutz",
+    "l_about": "Über uns & Kontakt",
+    "l_terms": "Nutzungsbedingungen",
+    "l_disc": "Haftungsausschluss",
+    "l_gdpr": "DSGVO & Einwilligung",
+    "l_acct": "Konto & Tarife"
+  }
+}
