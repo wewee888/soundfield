@@ -6109,7 +6109,6 @@ a.card:hover h3 { color: var(--text-strong); }
 
 
 /* ─── Language picker: neutral text only (no national flags) ─── */
-.lang-picker-flag { display: none !important; }
 .footer-flag { width: auto !important; height: auto !important; padding: 6px 12px !important; font-size: 12.5px !important; line-height: 1.2 !important; font-weight: 600; color: var(--muted, #9fb3c8); white-space: nowrap; }
 
 /* ─── Mobile: compact scenario workbench (scenario chips scroll horizontally, CTA reachable sooner) ─── */
@@ -6166,17 +6165,23 @@ p, li, .card p, .card li, .lead { text-wrap: wrap; }
   color: var(--accent, #2cf0c1); background: rgba(44, 240, 193, .12); box-shadow: inset 0 0 0 1px rgba(44, 240, 193, .28);
 }
 
-/* ─── Pricing: trust note + mobile ordering (Pro first, compact Free card) ─── */
+/* ─── Pricing: trust note + table alignment + mobile ordering across all locales ─── */
 .pricing-trust-note { text-align: center; font-size: 12.5px; color: var(--soft, #8ea3b8); margin: 4px auto 18px; }
 .pricing-trust-note a { color: var(--accent, #2cf0c1); text-decoration: underline; text-underline-offset: 2px; }
+.pricing-matrix th:not(:first-child),
+.pricing-matrix td:not(:first-child) { text-align: center; }
 @media (max-width: 768px) {
-  .pricing-three-cards { display: flex; flex-direction: column; gap: 14px; }
-  .pricing-three-cards > .price-card.pro { order: -1; }
-  .pricing-three-cards > .price-card.lifetime { order: 1; }
-  .pricing-three-cards > .price-card:not(.pro):not(.lifetime) { order: 2; padding: 16px; }
-  .pricing-three-cards > .price-card:not(.pro):not(.lifetime) .price-compare-hint { display: none; }
-  .pricing-three-cards > .price-card:not(.pro):not(.lifetime) .check-list li:nth-child(n+4) { display: none; }
-  .pricing-three-cards > .price-card:not(.pro):not(.lifetime) .price-tag { font-size: 28px; }
+  .pricing-row { display: flex; flex-direction: column; gap: 14px; }
+  .pricing-row > .price-card.pro { order: -2; }
+  .pricing-row > .price-card.monthly { order: -1; }
+  .pricing-row > .price-card.single-report { order: 0; }
+  .pricing-row > .price-card.lifetime { order: 1; }
+  .pricing-row > .price-card:not(.pro):not(.lifetime):not(.monthly):not(.single-report) { order: 2; padding: 16px; }
+  .pricing-row > .price-card:not(.pro):not(.lifetime):not(.monthly):not(.single-report) .price-compare-hint { display: none; }
+  .pricing-row > .price-card:not(.pro):not(.lifetime):not(.monthly):not(.single-report) .check-list li:nth-child(n+4) { display: none; }
+  .pricing-row > .price-card:not(.pro):not(.lifetime):not(.monthly):not(.single-report) .price-tag { font-size: 28px; }
   .billing-toggle-btn { min-height: 44px; }
   .price-card .button { min-height: 48px; width: 100%; justify-content: center; }
+  .pricing-matrix-wrap { -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .pricing-matrix th, .pricing-matrix td { padding: 10px 12px; font-size: 12.5px; }
 }

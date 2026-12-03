@@ -49,6 +49,9 @@
 /assets/pro-meter.js
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
+/assets/lang-flags.js
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 /assets/*
   Cache-Control: public, max-age=604800, no-transform
 
