@@ -1,0 +1,191 @@
+{
+  "ko": {
+    "acc": {
+      "eyebrow": "정확도 한계 안내",
+      "h1": "SOUNDTEST.PRO는 공인 계측기가 아닌 객관적 <em>사실 기록</em> 보조 도구입니다.",
+      "lead": "웹 앱은 브라우저 마이크와 Web Audio API를 통해 음압 레벨을 추정합니다. 기기 마이크 하드웨어, 시스템 게인, 브라우저 오디오 처리 및 교정 설정이 모든 측정값에 영향을 주므로, 도구가 보장하는 범위와 한계를 명확히 안내합니다.",
+      "c1_b": "지원 기능",
+      "c1_h3": "지원되는 측정 항목",
+      "c1_p": "A/C/Z 주파수 가중치 추정, Fast/Slow 시간 가중, LAeq, L5/L10/L50/L90/L95 백분위 통계, 1/3 옥타브 스펙트럼, 교정 오프셋 및 보고서 내보내기.",
+      "c2_b": "적용 한계",
+      "c2_h3": "보장하지 않는 사항",
+      "c2_p": "IEC 61672 Class 1/Class 2 국가 계량 인증, 사법기관 공인 타임스탬프 권한, 브라우저 화면 잠금 상태에서 24~72시간 연속 실행 보장은 제공하지 않습니다.",
+      "c3_b": "기기 차이",
+      "c3_h3": "스마트폰마다 값이 다른 이유",
+      "c3_p": "iOS 기기는 비교적 입력 특성이 균일한 편이지만, Android 및 데스크톱 브라우저는 제조사별 하드웨어와 오디오 드라이버 편차가 큽니다.",
+      "bp_b": "활용 모범 사례",
+      "bp_h2": "신뢰도 높게 활용하는 방법",
+      "bp_li": [
+        "비슷한 실내 조건에서 반복적으로 여러 세션을 기록하세요.",
+        "측정 거리, 방 위치, 창문 개폐 여부 및 사용 기기를 메모에 남기세요.",
+        "교정은 기준 소음측정기 또는 음향 교정기와 대조할 때만 적용하세요.",
+        "맥락 유지를 위해 내보낸 녹음 파일과 보고서를 함께 보관하세요."
+      ],
+      "notice": "공식적인 법적·행정적 측정은 공인 교정 소음측정기와 적격 절차를 통해 검증해야 합니다. 로컬 해시값은 내보낸 파일의 일관성만 확인하며 공신력 있는 제3자 타임스탬프가 아닙니다."
+    },
+    "std": {
+      "eyebrow": "글로벌 참고 기준 · 법적 판정 아님",
+      "h1": "과장 없이 일반적인 소음 <em>권고 기준</em>과 내 기록을 비교해 보세요.",
+      "lead": "SOUNDTEST.PRO는 WHO 환경소음 권고, 주·야간 구분, 지역 참고 기준을 함께 보여줄 수 있습니다. 다만 특정 소음이 불법이라거나 즉시 처벌 대상이라고 단정하지는 않습니다.",
+      "btn1": "소음 측정 시작",
+      "btn2": "보고서 항목 보기",
+      "btn3": "측정 정확도 한계",
+      "c1_b": "WHO 참고",
+      "c1_h3": "WHO 환경소음 권고 맥락",
+      "c1_p": "수면 방해, 교통 소음, 생활 소음 및 장기 노출 영향을 설명할 때 공중보건 권고 기준을 참고 지표로 활용하세요.",
+      "c1_m": "참고용 안내일 뿐입니다. 지역 규정은 다르며 공식 평가는 공인 절차에 따라야 합니다.",
+      "c2_b": "시간대 구분",
+      "c2_h3": "주간 및 야간 기준 구분",
+      "c2_p": "많은 도시에서 야간 소음을 주간보다 엄격하게 다룹니다. 보고서에는 시각, 지속 시간, 장소 및 현장 메모를 꼭 남기세요.",
+      "c2_m": "참고용 안내입니다. SOUNDTEST.PRO는 법규 위반 여부를 판정하지 않습니다.",
+      "c3_b": "관련 기관",
+      "c3_h3": "국내·해외 지자체 참고 맥락",
+      "c3_p": "임대인, 관리사무소, 지자체 민원실 또는 법률 자문가와 상담하기 전에 시간순 사실관계를 정리하는 용도로 활용하세요.",
+      "c3_m": "참고용 안내입니다. 보고서는 공인 계측 성적서가 아닙니다.",
+      "dr_b": "표시 원칙",
+      "dr_h2": "SOUNDTEST.PRO가 표시할 수 있는 내용",
+      "dr_li": [
+        "주간 / 야간 시간대 맥락 라벨.",
+        "WHO 스타일 공중보건 환경소음 참고 문구.",
+        "지역 확인 시 해당 지역의 법규 참고 알림.",
+        "공식 이의 제기 시 공인 장비로 재검증하라는 명확한 안내."
+      ],
+      "notice": "이웃, 상가, 공사 현장 또는 사업장이 법을 위반했다고 단정하기 위해 SOUNDTEST.PRO를 사용하지 마세요. 실제 기준은 도시, 임대차 계약, 공동주택 규약 및 측정 방식에 따라 달라집니다.",
+      "st_b": "참조 표준",
+      "st_h3": "참조된 국제 표준 및 가이드라인",
+      "st_li": [
+        "<strong>IEC 61672-1:2013</strong> — 전기음향: 사운드 레벨 미터 (Class 1 및 Class 2 규격)",
+        "<strong>ISO 1996-1:2021</strong> — 음향: 환경소음의 서술, 측정 및 평가",
+        "<strong>WHO 환경소음 가이드라인 (2018)</strong> — 세계보건기구 유럽지역 사무소 권고안",
+        "<strong>NIST 소급성</strong> — 교정 기준 프레임워크; 공식 교정은 NIST 소급 기준 소음계와 비교해 수행해야 함"
+      ],
+      "st_m": "SOUNDTEST.PRO는 IEC 61672 계측기 등급을 모델링한 A/C/Z 가중치 및 LAeq 연산을 사용합니다. 브라우저 마이크 측정값은 기록 보조용 추정치이며 공인 계측기를 대체할 수 없습니다."
+    }
+  },
+  "vi": {
+    "acc": {
+      "eyebrow": "Giới hạn độ chính xác",
+      "h1": "SOUNDTEST.PRO là công cụ hỗ trợ <em>lập hồ sơ</em>, không phải máy đo được kiểm định.",
+      "lead": "Ứng dụng web ước lượng mức âm thanh qua micro trình duyệt và Web Audio API. Micro phần cứng, độ lợi hệ thống, xử lý âm thanh của trình duyệt và cài đặt hiệu chuẩn đều ảnh hưởng tới kết quả — đây là những gì công cụ có thể và không thể bảo đảm.",
+      "c1_b": "Hỗ trợ",
+      "c1_h3": "Những tính năng được hỗ trợ",
+      "c1_p": "Ước lượng trọng số A/C/Z, đáp ứng Fast/Slow, LAeq, L5/L10/L50/L90/L95, phổ 1/3 quãng tám, thông tin hiệu chuẩn và xuất báo cáo.",
+      "c2_b": "Giới hạn",
+      "c2_h3": "Những điều không thể khẳng định",
+      "c2_p": "Không có chứng nhận kiểm định IEC 61672 Cấp 1/Cấp 2, không phải tổ chức cấp dấu thời gian tư pháp và không bảo đảm ghi liên tục 24–72 giờ khi trình duyệt khóa màn hình.",
+      "c3_b": "Thiết bị",
+      "c3_h3": "Vì sao các điện thoại cho số khác nhau",
+      "c3_p": "Thiết bị iOS thường đồng nhất hơn Android, trong khi chuỗi thu âm trên Android và máy tính để bàn khác biệt lớn theo phần cứng và trình duyệt.",
+      "bp_b": "Thực hành tốt",
+      "bp_h2": "Cách sử dụng hiệu quả",
+      "bp_li": [
+        "Ghi nhiều phiên lặp lại trong các điều kiện tương đồng.",
+        "Ghi chú rõ khoảng cách, vị trí phòng, tình trạng cửa sổ và thiết bị.",
+        "Chỉ áp dụng hiệu chuẩn khi đối chiếu với máy đo âm thanh chuẩn hoặc bộ hiệu chuẩn âm học.",
+        "Lưu giữ tệp âm thanh/ảnh xuất ra cùng báo cáo để giữ nguyên bối cảnh."
+      ],
+      "notice": "Các phép đo chính thức cần được xác minh bằng máy đo âm thanh đã kiểm định theo quy trình đủ thẩm quyền. Mã băm cục bộ chỉ chứng minh tệp xuất ra không bị sửa sau khi tải xuống, không phải dấu thời gian pháp lý."
+    },
+    "std": {
+      "eyebrow": "Tham chiếu toàn cầu · Không phải phán quyết pháp lý",
+      "h1": "Đối chiếu bản ghi với <em>khuyến nghị</em> tiếng ồn phổ biến mà không khẳng định vi phạm quá mức.",
+      "lead": "SOUNDTEST.PRO có thể hiển thị bối cảnh sức khỏe cộng đồng theo WHO, khung giờ ngày/đêm và tham chiếu quy định địa phương, nhưng không kết luận tiếng ồn đó là trái phép hay đủ điều kiện xử phạt.",
+      "btn1": "Ghi phiên đo tiếng ồn",
+      "btn2": "Xem trường trong báo cáo",
+      "btn3": "Giới hạn đo lường",
+      "c1_b": "Bối cảnh WHO",
+      "c1_h3": "Khuyến nghị của WHO",
+      "c1_p": "Sử dụng hướng dẫn sức khỏe cộng đồng về tiếng ồn làm cơ sở tham khảo cho giấc ngủ, giao thông, khu dân cư và phơi nhiễm dài hạn.",
+      "c1_m": "Chỉ mang tính tham khảo. Quy định địa phương khác nhau và đánh giá chính thức cần quy trình chuyên môn.",
+      "c2_b": "Khung giờ",
+      "c2_h3": "Phân nhóm ban ngày và ban đêm",
+      "c2_p": "Nhiều đô thị áp dụng ngưỡng ban đêm nghiêm ngặt hơn ban ngày. Báo cáo cần lưu rõ thời gian, thời lượng, vị trí và ghi chú.",
+      "c2_m": "Chỉ mang tính tham khảo. SOUNDTEST.PRO không quyết định tính tuân thủ pháp luật.",
+      "c3_b": "Cơ quan chức năng",
+      "c3_h3": "Bối cảnh quy định địa phương",
+      "c3_p": "Dùng bản ghi để sắp xếp sự việc rõ ràng trước khi trao đổi với chủ nhà, ban quản lý tòa nhà, chính quyền địa phương hoặc tư vấn pháp lý.",
+      "c3_m": "Chỉ mang tính tham khảo. Báo cáo không phải phép đo đo lường được kiểm định.",
+      "dr_b": "Quy tắc hiển thị",
+      "dr_h2": "Những gì SOUNDTEST.PRO có thể hiển thị",
+      "dr_li": [
+        "Nhãn ngữ cảnh ban ngày / ban đêm.",
+        "Nội dung tham khảo sức khỏe cộng đồng theo khung WHO.",
+        "Nhắc nhở quy định địa phương theo khu vực người dùng khi xác định được.",
+        "Khuyến nghị rõ ràng cần xác minh khiếu nại chính thức bằng thiết bị đạt chuẩn."
+      ],
+      "notice": "Không dùng SOUNDTEST.PRO để khẳng định hàng xóm, cơ sở kinh doanh, công trường hay nơi làm việc đã vi phạm pháp luật. Quy định thay đổi theo thành phố, hợp đồng thuê, nội quy tòa nhà và phương pháp đo.",
+      "st_b": "Tiêu chuẩn",
+      "st_h3": "Tiêu chuẩn & hướng dẫn tham chiếu",
+      "st_li": [
+        "<strong>IEC 61672-1:2013</strong> — Điện âm học: Máy đo mức âm thanh (quy chuẩn Cấp 1 & Cấp 2)",
+        "<strong>ISO 1996-1:2021</strong> — Âm học: Mô tả, đo đạc và đánh giá tiếng ồn môi trường",
+        "<strong>Hướng dẫn Tiếng ồn Môi trường WHO (2018)</strong> — Văn phòng Khu vực Châu Âu của WHO",
+        "<strong>Chuẩn truy xuất NIST</strong> — Khung tham chiếu hiệu chuẩn; hiệu chuẩn chính thức cần đối chiếu máy đo chuẩn truy xuất NIST"
+      ],
+      "st_m": "SOUNDTEST.PRO sử dụng trọng số A/C/Z và phép tính LAeq mô phỏng theo cấp máy IEC 61672. Số đo từ micro trình duyệt là ước lượng phục vụ ghi nhận, không thay thế thiết bị đo lường kiểm định."
+    }
+  },
+  "th": {
+    "acc": {
+      "eyebrow": "ขอบเขตความแม่นยำ",
+      "h1": "SOUNDTEST.PRO เป็นเครื่องมือช่วย<em>บันทึกข้อมูล</em> ไม่ใช่เครื่องวัดระดับเสียงที่ผ่านการรับรอง",
+      "lead": "เว็บแอปประมาณค่าระดับเสียงผ่านไมโครโฟนของเบราว์เซอร์และ Web Audio API ทั้งฮาร์ดแวร์ไมโครโฟน อัตราขยายของระบบ การประมวลผลเสียงของเบราว์เซอร์ และการตั้งค่าสอบเทียบล้วนมีผลต่อค่าที่อ่านได้ นี่คือสิ่งที่เครื่องมือทำได้และไม่สามารถรับรองได้",
+      "c1_b": "สิ่งที่รองรับ",
+      "c1_h3": "ความสามารถที่รองรับ",
+      "c1_p": "การประมาณค่าถ่วงน้ำหนักความถี่ A/C/Z, การตอบสนอง Fast/Slow, LAeq, ค่าเปอร์เซ็นไทล์ L5/L10/L50/L90/L95, กราฟ 1/3 อ็อกเทฟ, บันทึกค่าสอบเทียบ และการส่งออกรายงาน",
+      "c2_b": "ข้อจำกัด",
+      "c2_h3": "สิ่งที่ไม่สามารถกล่าวอ้างได้",
+      "c2_p": "ไม่ถือเป็นการรับรองมาตรฐาน IEC 61672 Class 1/Class 2 ไม่ใช่ผู้ให้บริการประทับเวลาทางกฎหมาย และไม่รับประกันการเฝ้าระวังต่อเนื่อง 24–72 ชั่วโมงเมื่อหน้าจอเบราว์เซอร์ล็อก",
+      "c3_b": "ความต่างของอุปกรณ์",
+      "c3_h3": "เหตุใดโทรศัพท์แต่ละเครื่องอ่านค่าต่างกัน",
+      "c3_p": "อุปกรณ์ iOS มักมีความสม่ำเสมอมากกว่า Android ขณะที่ Android และเบราว์เซอร์บนเดสก์ท็อปมีความแตกต่างของฮาร์ดแวร์และซอฟต์แวร์รับเสียงค่อนข้างมาก",
+      "bp_b": "แนวทางใช้งานที่ดี",
+      "bp_h2": "วิธีใช้งานให้ได้ข้อมูลที่น่าเชื่อถือ",
+      "bp_li": [
+        "บันทึกหลายเซสชันซ้ำกันภายใต้สภาพแวดล้อมที่ใกล้เคียงกัน",
+        "จดระยะห่าง ตำแหน่งห้อง สถานะหน้าต่าง และอุปกรณ์ที่ใช้ไว้ในบันทึก",
+        "ปรับเทียบค่าชดเชยเฉพาะเมื่อเทียบกับเครื่องวัดเสียงอ้างอิงหรือตัวสอบเทียบเสียงเท่านั้น",
+        "เก็บไฟล์เสียง/ภาพที่ส่งออกไว้คู่กับรายงานเสมอเพื่อรักษาบริบทครบถ้วน"
+      ],
+      "notice": "การตรวจวัดอย่างเป็นทางการต้องยืนยันด้วยเครื่องวัดระดับเสียงที่ผ่านการสอบเทียบและขั้นตอนที่ได้มาตรฐาน ค่าแฮชในเครื่องยืนยันเพียงความสอดคล้องของไฟล์ที่ส่งออก ไม่ใช่การประทับเวลาจากหน่วยงานกลาง"
+    },
+    "std": {
+      "eyebrow": "อ้างอิงสากล · ไม่ใช่คำตัดสินทางกฎหมาย",
+      "h1": "เทียบบันทึกกับ<em>แนวทาง</em>ระดับเสียงสากลอย่างเหมาะสม โดยไม่กล่าวอ้างเกินขอบเขต",
+      "lead": "SOUNDTEST.PRO สามารถแสดงบริบทด้านสาธารณสุขขององค์การอนามัยโลก (WHO) ช่วงเวลากลางวัน/กลางคืน และเกณฑ์ท้องถิ่นเพื่อใช้อ้างอิง แต่ไม่ได้ตัดสินว่าเสียงใดผิดกฎหมายหรือเอาผิดได้ทันที",
+      "btn1": "บันทึกการวัดเสียง",
+      "btn2": "ดูข้อมูลในรายงาน",
+      "btn3": "ข้อจำกัดการวัด",
+      "c1_b": "บริบท WHO",
+      "c1_h3": "แนวทางอ้างอิงจาก WHO",
+      "c1_p": "ใช้คำแนะนำด้านสาธารณสุขเกี่ยวกับเสียงรบกวนเป็นกรอบอ้างอิงสำหรับการนอนหลับ การจราจร ชุมชน และการรับเสียงระยะยาว",
+      "c1_m": "เพื่อการอ้างอิงเท่านั้น กฎท้องถิ่นแตกต่างกัน และการประเมินอย่างเป็นทางการต้องใช้ขั้นตอนที่ได้รับอนุญาต",
+      "c2_b": "ช่วงเวลา",
+      "c2_h3": "การแบ่งช่วงกลางวันและกลางคืน",
+      "c2_p": "หลายเมืองกำหนดเกณฑ์กลางคืนเข้มงวดกว่ากลางวัน รายงานจึงควรเก็บบันทึกเวลา ระยะเวลา สถานที่ และหมายเหตุประกอบ",
+      "c2_m": "เพื่อการอ้างอิงเท่านั้น SOUNDTEST.PRO ไม่ได้ตัดสินความถูกต้องตามกฎหมาย",
+      "c3_b": "หน่วยงานท้องถิ่น",
+      "c3_h3": "บริบทกฎหมายท้องถิ่น",
+      "c3_p": "ใช้บันทึกเพื่อเรียบเรียงข้อเท็จจริงตามลำดับเวลาก่อนพูดคุยกับเจ้าของห้อง นิติบุคคล เจ้าหน้าที่เทศบาล หรือที่ปรึกษาทางกฎหมาย",
+      "c3_m": "เพื่อการอ้างอิงเท่านั้น รายงานไม่ใช่ผลการวัดที่ได้รับการรับรองทางมาตรวิทยา",
+      "dr_b": "หลักการแสดงผล",
+      "dr_h2": "สิ่งที่ SOUNDTEST.PRO สามารถแสดงได้",
+      "dr_li": [
+        "ป้ายกำกับบริบทช่วงกลางวัน / กลางคืน",
+        "ข้อความอ้างอิงด้านสาธารณสุขตามแนวทางของ WHO",
+        "คำแนะนำให้ตรวจสอบกฎท้องถิ่นตามภูมิภาคของผู้ใช้เมื่อทราบตำแหน่ง",
+        "คำแนะนำชัดเจนให้ยืนยันข้อเรียกร้องอย่างเป็นทางการด้วยอุปกรณ์ที่ได้มาตรฐาน"
+      ],
+      "notice": "ห้ามใช้ SOUNDTEST.PRO เพื่อกล่าวอ้างว่าเพื่อนบ้าน สถานประกอบการ เขตก่อสร้าง หรือสถานที่ทำงานกระทำผิดกฎหมาย เกณฑ์ที่บังคับใช้แตกต่างกันตามเมือง สัญญาเช่า กฎอาคาร และวิธีตรวจวัด",
+      "st_b": "มาตรฐาน",
+      "st_h3": "มาตรฐานและแนวทางที่อ้างอิง",
+      "st_li": [
+        "<strong>IEC 61672-1:2013</strong> — อิเล็กโทรอะคูสติก: เครื่องวัดระดับเสียง (ข้อกำหนด Class 1 และ Class 2)",
+        "<strong>ISO 1996-1:2021</strong> — อะคูสติก: คำอธิบาย การวัด และการประเมินเสียงรบกวนสิ่งแวดล้อม",
+        "<strong>WHO Environmental Noise Guidelines (2018)</strong> — แนวทางเสียงรบกวนสิ่งแวดล้อมสำหรับภูมิภาคยุโรป",
+        "<strong>NIST Traceable</strong> — กรอบอ้างอิงการสอบเทียบ; การสอบเทียบอย่างเป็นทางการต้องเทียบกับเครื่องวัดอ้างอิงที่สอบกลับได้ถึง NIST"
+      ],
+      "st_m": "SOUNDTEST.PRO ใช้การถ่วงน้ำหนัก A/C/Z และการคำนวณ LAeq ที่จำลองตามระดับเครื่องมือ IEC 61672 ค่าจากไมโครโฟนเบราว์เซอร์เป็นการประมาณค่าเพื่อบันทึกข้อมูล ไม่สามารถใช้แทนเครื่องวัดเสียงที่ผ่านการสอบเทียบรับรองได้"
+    }
+  }
+}

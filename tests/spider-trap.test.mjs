@@ -68,6 +68,7 @@ test('Spider Trap Protection: functions/_middleware.js detects and blocks recurs
     'https://soundtest.pro/use-cases/',
     'https://soundtest.pro/use-cases/bar-street-disturbance.html',
     'https://soundtest.pro/use-cases/es/bar-street-disturbance.html',
+    'https://soundtest.pro/assets/images/samples/es/sample_report_pro_official.png',
   ];
 
   for (const normalUrl of normalUrls) {

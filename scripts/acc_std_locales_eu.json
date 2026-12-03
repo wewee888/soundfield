@@ -1,0 +1,191 @@
+{
+  "es": {
+    "acc": {
+      "eyebrow": "Límites de precisión",
+      "h1": "SOUNDTEST.PRO es una ayuda de <em>documentación</em>, no un sonómetro certificado.",
+      "lead": "La aplicación web estima niveles sonoros mediante el micrófono del navegador y la Web Audio API. El micrófono del dispositivo, la ganancia del sistema, el procesado del navegador y los ajustes de calibración influyen en cada lectura: esto es exactamente lo que la herramienta puede y no puede garantizar.",
+      "c1_b": "Compatible",
+      "c1_h3": "Qué funciones incluye",
+      "c1_p": "Estimaciones con ponderación A/C/Z, respuesta Fast/Slow, LAeq, L5/L10/L50/L90/L95, visualización 1/3 de octava, registro de calibración y exportación de informes.",
+      "c2_b": "Límites",
+      "c2_h3": "Qué no puede certificar",
+      "c2_p": "Sin certificación IEC 61672 Clase 1/Clase 2, sin autoridad de sellado de tiempo judicial y sin garantía de monitoreo continuo de 24 a 72 horas con pantalla bloqueada en navegador.",
+      "c3_b": "Dispositivos",
+      "c3_h3": "Por qué varían los teléfonos",
+      "c3_p": "Los dispositivos iOS suelen ofrecer mayor consistencia que Android, mientras que en Android y navegadores de escritorio la cadena de entrada varía ampliamente según hardware y software.",
+      "bp_b": "Buenas prácticas",
+      "bp_h2": "Cómo utilizarlo correctamente",
+      "bp_li": [
+        "Grabe varias sesiones repetidas en condiciones similares.",
+        "Anote la distancia, la habitación, el estado de las ventanas y el equipo usado.",
+        "Aplique calibración únicamente frente a un sonómetro de referencia o calibrador acústico.",
+        "Conserve juntos los archivos multimedia exportados y los informes para mantener el contexto."
+      ],
+      "notice": "Las mediciones formales deben verificarse con un sonómetro certificado y procedimientos cualificados. Los hashes locales prueban únicamente la integridad de los archivos exportados; no son sellos de tiempo de autoridad oficial."
+    },
+    "std": {
+      "eyebrow": "Referencia global · No es un dictamen legal",
+      "h1": "Compare registros con <em>guías</em> habituales de ruido, sin exagerar su validez legal.",
+      "lead": "SOUNDTEST.PRO puede mostrar contexto de salud pública de la OMS, franjas de día y noche y referencias normativas locales. No declara que un sonido sea ilegal, sancionable ni válido por sí solo ante autoridades.",
+      "btn1": "Grabar sesión de ruido",
+      "btn2": "Ver campos del informe",
+      "btn3": "Límites de medición",
+      "c1_b": "Contexto OMS",
+      "c1_h3": "Referencia de las guías OMS",
+      "c1_p": "Utilice las recomendaciones de salud pública sobre ruido ambiental como referencia para descanso nocturno, transporte, vecindad y exposición prolongada.",
+      "c1_m": "Solo orientación de referencia. Las normas locales varían y una evaluación formal exige procedimientos acreditados.",
+      "c2_b": "Franjas horarias",
+      "c2_h3": "Categorías diurna y nocturna",
+      "c2_p": "Muchas ciudades aplican límites distintos de día y de noche. Los informes deben conservar hora exacta, duración, lugar y notas de contexto.",
+      "c2_m": "Solo orientación de referencia. SOUNDTEST.PRO no determina cumplimiento legal.",
+      "c3_b": "Autoridades",
+      "c3_h3": "Contexto EEUU / UE / normativa local",
+      "c3_p": "Use los registros para ordenar los hechos antes de hablar con propietarios, administradores de fincas, autoridades municipales o asesores legales.",
+      "c3_m": "Solo orientación de referencia. Los informes no son mediciones metrológicas certificadas.",
+      "dr_b": "Reglas de visualización",
+      "dr_h2": "Qué puede mostrar SOUNDTEST.PRO",
+      "dr_li": [
+        "Etiquetas informativas de horario diurno o nocturno.",
+        "Texto de referencia sanitaria basado en criterios de la OMS.",
+        "Recordatorio de normativa local según la región del usuario cuando se conoce.",
+        "Recomendación clara de verificar reclamaciones formales con equipos certificados."
+      ],
+      "notice": "No utilice SOUNDTEST.PRO para afirmar que un vecino, local, obra o centro de trabajo ha infringido la ley. Los límites legales cambian según ciudad, contrato de alquiler, estatutos y método de medición.",
+      "st_b": "Normas",
+      "st_h3": "Normas y guías de referencia",
+      "st_li": [
+        "<strong>IEC 61672-1:2013</strong> — Electroacústica: Sonómetros (especificaciones de Clase 1 y Clase 2)",
+        "<strong>ISO 1996-1:2021</strong> — Acústica: Descripción, medición y evaluación del ruido ambiental",
+        "<strong>Guías de la OMS sobre Ruido Ambiental (2018)</strong> — Oficina Regional de la OMS para Europa",
+        "<strong>Trazabilidad NIST</strong> — Marco de calibración; cualquier calibración formal debe realizarse con sonómetros patrón trazables a NIST"
+      ],
+      "st_m": "SOUNDTEST.PRO utiliza ponderaciones A/C/Z y cálculo LAeq modelados según las clases de sonómetros IEC 61672. Las mediciones por micrófono del navegador son estimaciones documentales, no sustitutos de metrología certificada."
+    }
+  },
+  "fr": {
+    "acc": {
+      "eyebrow": "Limites de précision",
+      "h1": "SOUNDTEST.PRO est une aide à la <em>documentation</em>, pas un sonomètre certifié.",
+      "lead": "L'application web estime les niveaux sonores via le microphone du navigateur et la Web Audio API. Les microphones intégrés, le gain système, le traitement audio du navigateur et les réglages d'étalonnage influencent chaque mesure : voici ce que l'outil peut et ne peut pas garantir.",
+      "c1_b": "Pris en charge",
+      "c1_h3": "Ce que l'outil prend en charge",
+      "c1_p": "Estimations en pondération A/C/Z, réponse Fast/Slow, LAeq, L5/L10/L50/L90/L95, spectre tiers d'octave, contexte d'étalonnage et export de rapports.",
+      "c2_b": "Limites",
+      "c2_h3": "Ce qu'il ne peut pas revendiquer",
+      "c2_p": "Aucune certification CEI 61672 Classe 1/Classe 2, aucune autorité d'horodatage judiciaire et aucune garantie de surveillance continue de 24 à 72 heures écran verrouillé dans le navigateur.",
+      "c3_b": "Appareils",
+      "c3_h3": "Pourquoi les téléphones diffèrent",
+      "c3_p": "Les appareils iOS sont généralement plus homogènes qu'Android, tandis que sur Android et ordinateur les chaînes d'entrée micro varient fortement selon le matériel et le système.",
+      "bp_b": "Bonnes pratiques",
+      "bp_h2": "Comment bien l'utiliser",
+      "bp_li": [
+        "Enregistrez plusieurs sessions répétées dans des conditions comparables.",
+        "Notez la distance, la pièce, l'état des fenêtres et l'appareil utilisé.",
+        "N'utilisez l'étalonnage qu'avec un sonomètre de référence ou un calibreur acoustique.",
+        "Conservez ensemble les médias exportés et les rapports pour préserver le contexte."
+      ],
+      "notice": "Les mesures officielles doivent être vérifiées avec un sonomètre certifié selon des protocoles qualifiés. Les empreintes locales prouvent uniquement la cohérence de l'export, sans valeur d'horodatage officiel."
+    },
+    "std": {
+      "eyebrow": "Référence mondiale · Pas un jugement juridique",
+      "h1": "Comparez vos relevés aux <em>repères</em> acoustiques courants sans surinterpréter leur portée.",
+      "lead": "SOUNDTEST.PRO affiche des repères de santé publique inspirés de l'OMS, des catégories jour/nuit et des références réglementaires locales. Il ne déclare jamais qu'un bruit est illégal ou directement verbalisable.",
+      "btn1": "Enregistrer une session",
+      "btn2": "Voir les champs du rapport",
+      "btn3": "Limites de mesure",
+      "c1_b": "Repère OMS",
+      "c1_h3": "Contexte des lignes directrices OMS",
+      "c1_p": "Utilisez les recommandations sanitaires sur le bruit pour contextualiser le sommeil, les transports, le voisinage et l'exposition prolongée.",
+      "c1_m": "À titre indicatif uniquement. Les règles locales varient et toute expertise officielle requiert une procédure agréée.",
+      "c2_b": "Plages horaires",
+      "c2_h3": "Catégories jour et nuit",
+      "c2_p": "De nombreuses communes distinguent les seuils diurnes et nocturnes. Les rapports doivent conserver l'heure, la durée, le lieu et vos notes.",
+      "c2_m": "À titre indicatif uniquement. SOUNDTEST.PRO ne tranche pas la conformité légale.",
+      "c3_b": "Autorités",
+      "c3_h3": "Contexte local / UE / municipal",
+      "c3_p": "Structurez les faits chronologiques avant d'échanger avec un bailleur, un syndic, une mairie ou un conseiller juridique.",
+      "c3_m": "À titre indicatif uniquement. Les rapports ne constituent pas des mesures métrologiques certifiées.",
+      "dr_b": "Règles d'affichage",
+      "dr_h2": "Ce que SOUNDTEST.PRO peut afficher",
+      "dr_li": [
+        "Mentions de contexte diurne / nocturne.",
+        "Textes de référence sanitaire basés sur les critères de l'OMS.",
+        "Rappel de réglementation locale selon la région lorsqu'elle est connue.",
+        "Recommandation claire de vérifier toute réclamation officielle avec un appareil certifié."
+      ],
+      "notice": "N'utilisez pas SOUNDTEST.PRO pour affirmer qu'un voisin, un établissement, un chantier ou un employeur a enfreint la loi. Les règles varient selon la commune, le bail, le règlement d'immeuble et la méthode de mesure.",
+      "st_b": "Normes",
+      "st_h3": "Normes et référentiels cités",
+      "st_li": [
+        "<strong>IEC 61672-1:2013</strong> — Électroacoustique : Sonomètres (spécifications Classe 1 et Classe 2)",
+        "<strong>ISO 1996-1:2021</strong> — Acoustique : Description, mesurage et évaluation du bruit de l'environnement",
+        "<strong>Lignes directrices de l'OMS (2018)</strong> — Bruit dans l'environnement pour la Région européenne",
+        "<strong>Traçabilité NIST</strong> — Référentiel d'étalonnage ; tout étalonnage officiel doit s'appuyer sur des sonomètres étalons traçables NIST"
+      ],
+      "st_m": "SOUNDTEST.PRO utilise les pondérations A/C/Z et le calcul LAeq modélisés selon les classes CEI 61672. Les mesures sur microphone de navigateur sont des estimations documentaires et ne remplacent pas un instrument métrologique certifié."
+    }
+  },
+  "de": {
+    "acc": {
+      "eyebrow": "Genauigkeitsgrenzen",
+      "h1": "SOUNDTEST.PRO ist ein <em>Dokumentationswerkzeug</em>, kein geeichtes Messgerät.",
+      "lead": "Die Web-App schätzt Schallpegel über das Browser-Mikrofon und die Web Audio API. Gerätemikrofone, Systemverstärkung, Browser-Signalverarbeitung und Kalibriereinstellungen beeinflussen jeden Messwert – hier sehen Sie genau, was das Tool leisten kann und was nicht.",
+      "c1_b": "Unterstützt",
+      "c1_h3": "Unterstützte Funktionen",
+      "c1_p": "A/C/Z-Frequenzbewertung (Schätzung), Fast/Slow-Zeitbewertung, LAeq, L5/L10/L50/L90/L95, Terzband-Anzeige, Kalibrierkontext und Berichtsexporte.",
+      "c2_b": "Grenzen",
+      "c2_h3": "Was nicht garantiert wird",
+      "c2_p": "Keine Eichung nach IEC 61672 Klasse 1/Klasse 2, keine amtliche Zeitstempel-Autorität und keine garantierte 24- bis 72-Stunden-Hintergrundmessung bei gesperrtem Browser-Bildschirm.",
+      "c3_b": "Geräte",
+      "c3_h3": "Warum Smartphones abweichen",
+      "c3_p": "iOS-Geräte sind meist konsistenter als Android-Geräte, während Android- und Desktop-Browser je nach Hardware und Treiber stark unterschiedliche Eingangspfade haben.",
+      "bp_b": "Praxistipps",
+      "bp_h2": "So nutzen Sie es richtig",
+      "bp_li": [
+        "Nehmen Sie mehrere wiederholte Sitzungen unter vergleichbaren Bedingungen auf.",
+        "Halten Sie Abstand, Raum, Fensterzustand und verwendetes Gerät in den Notizen fest.",
+        "Kalibrieren Sie nur mit einem Referenz-Schallpegelmesser oder Akustik-Kalibrator.",
+        "Bewahren Sie exportierte Medien und Berichte zusammen auf, um den Kontext zu wahren."
+      ],
+      "notice": "Amtliche Messungen müssen mit einem geeichten Schallpegelmessgerät durch qualifiziertes Personal überprüft werden. Lokale Hashwerte belegen nur die Unverändertheit der Exportdatei und ersetzen keinen amtlichen Zeitstempel."
+    },
+    "std": {
+      "eyebrow": "Globale Orientierung · Kein Rechtsurteil",
+      "h1": "Vergleichen Sie Protokolle mit gängigen <em>Richtwerten</em>, ohne Rechtsverstöße zu behaupten.",
+      "lead": "SOUNDTEST.PRO kann Gesundheitsempfehlungen der WHO, Tag-/Nacht-Kategorien und kommunale Orientierungswerte anzeigen. Es bewertet jedoch niemals, ob ein Geräusch rechtswidrig oder bußgeldpflichtig ist.",
+      "btn1": "Messsitzung aufnehmen",
+      "btn2": "Berichtsfelder ansehen",
+      "btn3": "Messgrenzen lesen",
+      "c1_b": "WHO-Kontext",
+      "c1_h3": "WHO-Gesundheitsleitlinien",
+      "c1_p": "Nutzen Sie Empfehlungen zum Umgebungslärm als sachliche Einordnung für Schlafstörungen, Verkehrslärm, Nachbarschaft und Langzeitbelastung.",
+      "c1_m": "Nur zur Orientierung. Kommunale Vorschriften variieren; amtliche Prüfungen erfordern zugelassene Verfahren.",
+      "c2_b": "Zeitfenster",
+      "c2_h3": "Tag- und Nachtkategorien",
+      "c2_p": "Viele Städte setzen nachts strengere Richtwerte an als tagsüber. Protokolle sollten genaue Uhrzeit, Dauer, Ort und Begleitnotizen sichern.",
+      "c2_m": "Nur zur Orientierung. SOUNDTEST.PRO trifft keine Rechtsentscheidung.",
+      "c3_b": "Behörden",
+      "c3_h3": "Kommunaler & lokaler Kontext",
+      "c3_p": "Ordnen Sie Fakten und Zeitpunkte strukturiert, bevor Sie sich an Vermieter, Hausverwaltungen, Ordnungsämter oder Rechtsberater wenden.",
+      "c3_m": "Nur zur Orientierung. Berichte sind keine geeichten Messgutachten.",
+      "dr_b": "Anzeigeregeln",
+      "dr_h2": "Was SOUNDTEST.PRO anzeigen darf",
+      "dr_li": [
+        "Kontexthinweise für Tag- und Nachtzeiten.",
+        "Gesundheitsbezogene WHO-Referenztexte.",
+        "Allgemeiner Hinweis auf lokale Vorschriften bei bekannter Region.",
+        "Klare Empfehlung, offizielle Ansprüche mit geeichter Messtechnik zu prüfen."
+      ],
+      "notice": "Verwenden Sie SOUNDTEST.PRO nicht als Beweis dafür, dass ein Nachbar, Lokal, eine Baustelle oder ein Betrieb gegen Gesetze verstoßen hat. Grenzwerte variieren je nach Stadt, Mietvertrag, Hausordnung und Messverfahren.",
+      "st_b": "Normen",
+      "st_h3": "Referenzierte Normen & Leitlinien",
+      "st_li": [
+        "<strong>IEC 61672-1:2013</strong> — Elektroakustik: Schallpegelmesser (Anforderungen der Klasse 1 und Klasse 2)",
+        "<strong>ISO 1996-1:2021</strong> — Akustik: Beschreibung, Messung und Beurteilung von Umgebungslärm",
+        "<strong>WHO-Leitlinien für Umgebungslärm (2018)</strong> — Regionalbüro für Europa",
+        "<strong>NIST-Rückführbarkeit</strong> — Kalibrierrahmen; offizielle Kalibrierungen sollten gegen NIST-rückführbare Referenzgeräte erfolgen"
+      ],
+      "st_m": "SOUNDTEST.PRO modelliert A/C/Z-Bewertungen und LAeq-Berechnungen angelehnt an IEC-61672-Klassen. Messungen über Browser-Mikrofone sind Dokumentationsschätzungen und ersetzen keine geeichte Messtechnik."
+    }
+  }
+}

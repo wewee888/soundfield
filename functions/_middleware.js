@@ -142,9 +142,9 @@ export async function onRequest(context) {
     }
   }
 
-  // 2. Check for excessive depth of nested subdirectories on non-API routes
-  // (All legitimate routes on soundtest.pro have at most 3 segments, e.g. /use-cases/es/bar-street-disturbance.html)
-  if (!pathname.startsWith('/api/')) {
+  // 2. Check for excessive depth of nested subdirectories on non-API/non-asset routes
+  // (All legitimate page routes on soundtest.pro have at most 3 segments; /assets/ holds nested static assets)
+  if (!pathname.startsWith('/api/') && !pathname.startsWith('/assets/')) {
     const segments = pathname.split('/').filter(Boolean);
     if (segments.length > 4) {
       return new Response('410 Gone - Excessive Path Depth', {

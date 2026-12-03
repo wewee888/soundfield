@@ -61,10 +61,10 @@ def render_page(d: dict, is_root: bool) -> str:
     uc_pfx = "/use-cases" if (is_root or lang == "en") else f"/use-cases/{lang}"
     img_dir = f"/assets/images/samples/{lang}"
 
-    img_pro = f"{img_dir}/sample_report_pro_official.png"
-    img_hud = f"{img_dir}/sample_photo_watermark.png"
-    img_free = f"{img_dir}/sample_report_free_preview.png"
-    img_sentry = f"{img_dir}/sample_report_sentry_construction.png"
+    img_pro = f"{img_dir}/sample_report_pro_official.png?v=20261203c"
+    img_hud = f"{img_dir}/sample_photo_watermark.png?v=20261203c"
+    img_free = f"{img_dir}/sample_report_free_preview.png?v=20261203c"
+    img_sentry = f"{img_dir}/sample_report_sentry_construction.png?v=20261203c"
 
     lat, lng = parse_lat_lng(IMG_LOCALES[lang]["gps_pro"])
     lat_short, lng_short = f"{float(lat):.4f}", f"{float(lng):.4f}"
