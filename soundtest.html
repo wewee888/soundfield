@@ -5133,7 +5133,7 @@ function modeCopy(mode=evidenceMode){
   const fallback=langKey==='zh'?(zhFallback[mode]||zhFallback.audio):(enFallback[mode]||enFallback.audio);
   return t(`modes.${mode}`,fallback);
 }
-try { initAppLanguage(); } catch (_) {}
+// Note: initAppLanguage() is invoked at bootstrap (after METER_MOMENT_COPY & UI constants are declared) to avoid TDZ ReferenceError.
 
 function getDedicatedCameraUrl(){
   const primary=(appLanguage||'en').split('-')[0];

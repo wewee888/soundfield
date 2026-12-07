@@ -179,3 +179,40 @@ test('Spider Trap Protection: site-experience.js does not contain relative fallb
   assert.doesNotMatch(jsContent, /\.\.\/use-cases\//, 'site-experience.js must not contain ../use-cases/');
   assert.doesNotMatch(jsContent, /basePrefix\s*\+\s*['"]use-cases\//, 'site-experience.js must not build unslashed use-cases links');
 });
+
+test('GSC 5XX & 404 Regression: 304 Not Modified on noindex pages does not throw; legacy /a /b & inverted use-cases handled', async () => {
+  const mwModule = await import(`file://${path.join(rootDir, 'functions', '_middleware.js').replace(/\\/g, '/')}`);
+
+  // 304 Not Modified on /camera must not throw TypeError (was causing 5XX in Workers)
+  const notModified = await mwModule.onRequest({
+    request: new Request('https://soundtest.pro/camera'),
+    next: () => new Response(null, { status: 304, headers: { ETag: '"abc"' } }),
+  });
+  assert.equal(notModified.status, 304);
+  assert.match(notModified.headers.get('X-Robots-Tag') || '', /noindex/i);
+
+  // Retired experiment subpaths & bogus use-cases/download -> 410 Gone
+  for (const goneUrl of [
+    'https://soundtest.pro/a/use-cases/construction-noise-monitoring.html',
+    'https://soundtest.pro/b/app.html',
+    'https://soundtest.pro/ko/use-cases/download.html',
+  ]) {
+    const res = await mwModule.onRequest({
+      request: new Request(goneUrl),
+      next: () => new Response('should not reach'),
+    });
+    assert.equal(res.status, 410, goneUrl);
+  }
+
+  // Inverted /<lang>/use-cases/<slug> -> 301 /use-cases/<lang>/<slug>
+  const inverted = await mwModule.onRequest({
+    request: new Request('https://soundtest.pro/fr/use-cases/neighbor-noise-evidence.html'),
+    next: () => new Response('should not reach'),
+  });
+  assert.equal(inverted.status, 301);
+  assert.equal(new URL(inverted.headers.get('Location')).pathname, '/use-cases/fr/neighbor-noise-evidence');
+
+  // _routes.json must exclude /assets/* so static CSS/images never burn Pages Functions quota
+  const routes = JSON.parse(fs.readFileSync(path.join(rootDir, '_routes.json'), 'utf8'));
+  assert.ok(routes.exclude.includes('/assets/*'), '_routes.json must exclude /assets/*');
+});

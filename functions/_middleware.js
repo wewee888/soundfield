@@ -8,12 +8,14 @@ const SPIDER_TRAP_PATTERNS = [
   /(?:\/use-cases\/[^\/]*){2,}/i,
   // Repeated /noise-levels/ segments (e.g. /noise-levels/.../noise-levels/)
   /(?:\/noise-levels\/[^\/]*){2,}/i,
-  // Nested noise-levels under use-cases (e.g. /use-cases/noise-levels/)
-  /\/use-cases\/.*noise-levels/i,
+  // Nested noise-levels or top-level doc pages under use-cases (e.g. /use-cases/noise-levels/, /ko/use-cases/download.html)
+  /\/use-cases\/(?:[^\/]+\/)*(?:noise-levels|download|soundtest|app|accuracy|standards|samples|about|terms|privacy|disclaimer|auth)(?:\.html)?(?:\/|$)/i,
   // Multiple language code segments (e.g. /es/.../de/ or /es/.../fr/)
   /(?:\/(?:zh|en|es|fr|de|ja|ko|vi|th)\/[^\/]*){2,}/i,
   // Consecutive duplicated segments (e.g. /use-cases/use-cases/ or /noise-levels/noise-levels/)
   /\/([a-z0-9_-]{2,})\/\1(?:\/|$)/i,
+  // Retired A/B/C experiment nested subpaths (e.g. /a/use-cases/..., /b/app.html, /a/de/app.html)
+  /^\/(?:a|b|c)\/(?!index\.html$).+/i,
 ];
 
 const LOCALE_SEGMENTS = new Set(['en', 'zh', 'es', 'fr', 'de', 'ja', 'ko', 'vi', 'th']);
@@ -142,6 +144,23 @@ export async function onRequest(context) {
     }
   }
 
+  // 1b. Rewrite inverted /<lang>/use-cases/<page> to canonical /use-cases/<lang>/<page>
+  // (Prevents 404s when stacked-locale collapse lands on /fr/use-cases/neighbor-noise-evidence.html)
+  const invertedUseCase = pathname.match(/^\/(en|zh|es|fr|de|ja|ko|vi|th)\/use-cases\/([^\/]+?)(?:\.html)?\/?$/i);
+  if (invertedUseCase) {
+    const lang = invertedUseCase[1].toLowerCase();
+    const slug = invertedUseCase[2];
+    const target = new URL(url);
+    target.pathname = slug === 'index' ? `/use-cases/${lang}/` : `/use-cases/${lang}/${slug}`;
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: target.toString(),
+        'Cache-Control': 'public, max-age=86400',
+      },
+    });
+  }
+
   // 2. Check for excessive depth of nested subdirectories on non-API/non-asset routes
   // (All legitimate page routes on soundtest.pro have at most 3 segments; /assets/ holds nested static assets)
   if (!pathname.startsWith('/api/') && !pathname.startsWith('/assets/')) {
@@ -163,7 +182,9 @@ export async function onRequest(context) {
 
   const headers = new Headers(response.headers);
   headers.set('X-Robots-Tag', 'noindex, follow');
-  return new Response(response.body, {
+  // Null-body statuses (204, 205, 304 Not Modified) throw TypeError if passed a non-null body in Workers.
+  const isNullBodyStatus = response.status === 204 || response.status === 205 || response.status === 304;
+  return new Response(isNullBodyStatus ? null : response.body, {
     status: response.status,
     statusText: response.statusText,
     headers,

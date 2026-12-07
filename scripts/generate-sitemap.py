@@ -176,38 +176,48 @@ def root_variant_exists(logical_key: str) -> bool:
     return (ROOT / f"{doc}.html").exists()
 
 
-def build_url_node(canonical_key: str, langs: set[str]) -> str:
-    """Build one <url> entry with hreflang xhtml:link alternates."""
+def build_url_nodes(canonical_key: str, langs: set[str]) -> list[str]:
+    """Build <url> entries for every canonical locale variant with reciprocal hreflang alternates.
+
+    Per Google's hreflang sitemap specification, every localized URL (e.g. /de/noise-levels,
+    /es/noise-levels, /zh/) should appear as its own <url><loc> entry so GSC discovers and
+    tracks all localized pages rather than only the 30 x-default roots.
+    """
     lastmod = pick_lastmod(canonical_key)
 
-    # x-default is the unprefixed URL when that file exists. A page that
-    # exists only under a language folder (for example the Chinese GB 3096
-    # guide) uses that language URL as both <loc> and x-default.
     if root_variant_exists(canonical_key) or "x-default" in langs:
         default_loc = sibling_url(canonical_key, "x-default")
     else:
         primary = sorted(langs)[0]
         default_loc = sibling_url(canonical_key, primary)
 
-    lines = ["  <url>"]
-    lines.append(f"    <loc>{escape(default_loc)}</loc>")
-    lines.append(f"    <lastmod>{lastmod}</lastmod>")
-
-    # x-default
-    lines.append(
-        f'    <xhtml:link rel="alternate" hreflang="x-default" href="{escape(default_loc)}"/>'
-    )
-
-    # Each available language
     sorted_langs = sorted(langs - {"x-default"})
+    alternate_lines = [
+        f'    <xhtml:link rel="alternate" hreflang="x-default" href="{escape(default_loc)}"/>'
+    ]
     for lang in sorted_langs:
-        loc = sibling_url(canonical_key, lang)
-        lines.append(
-            f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{escape(loc)}"/>'
+        alt_loc = sibling_url(canonical_key, lang)
+        alternate_lines.append(
+            f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{escape(alt_loc)}"/>'
         )
 
-    lines.append("  </url>")
-    return "\n".join(lines)
+    loc_list: list[str] = [default_loc]
+    for lang in sorted_langs:
+        alt_loc = sibling_url(canonical_key, lang)
+        if alt_loc not in loc_list:
+            loc_list.append(alt_loc)
+
+    nodes: list[str] = []
+    for loc in loc_list:
+        lines = [
+            "  <url>",
+            f"    <loc>{escape(loc)}</loc>",
+            f"    <lastmod>{lastmod}</lastmod>",
+            *alternate_lines,
+            "  </url>",
+        ]
+        nodes.append("\n".join(lines))
+    return nodes
 
 
 def main() -> int:
@@ -217,7 +227,9 @@ def main() -> int:
         return 1
 
     # Sort for stable diffs
-    urls = [build_url_node(k, pages[k]) for k in sorted(pages.keys())]
+    urls: list[str] = []
+    for k in sorted(pages.keys()):
+        urls.extend(build_url_nodes(k, pages[k]))
 
     header = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
