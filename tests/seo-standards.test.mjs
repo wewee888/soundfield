@@ -81,6 +81,37 @@ test('SEO Standard: sitemap.xml does not contain noindexed or redirected pages',
   assert.match(sitemap, /<loc>https:\/\/soundtest\.pro\/use-cases\/<\/loc>/);
   assert.match(sitemap, /hreflang="zh" href="https:\/\/soundtest\.pro\/zh\/"/);
   assert.doesNotMatch(sitemap, /<loc>https:\/\/soundtest\.pro\/noise-levels\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/soundtest\.pro\/en(?:\/|<)/);
+  assert.doesNotMatch(sitemap, /hreflang=["']en["'][^>]*href=["']https:\/\/soundtest\.pro\/en\//);
+  assert.match(sitemap, /hreflang="en" href="https:\/\/soundtest\.pro\/"/);
+  assert.match(sitemap, /hreflang="en" href="https:\/\/soundtest\.pro\/about"/);
+});
+
+test('SEO Standard: hreflang en and x-default point to root and stay reciprocal across languages', () => {
+  const groups = [
+    { root: 'index.html', rootUrl: 'https://soundtest.pro/', sub: 'index.html', subSuffix: '/' },
+    { root: 'about.html', rootUrl: 'https://soundtest.pro/about', sub: 'about.html', subSuffix: '/about' },
+    { root: 'accuracy.html', rootUrl: 'https://soundtest.pro/accuracy', sub: 'accuracy.html', subSuffix: '/accuracy' },
+    { root: 'noise-levels.html', rootUrl: 'https://soundtest.pro/noise-levels', sub: 'noise-levels.html', subSuffix: '/noise-levels' },
+  ];
+  const otherLangs = ['zh', 'es', 'fr', 'de', 'ja', 'ko', 'vi', 'th'];
+
+  for (const g of groups) {
+    const rootHtml = fs.readFileSync(path.join(rootDir, g.root), 'utf8');
+    assert.match(rootHtml, new RegExp(`rel="canonical" href="${g.rootUrl.replace(/\./g, '\\.')}"`));
+    assert.match(rootHtml, new RegExp(`rel="alternate" hreflang="x-default" href="${g.rootUrl.replace(/\./g, '\\.')}"`));
+    assert.match(rootHtml, new RegExp(`rel="alternate" hreflang="en" href="${g.rootUrl.replace(/\./g, '\\.')}"`));
+
+    for (const lang of otherLangs) {
+      const expectedSubUrl = `https://soundtest.pro/${lang}${g.subSuffix}`;
+      assert.match(rootHtml, new RegExp(`rel="alternate" hreflang="${lang}" href="${expectedSubUrl.replace(/\./g, '\\.')}"`));
+      const subHtml = fs.readFileSync(path.join(rootDir, lang, g.sub), 'utf8');
+      assert.match(subHtml, new RegExp(`rel="canonical" href="${expectedSubUrl.replace(/\./g, '\\.')}"`));
+      assert.match(subHtml, new RegExp(`rel="alternate" hreflang="x-default" href="${g.rootUrl.replace(/\./g, '\\.')}"`));
+      assert.match(subHtml, new RegExp(`rel="alternate" hreflang="en" href="${g.rootUrl.replace(/\./g, '\\.')}"`));
+      assert.match(subHtml, new RegExp(`rel="alternate" hreflang="${lang}" href="${expectedSubUrl.replace(/\./g, '\\.')}"`));
+    }
+  }
 });
 
 test('SEO Standard: private and thin tool pages are noindex, public guides keep the final URL', () => {

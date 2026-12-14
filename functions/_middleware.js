@@ -144,14 +144,16 @@ export async function onRequest(context) {
     }
   }
 
-  // 1b. Rewrite inverted /<lang>/use-cases/<page> to canonical /use-cases/<lang>/<page>
+  // 1b. Rewrite inverted /<lang>/use-cases/<page> to canonical /use-cases/<lang>/<page> (or root for en)
   // (Prevents 404s when stacked-locale collapse lands on /fr/use-cases/neighbor-noise-evidence.html)
   const invertedUseCase = pathname.match(/^\/(en|zh|es|fr|de|ja|ko|vi|th)\/use-cases\/([^\/]+?)(?:\.html)?\/?$/i);
   if (invertedUseCase) {
     const lang = invertedUseCase[1].toLowerCase();
     const slug = invertedUseCase[2];
     const target = new URL(url);
-    target.pathname = slug === 'index' ? `/use-cases/${lang}/` : `/use-cases/${lang}/${slug}`;
+    target.pathname = slug === 'index'
+      ? (lang === 'en' ? '/use-cases/' : `/use-cases/${lang}/`)
+      : (lang === 'en' ? `/use-cases/${slug}` : `/use-cases/${lang}/${slug}`);
     return new Response(null, {
       status: 301,
       headers: {
@@ -159,6 +161,36 @@ export async function onRequest(context) {
         'Cache-Control': 'public, max-age=86400',
       },
     });
+  }
+
+  // 1c. Consolidate /en/ and /en/<page> onto root English canonical pages (single-hop 301, preserving query params)
+  if (!/^\/en\/assets\//i.test(pathname)) {
+    const enMatch = pathname.match(/^\/en(?:\/(?:([^\/]+?)(?:\.html)?\/?)?)?$/i);
+    if (enMatch) {
+      const rawSlug = enMatch[1] || '';
+      const lowerSlug = rawSlug.toLowerCase();
+      let targetPath = '/';
+      if (!lowerSlug || lowerSlug === 'index') {
+        targetPath = '/';
+      } else if (lowerSlug === 'compliance') {
+        targetPath = '/terms';
+      } else if (lowerSlug === 'app' || lowerSlug === 'soundtest') {
+        targetPath = '/soundtest';
+      } else if (lowerSlug === 'use-cases') {
+        targetPath = '/use-cases/';
+      } else {
+        targetPath = `/${rawSlug}`;
+      }
+      const target = new URL(url);
+      target.pathname = targetPath;
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: target.toString(),
+          'Cache-Control': 'public, max-age=86400',
+        },
+      });
+    }
   }
 
   // 2. Check for excessive depth of nested subdirectories on non-API/non-asset routes

@@ -234,7 +234,6 @@ export async function onRequestPost(context) {
     const referer = request.headers.get('Referer') || '';
     let targetPath = '/auth.html';
     if (referer.includes('/zh/')) targetPath = '/zh/auth.html';
-    else if (referer.includes('/en/')) targetPath = '/en/auth.html';
     else if (referer.includes('/es/')) targetPath = '/es/auth.html';
     else if (referer.includes('/fr/')) targetPath = '/fr/auth.html';
     else if (referer.includes('/de/')) targetPath = '/de/auth.html';
