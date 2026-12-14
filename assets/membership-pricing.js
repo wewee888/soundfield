@@ -16,7 +16,9 @@ const PUM_I18N = {
     title: '解锁 SOUNDTEST.PRO 全部专业权益',
     desc: '生成物业/法理标准无水印存证底稿 · 加盖 SHA-256 数字指纹与 GPS 坐标',
     verifyLink: '🔑 已购验证会员',
-    securityNote: '🔒 微信安全直付 · 支付成功自动激活 · 跨设备通用',
+    emailLabel: '📧 接收凭证与找回权限邮箱（选填，防换手机/清缓存丢失）',
+    emailPlaceholder: 'name@example.com（可跨设备恢复，不填也能直接支付）',
+    securityNote: '🔒 微信安全直付 · 支付成功自动激活 · 凭订单号或邮箱随时找回',
     plans: {
       yearly: {
         name: 'PRO 会员年卡',
@@ -57,6 +59,8 @@ const PUM_I18N = {
     title: 'Unlock Full SOUNDTEST.PRO Professional Features',
     desc: 'Generate unwatermarked legal/HOA evidence dossiers · Cryptographic SHA-256 digital seals & GPS custody',
     verifyLink: '🔑 Already purchased? Restore Membership',
+    emailLabel: '📧 Receipt & Recovery Email (Optional — sync across devices)',
+    emailPlaceholder: 'you@example.com (optional, restores Pro anytime)',
     securityNote: '🔒 Secure Checkout via Creem · Visa, Mastercard, Apple Pay, Google Pay · Instant Activation',
     plans: {
       yearly: {
@@ -98,6 +102,8 @@ const PUM_I18N = {
     title: 'Desbloquee Todas las Funciones Profesionales de SOUNDTEST.PRO',
     desc: 'Generación de informes probatorios sin marca de agua · Sellos criptográficos SHA-256 y custodia GPS',
     verifyLink: '🔑 ¿Ya compraste? Restaurar Membresía',
+    emailLabel: '📧 Correo para recibo y recuperación (Opcional)',
+    emailPlaceholder: 'tu@correo.com (opcional, restaura Pro en cualquier dispositivo)',
     securityNote: '🔒 Pago seguro con Creem · Visa, Mastercard, Apple Pay, Google Pay · Activación instantánea',
     plans: {
       yearly: {
@@ -139,6 +145,8 @@ const PUM_I18N = {
     title: 'Débloquez Toutes les Fonctionnalités Professionnelles de SOUNDTEST.PRO',
     desc: 'Génération de dossiers sans filigrane · Sceaux cryptographiques SHA-256 et horodatage GPS certifié',
     verifyLink: '🔑 Déjà acheté ? Restaurer l\'abonnement',
+    emailLabel: '📧 E-mail de reçu et récupération (Optionnel)',
+    emailPlaceholder: 'vous@exemple.com (optionnel, restaure Pro partout)',
     securityNote: '🔒 Paiement sécurisé via Creem · Visa, Mastercard, Apple Pay, Google Pay · Activation immédiate',
     plans: {
       yearly: {
@@ -180,6 +188,8 @@ const PUM_I18N = {
     title: 'Schalten Sie Alle Professionellen SOUNDTEST.PRO Funktionen Frei',
     desc: 'Erstellung wasserzeichenfreier Beweisdossiers · Kryptografische SHA-256-Siegel & GPS-Standortnachweis',
     verifyLink: '🔑 Bereits gekauft? Mitgliedschaft wiederherstellen',
+    emailLabel: '📧 Beleg- & Wiederherstellungs-E-Mail (Optional)',
+    emailPlaceholder: 'name@beispiel.de (optional, geräteübergreifend wiederherstellen)',
     securityNote: '🔒 Sichere Zahlung via Creem · Visa, Mastercard, Apple Pay, Google Pay · Sofortige Freischaltung',
     plans: {
       yearly: {
@@ -221,6 +231,8 @@ const PUM_I18N = {
     title: 'SOUNDTEST.PRO のすべてのプロ証拠機能をアンロック',
     desc: '透かしなしの提出用レポート作成 · SHA-256暗号化デジタル刻印＆GPS位置情報',
     verifyLink: '🔑 ご購入済みですか？ 会員権限を復元',
+    emailLabel: '📧 領収書・復元用メールアドレス（任意）',
+    emailPlaceholder: 'you@example.com（任意・別端末でも復元可能）',
     securityNote: '🔒 Creem.io 安全決済 · Visa, Mastercard, Apple Pay, Google Pay · 即時自動反映',
     plans: {
       yearly: {
@@ -262,6 +274,8 @@ const PUM_I18N = {
     title: 'SOUNDTEST.PRO 모든 전문 증거 수집 기능 잠금 해제',
     desc: '관리실·법적 제출용 무워터마크 증거 보고서 생성 · SHA-256 디지털 암호 인장 및 GPS 인증',
     verifyLink: '🔑 이미 구매하셨나요? 회원 자격 복원',
+    emailLabel: '📧 영수증 및 권한 복원용 이메일 (선택 사항)',
+    emailPlaceholder: 'you@example.com (선택 · 기기 변경 시 복원 가능)',
     securityNote: '🔒 Creem 안전 결제 · Visa, Mastercard, Apple Pay, Google Pay · 즉시 활성화',
     plans: {
       yearly: {
@@ -303,6 +317,8 @@ const PUM_I18N = {
     title: 'Mở Khóa Toàn Bộ Quyền Lợi Chuyên Nghiệp SOUNDTEST.PRO',
     desc: 'Xuất hồ sơ bằng chứng không hình mờ theo tiêu chuẩn pháp lý · Đóng dấu mã hóa SHA-256 & tọa độ GPS',
     verifyLink: '🔑 Đã mua trước đó? Khôi phục thành viên',
+    emailLabel: '📧 Email nhận hóa đơn & khôi phục quyền (Không bắt buộc)',
+    emailPlaceholder: 'you@example.com (tùy chọn, khôi phục trên thiết bị khác)',
     securityNote: '🔒 Thanh toán an toàn qua Creem · Thẻ Visa, Mastercard, Apple Pay, Google Pay · Kích hoạt ngay',
     plans: {
       yearly: {
@@ -344,6 +360,8 @@ const PUM_I18N = {
     title: 'ปลดล็อกฟีเจอร์พยานหลักฐานระดับมืออาชีพของ SOUNDTEST.PRO',
     desc: 'สร้างรายงานหลักฐานไร้ลายน้ำตามมาตรฐานนิติวิทยาศาสตร์ · ประทับตราดิจิทัล SHA-256 และพิกัด GPS',
     verifyLink: '🔑 ซื้อแล้วใช่ไหม? กู้คืนสิทธิ์สมาชิก',
+    emailLabel: '📧 อีเมลสำหรับใบเสร็จและกู้คืนสิทธิ์ (ไม่บังคับ)',
+    emailPlaceholder: 'you@example.com (ไม่บังคับ · ใช้กู้คืนข้ามอุปกรณ์)',
     securityNote: '🔒 ชำระเงินปลอดภัยผ่าน Creem · Visa, Mastercard, Apple Pay, Google Pay · ใช้งานได้ทันที',
     plans: {
       yearly: {
@@ -413,6 +431,8 @@ function closeWeChatPayModal() {
   if (qrcodeWrap) qrcodeWrap.style.display = 'none';
   const mobileWrap = document.getElementById('wxMobileWrap');
   if (mobileWrap) mobileWrap.style.display = 'none';
+  const orderMeta = document.getElementById('wxPayOrderMeta');
+  if (orderMeta) orderMeta.style.display = 'none';
 }
 
 function isMobileClient() {
@@ -501,7 +521,13 @@ async function openWeChatPayModal(plan = 'single', pendingRecs = null, isBatch =
   modal.classList.add('show');
 
   try {
-      const currentEmail = (document.getElementById('memberEmailInput')?.value || membershipState.email || '').trim();
+      const currentEmail = (
+        (typeof getCheckoutEmail === 'function' ? getCheckoutEmail() : '')
+        || document.getElementById('pumEmailInput')?.value
+        || document.getElementById('memberEmailInput')?.value
+        || (typeof membershipState !== 'undefined' && membershipState?.email)
+        || ''
+      ).trim().toLowerCase();
       const res = await fetch('/api/payment/hupijiao-create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -515,6 +541,27 @@ async function openWeChatPayModal(plan = 'single', pendingRecs = null, isBatch =
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
       throw new Error(data.error || '创建订单失败');
+    }
+
+    const orderMeta = document.getElementById('wxPayOrderMeta');
+    if (orderMeta && data.order_id) {
+      const escId = String(data.order_id).replace(/[<>"'&]/g, '');
+      const boundNote = currentEmail && currentEmail.includes('@')
+        ? `已绑定凭证邮箱：<strong>${currentEmail.replace(/[<>"'&]/g, '')}</strong>`
+        : '支付后自动解锁；若切屏未自动跳转，可在【设置 → 订阅恢复】凭订单号找回';
+      orderMeta.innerHTML = `<div class="wx-order-meta-top"><span>🧾 订单号：<strong style="font-family:var(--mono);color:#2AFFD4;">${escId}</strong></span><button type="button" class="wx-order-copy-btn" id="wxOrderCopyIdBtn">复制单号</button></div><div style="margin-top:3px;color:rgba(214,232,250,.72);">${boundNote}</div>`;
+      orderMeta.style.display = 'block';
+      const cpBtn = orderMeta.querySelector('#wxOrderCopyIdBtn');
+      if (cpBtn) {
+        cpBtn.onclick = async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(data.order_id);
+            cpBtn.textContent = '已复制 ✓';
+            if (typeof toast === 'function') toast('订单号已复制：' + data.order_id, 'ok', 3000);
+          } catch (_) {}
+        };
+      }
+      try { localStorage.setItem('sf_last_wx_order_id', data.order_id); } catch (_) {}
     }
 
     if (loadingWrap) loadingWrap.style.display = 'none';

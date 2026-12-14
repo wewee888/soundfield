@@ -62,6 +62,16 @@ test('Single Pass Entitlement: Asset binding, watermark removal, delivery banner
     'Settings drawer must display single pass unlocked status');
   assert.ok(soundtestHtml.includes('id="restoreOrderIdInput"'),
     'Settings drawer must include restore order ID input');
+
+  // 11. Report preview modal pins actions as sticky footer & upgrade modal includes optional recovery email
+  assert.ok(soundtestHtml.includes('class="rpm-scroll-body"'),
+    'Report preview modal must separate scrollable preview from pinned action footer');
+  assert.ok(soundtestHtml.includes('id="pumEmailInput"'),
+    'Pro upgrade modal must include optional recovery/receipt email input');
+  assert.ok(soundtestHtml.includes('id="wxPayOrderMeta"'),
+    'WeChat pay modal must include order tracking & recovery notice container');
+  assert.ok(certJs.includes('if (isUnlocked)'),
+    'toggleCertWatermark must only clear watermark layer when report/pro is actually unlocked');
 });
 
 test('Functional unit simulation of single pass lifecycle', () => {

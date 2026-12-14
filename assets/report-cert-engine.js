@@ -1529,11 +1529,20 @@ if (typeof window !== 'undefined') {
 function toggleCertWatermark(showWatermark) {
   const isZh = typeof appLanguage === 'string' && appLanguage.startsWith('zh');
   const wmLayer = document.getElementById('rpmWatermarkLayer');
+  const certBody = document.getElementById('rpmCertBody');
   const tabFree = document.getElementById('rpmTabFree');
   const tabPro = document.getElementById('rpmTabPro');
   const hint = document.getElementById('rpmToggleHint');
   const badge = document.getElementById('rpmBadge');
   const upBtn = document.getElementById('rpmUpgradeBtn');
+  const singleBtn = document.getElementById('rpmUnlockSingleBtn');
+  const curRec = typeof window !== 'undefined' ? (window.currentReportRecord || null) : null;
+  const isUnlocked = (typeof isProActive === 'function' && isProActive())
+    || (curRec && typeof isRecordUnlocked === 'function' && isRecordUnlocked(curRec));
+
+  if (certBody) {
+    certBody.classList.toggle('pro-cert-locked', !isUnlocked);
+  }
 
   if (showWatermark) {
     if (wmLayer) {
@@ -1594,8 +1603,8 @@ function toggleCertWatermark(showWatermark) {
     if (tabPro) { tabPro.classList.remove('active', 'pro-tab'); }
     if (hint) {
       hint.innerHTML = isZh
-        ? '💡 <strong>当前为【免费预览版】</strong>：报告带有全页防伪水印，极易被对方质疑；升级专业版立享 100% 纯净法律存证底稿与数字指纹。'
-        : '💡 <strong>Free Preview Mode</strong>: Watermarked report for personal reference. Upgrade to Pro for 100% clean legal forensic certificate.';
+        ? '💡 <strong>当前为【免费预览版】</strong>：数字指纹与防伪印章已锁定，点击下方按钮立即解锁 100% 无水印官方报告。'
+        : '💡 <strong>Free Preview Mode</strong>: Cryptographic seal is locked. Unlock below for 100% clean official report & PDF.';
     }
     if (badge) {
       badge.textContent = isZh ? '免费预览版 (含水印)' : 'Preview Mode (Watermarked)';
@@ -1603,23 +1612,58 @@ function toggleCertWatermark(showWatermark) {
       badge.style.color = 'var(--amber)';
     }
   } else {
-    if (wmLayer) wmLayer.style.display = 'none';
+    if (wmLayer) {
+      if (isUnlocked) {
+        wmLayer.style.display = 'none';
+      } else {
+        wmLayer.style.display = 'flex';
+        wmLayer.innerHTML = isZh ? `
+          <div class="pro-cert-watermark-stamp" style="border-color:#2AFFD4;color:#2AFFD4;background:rgba(10,24,32,.72);">
+            ★ 官方正式版预览 (待解锁)<br>
+            <span style="font-size:10px;font-weight:700;letter-spacing:0.04em;">解锁后立即去除水印并释放 SHA-256 指纹原件</span>
+          </div>
+          <div class="pro-cert-watermark-row" style="color:rgba(42,255,212,.22);">
+            <span>OFFICIAL PRO PREVIEW</span>
+            <span>UNLOCK BELOW TO EXPORT</span>
+            <span>SOUNDTEST.PRO</span>
+          </div>
+        ` : `
+          <div class="pro-cert-watermark-stamp" style="border-color:#2AFFD4;color:#2AFFD4;background:rgba(10,24,32,.72);">
+            ★ OFFICIAL PRO PREVIEW (LOCKED)<br>
+            <span style="font-size:10px;font-weight:700;letter-spacing:0.04em;">UNLOCK BELOW TO REMOVE WATERMARK & SEAL SHA-256</span>
+          </div>
+          <div class="pro-cert-watermark-row" style="color:rgba(42,255,212,.22);">
+            <span>OFFICIAL PRO PREVIEW</span>
+            <span>UNLOCK BELOW TO EXPORT</span>
+            <span>SOUNDTEST.PRO</span>
+          </div>
+        `;
+      }
+    }
     if (tabPro) { tabPro.classList.add('active', 'pro-tab'); }
     if (tabFree) { tabFree.classList.remove('active', 'free-tab'); }
     if (hint) {
-      hint.innerHTML = isZh
-        ? '✨ <strong>当前为【正式专业版】无水印效果预览</strong>：去除全页水印，已加盖 SHA-256 数字防伪签名与 GPS 经纬度锚点。点击下方按钮即可一键解锁！'
-        : '✨ <strong>Official Pro Certificate Preview</strong>: Clean layout, no watermarks, sealed with SHA-256 digital signature and GPS geofence. Upgrade below to export!';
+      hint.innerHTML = isUnlocked
+        ? (isZh
+          ? '✨ <strong>官方正式版已解锁</strong>：无全页水印，已加盖 SHA-256 数字防伪签名与 GPS 经纬度锚点，可直接下载原件。'
+          : '✨ <strong>Official Pro Unlocked</strong>: Watermark removed, sealed with SHA-256 fingerprint and GPS geofence.')
+        : (isZh
+          ? '✨ <strong>正式版样式预览</strong>：点击下方固定支付按钮即可解锁去水印原件、完整 SHA-256 指纹与高清 PDF/PNG 导出！'
+          : '✨ <strong>Official Pro Style Preview</strong>: Tap unlock below to remove watermark, reveal SHA-256 seal, and export clean PDF/PNG!');
     }
     if (badge) {
-      badge.textContent = isZh ? '★ 官方正式版 (去水印)' : '★ Official Pro (No Watermark)';
+      badge.textContent = isUnlocked
+        ? (isZh ? '★ 官方正式版 (去水印)' : '★ Official Pro (No Watermark)')
+        : (isZh ? '★ 正式版预览 (待解锁)' : '★ Official Preview (Locked)');
       badge.style.background = 'rgba(42,255,212,.15)';
       badge.style.color = '#2AFFD4';
     }
-    if (upBtn && !isProActive()) {
-      upBtn.style.filter = 'brightness(1.15)';
-      setTimeout(() => { if (upBtn) upBtn.style.filter = ''; }, 1200);
-    }
+    [upBtn, singleBtn].forEach((b) => {
+      if (b && !isUnlocked) {
+        b.style.filter = 'brightness(1.15)';
+        setTimeout(() => { if (b) b.style.filter = ''; }, 1200);
+      }
+    });
   }
 }
 

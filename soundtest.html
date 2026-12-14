@@ -40,7 +40,7 @@
   - UI merged (bottom drawer as primary mobile entrance, embedded panel as Hub)
   - Legacy -2 suffix handlers unified into singular functions
 -->
-  <link rel="stylesheet" href="/assets/soundtest.css?v=20261203b">
+  <link rel="stylesheet" href="/assets/soundtest.css?v=20261214a">
 <link rel="stylesheet" href="/assets/legal-notice.css?v=20261011">
 <script src="/assets/legal-notice.js?v=20261011" defer></script>
 <style>
@@ -540,6 +540,7 @@
 <div class="report-preview-modal" id="reportPreviewModal" role="dialog" aria-modal="true" aria-labelledby="rpmTitle">
   <div class="rpm-card">
     <button class="rpm-close" type="button" onclick="closeReportPreviewModal()" aria-label="Close">×</button>
+    <div class="rpm-scroll-body">
     <div class="rpm-head">
       <div class="rpm-head-top">
         <div class="rpm-title-row">
@@ -953,6 +954,10 @@
         <span id="rpmCompGoodText"><strong>Official Evidence (Clean):</strong> Removes all watermarks, generates certified legal acoustic certificate, sealed with <strong>unique SHA-256 fingerprint</strong> and <strong>GPS coordinates</strong>.</span>
       </div>
     </div>
+    <button class="rpm-btn-escalate" id="rpmNoticeBtn" type="button" onclick="openLegalNoticeModal()">
+      <span id="rpmNoticeBtnText">⚖️ Neighbor Notice & Statutory Demand (Word/PDF)</span>
+    </button>
+    </div>
 
     <div class="rpm-actions">
       <button class="rpm-btn-pro" id="rpmUpgradeBtn" type="button">
@@ -960,9 +965,6 @@
       </button>
       <button class="rpm-btn-single" id="rpmUnlockSingleBtn" type="button" style="display:none">
         <span id="rpmUnlockSingleBtnText">⚡ Unlock Single Report · Remove Watermark + Add Audit Fingerprint</span>
-      </button>
-      <button class="rpm-btn-escalate" id="rpmNoticeBtn" type="button" onclick="openLegalNoticeModal()">
-        <span id="rpmNoticeBtnText">⚖️ Neighbor Notice & Statutory Demand (Word/PDF)</span>
       </button>
       <div class="rpm-dl-row" style="display:flex;gap:8px;width:100%;">
         <button class="rpm-btn-preview" id="rpmDownloadFreeBtn" type="button" style="flex:1;min-width:0;padding:0 4px;font-size:12px;white-space:nowrap;">Download PDF</button>
@@ -1131,6 +1133,7 @@
         <span class="wx-spinner"></span>
         <span id="wxPayStatusText">正在连接微信安全收银台…</span>
       </div>
+      <div class="wx-order-meta" id="wxPayOrderMeta"></div>
     </div>
 
     <div class="wx-pay-footer">
@@ -1278,6 +1281,12 @@
           <div class="pum-price-orig" id="pumPriceOrigSingle">$4.99</div>
         </div>
       </div>
+    </div>
+
+    <!-- Optional Recovery & Receipt Email -->
+    <div class="pum-email-wrap" id="pumEmailWrap">
+      <label class="pum-email-label" for="pumEmailInput" id="pumEmailLabel">📧 Receipt &amp; Recovery Email (Optional — sync across devices)</label>
+      <input type="email" class="pum-email-input" id="pumEmailInput" autocomplete="email" inputmode="email" placeholder="you@example.com (optional, restores Pro anytime)">
     </div>
 
     <!-- Main Checkout Button -->
@@ -2901,9 +2910,9 @@
 <script src="/assets/pro-meter.js?v=20261029c" data-cfasync="false"></script>
 <script src="/assets/evidence-utils.js?v=20260823b" data-cfasync="false"></script>
 <script src="/assets/storage-utils.js?v=20260823b" data-cfasync="false"></script>
-<script src="/assets/report-cert-engine.js?v=20261124_v20" data-cfasync="false"></script>
+<script src="/assets/report-cert-engine.js?v=20261214a" data-cfasync="false"></script>
 <script src="/assets/sentry-engine.js?v=20261008" data-cfasync="false"></script>
-<script src="/assets/membership-pricing.js?v=20261124_v20" data-cfasync="false"></script>
+<script src="/assets/membership-pricing.js?v=20261214a" data-cfasync="false"></script>
 <script src="/assets/geo-location.js?v=20261008" data-cfasync="false"></script>
 <script>
 /* ══ GLOBALS: define esc() before any other code to prevent ReferenceError ══ */
@@ -5474,7 +5483,7 @@ function translateReportPreviewModal(){
     : '<strong>Official Pro Report (No Watermark):</strong> Clean dispute-ready civilian document with <strong>SHA-256 unique digital fingerprint</strong> and <strong>GPS anchor</strong> (civilian reference; not certified metrology).';
   setText('rpmUpgradeBtnText', isZh
     ? '★ 微信特惠 ¥19.9 / 年 (原价 ¥59.9 · 立省 67% · 最推荐) · 365天无限次无水印 + 长期纠纷档案 + 夜间哨兵'
-    : '★ Upgrade to Pro ($9.9/yr) · Unlimited Clean Reports + Vault Storage + Sentry Mode');
+    : '★ Upgrade to Pro ($24.99/yr) · Unlimited Clean Reports + Vault Storage + Sentry Mode');
   setText('rpmUnlockSingleBtnText', isZh
     ? '⚡ 仅解锁单次报告 ¥3.9 (原价 ¥9.9 · 立省 60%) · 去除全页水印 + 加盖防伪存证ID'
     : '⚡ Unlock Single Report ($1.99) · Remove Watermark + Digital Verification ID');
@@ -6439,6 +6448,16 @@ function updateProUpgradeModalPricing() {
         : (membershipState?.email ? '👤 Account Center' : '✨ Sign In / Register');
     }
     setText('pumSecurityNote', dict.securityNote || '');
+    const emailLblEl = document.getElementById('pumEmailLabel');
+    if (emailLblEl && dict.emailLabel) emailLblEl.textContent = dict.emailLabel;
+    const emailInputEl = document.getElementById('pumEmailInput');
+    if (emailInputEl) {
+      if (dict.emailPlaceholder) emailInputEl.placeholder = dict.emailPlaceholder;
+      if (!emailInputEl.value) {
+        const prefill = getCheckoutEmail();
+        if (prefill) emailInputEl.value = prefill;
+      }
+    }
 
     // Yearly
     const y = dict.plans.yearly || {};
@@ -6506,6 +6525,11 @@ function openProUpgradeModal(defaultPlan = 'yearly') {
   selectedProUpgradePlan = defaultPlan;
   updateProUpgradeModalPricing();
   selectProUpgradePlan(defaultPlan);
+  const emailInputEl = document.getElementById('pumEmailInput');
+  if (emailInputEl && !emailInputEl.value) {
+    const prefill = getCheckoutEmail();
+    if (prefill) emailInputEl.value = prefill;
+  }
   const modal = document.getElementById('proUpgradeModal');
   if (modal) {
     modal.style.display = 'flex';
@@ -6524,9 +6548,35 @@ function closeProUpgradeModal() {
   document.body.style.overflow = '';
 }
 
+function getCheckoutEmail() {
+  try {
+    const pumVal = document.getElementById('pumEmailInput')?.value?.trim() || '';
+    const memberVal = document.getElementById('memberEmailInput')?.value?.trim() || '';
+    const stateVal = (typeof membershipState !== 'undefined' && membershipState?.email) ? String(membershipState.email).trim() : '';
+    const storedVal = (typeof localStorage !== 'undefined' && localStorage.getItem('sf_checkout_email_v1')) || '';
+    return (pumVal || memberVal || stateVal || storedVal || '').trim().toLowerCase();
+  } catch (_) {
+    return '';
+  }
+}
+
+function syncCheckoutEmail(rawEmail) {
+  const val = String(rawEmail || '').trim().toLowerCase();
+  if (!val || !val.includes('@')) return '';
+  try {
+    localStorage.setItem('sf_checkout_email_v1', val);
+    const memberInput = document.getElementById('memberEmailInput');
+    if (memberInput && !memberInput.value) memberInput.value = val;
+    const pumInput = document.getElementById('pumEmailInput');
+    if (pumInput && !pumInput.value) pumInput.value = val;
+  } catch (_) {}
+  return val;
+}
+window.getCheckoutEmail = getCheckoutEmail;
+
 function trackCreemCheckoutIntent(plan, source) {
   try {
-    const buyerEmail = (document.getElementById('memberEmailInput')?.value || (typeof membershipState !== 'undefined' && membershipState?.email) || '').trim();
+    const buyerEmail = getCheckoutEmail();
     const payload = JSON.stringify({ plan, email: buyerEmail, source: source || 'soundtest-app' });
     const url = `${MEMBERSHIP_API_BASE}/create-checkout`;
     if (navigator.sendBeacon) {
@@ -6539,6 +6589,17 @@ function trackCreemCheckoutIntent(plan, source) {
 
 function executeProUpgradeCheckout() {
   const plan = selectedProUpgradePlan || 'yearly';
+  const pumInputEl = document.getElementById('pumEmailInput');
+  const rawTypedEmail = (pumInputEl?.value || '').trim().toLowerCase();
+  if (rawTypedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawTypedEmail)) {
+    const isZh = typeof appLanguage === 'string' && appLanguage.startsWith('zh');
+    toast(isZh ? '请输入正确格式的邮箱（或留空直接支付）' : 'Please enter a valid email address (or leave blank to continue)', 'warn');
+    if (pumInputEl) pumInputEl.focus();
+    return;
+  }
+  if (rawTypedEmail) syncCheckoutEmail(rawTypedEmail);
+  const buyerEmail = getCheckoutEmail();
+
   if (isChinaPricingUser()) {
     closeProUpgradeModal();
     openWeChatPayModal(plan);
@@ -6553,7 +6614,6 @@ function executeProUpgradeCheckout() {
     return;
   }
   closeProUpgradeModal();
-  const buyerEmail = (document.getElementById('memberEmailInput')?.value || membershipState?.email || '').trim();
   fetch(`${MEMBERSHIP_API_BASE}/create-checkout`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -11016,6 +11076,8 @@ function openReportPreviewModal(recs, isBatch = false, options = {}) {
 
   const isPro = isProActive();
   const isUnlocked = isPro || (typeof isRecordUnlocked === 'function' && isRecordUnlocked(r0));
+  const certBodyEl = document.getElementById('rpmCertBody');
+  if (certBodyEl) certBodyEl.classList.toggle('pro-cert-locked', !isUnlocked);
   toggleCertWatermark(!isUnlocked);
 
   // Unlocked / Celebration banner
