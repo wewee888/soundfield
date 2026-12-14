@@ -263,3 +263,83 @@ test('Canonical Consolidation: All 10 /en/ page groups 301 directly to root pres
   assert.equal(assetsPassed, true, '/en/assets/* must pass through middleware');
   assert.equal(assetRes.status, 200);
 });
+
+test('Single-hop 410 for stacked-locale traps and disallowed scraper isolation', async () => {
+  const mwModule = await import(`file://${path.join(rootDir, 'functions', '_middleware.js').replace(/\\/g, '/')}`);
+
+  // 1. Live-observed stacked-locale trap URLs must return 410 immediately in 1 hop (no 301 bounce)
+  const singleHopTraps = [
+    'https://soundtest.pro/use-cases/th/en/fr/zh/th/de/zh/es/compliance.html',
+    'https://soundtest.pro/use-cases/es/compliance.html',
+    'https://soundtest.pro/use-cases/en/zh/ja/fr/vi/use-cases/es/index.html',
+    'https://soundtest.pro/use-cases/ko/de/ja/zh/zh/vi/en/samples.html',
+    'https://soundtest.pro/use-cases/noise-levels/',
+  ];
+  for (const trapUrl of singleHopTraps) {
+    const res = await mwModule.onRequest({
+      request: new Request(trapUrl),
+      next: () => {
+        throw new Error(`Trap URL ${trapUrl} must not fall through to next()`);
+      },
+    });
+    assert.equal(res.status, 410, `${trapUrl} must return 410 immediately`);
+  }
+
+  // Resolvable stacked-locale path with valid slug still collapses via 301
+  const validStacked = await mwModule.onRequest({
+    request: new Request('https://soundtest.pro/use-cases/en/es/en/neighbor-noise-evidence.html'),
+    next: () => {
+      throw new Error('stacked locale must redirect');
+    },
+  });
+  assert.equal(validStacked.status, 301);
+  assert.equal(new URL(validStacked.headers.get('Location')).pathname, '/use-cases/en/neighbor-noise-evidence.html');
+
+  // 2. Disallowed scrapers return 403 while search & AI answer bots pass through
+  for (const badUa of [
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))',
+    'Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/gptbot)',
+    'Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)',
+    'Mozilla/5.0 (compatible; Bytespider; https://zhanzhang.toutiao.com/)',
+    'Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)',
+  ]) {
+    const res = await mwModule.onRequest({
+      request: new Request('https://soundtest.pro/use-cases/es/', { headers: { 'user-agent': badUa } }),
+      next: () => {
+        throw new Error(`Disallowed scraper ${badUa} must not reach next()`);
+      },
+    });
+    assert.equal(res.status, 403, `Expected 403 for ${badUa}`);
+  }
+
+  for (const allowedUa of [
+    'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+    'GoogleOther',
+    'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+    'Mozilla/5.0 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1)',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; PerplexityBot/1.0',
+    'Claude-SearchBot/1.0',
+    'Claude-User/1.0',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+  ]) {
+    let passed = false;
+    const res = await mwModule.onRequest({
+      request: new Request('https://soundtest.pro/use-cases/es/', { headers: { 'user-agent': allowedUa } }),
+      next: () => {
+        passed = true;
+        return new Response('ok', { status: 200 });
+      },
+    });
+    assert.equal(passed, true, `Allowed UA must pass through: ${allowedUa}`);
+    assert.equal(res.status, 200);
+  }
+
+  // 3. _headers enables edge caching + Early Hints Link for /use-cases/* and keeps /auth* uncached
+  const headersText = fs.readFileSync(path.join(rootDir, '_headers'), 'utf8');
+  assert.match(headersText, /\/use-cases\/\*\r?\n\s+Cache-Control:\s*public,[^\r\n]*s-maxage=3600/i);
+  assert.match(headersText, /\/use-cases\/\*[\s\S]*?Link:\s*<\/assets\/site\.css\?v=20261203b>;\s*rel=preload;\s*as=style/i);
+  assert.match(headersText, /\/\*\/auth\r?\n\s+Cache-Control:\s*private,\s*no-store/i);
+});

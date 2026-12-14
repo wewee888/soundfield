@@ -3,7 +3,7 @@
 // Automatically records anonymous visitors, pageviews, geo-location, referrers, and enforces IP-based pricing tier.
 // Strictly segregates human traffic (PV, UV, IP) from automated search engine spiders.
 
-import { detectSpider } from '../_spider.js';
+import { detectSpider, isDisallowedScraper } from '../_spider.js';
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -127,24 +127,35 @@ export async function onRequestPost(context) {
     const page = rawPage.slice(0, 200);
 
     // 🕷️ 搜索引擎蜘蛛与自动化爬虫严格隔离门禁 (Spider Isolation Gate)
-    // 若识别为搜索引擎爬虫 (Baidu, Google, Bing, Bytespider等)，计入专属蜘蛛爬行流水，严禁计入真实人类的“访问人数 (IP)”、“独立访客 (UV)”与“浏览量 (PV)”
+    // 若识别为搜索引擎爬虫 (Baidu, Google, Bing, etc.)，计入专属蜘蛛爬行流水，严禁计入真实人类的“访问人数 (IP)”、“独立访客 (UV)”与“浏览量 (PV)”
     const spider = detectSpider(userAgent, clientIp);
     if (spider) {
+      // Disallowed scraper bots should not consume KV read/write quota
+      if (isDisallowedScraper(userAgent)) {
+        return json({
+          ok: true,
+          isSpider: true,
+          spiderName: spider.name,
+          spiderIcon: spider.icon,
+          skippedTelemetry: true,
+        });
+      }
+
       if (env && env.ab_test) {
         try {
           const spiderKey = `analytics:spider:${todayStr}`;
-          const cur = parseInt(await env.ab_test.get(spiderKey).catch(() => '0') || '0', 10);
-          await env.ab_test.put(spiderKey, String(cur + 1), { expirationTtl: 86400 * 90 });
-
           const typeKey = `analytics:spider:${spider.code}:${todayStr}`;
-          const curType = parseInt(await env.ab_test.get(typeKey).catch(() => '0') || '0', 10);
-          await env.ab_test.put(typeKey, String(curType + 1), { expirationTtl: 86400 * 90 });
-
           const lifeKey = 'lifetime:spider';
-          const curLife = parseInt(await env.ab_test.get(lifeKey).catch(() => '0') || '0', 10);
-          await env.ab_test.put(lifeKey, String(curLife + 1));
+          const [rawDay, rawType, rawLife, rawRecent] = await Promise.all([
+            env.ab_test.get(spiderKey).catch(() => '0'),
+            env.ab_test.get(typeKey).catch(() => '0'),
+            env.ab_test.get(lifeKey).catch(() => '0'),
+            env.ab_test.get('spiders:recent').catch(() => null),
+          ]);
+          const cur = parseInt(rawDay || '0', 10);
+          const curType = parseInt(rawType || '0', 10);
+          const curLife = parseInt(rawLife || '0', 10);
 
-          const rawRecent = await env.ab_test.get('spiders:recent');
           let recents = [];
           if (rawRecent) {
             try { recents = JSON.parse(rawRecent); } catch (_) {}
@@ -161,7 +172,13 @@ export async function onRequestPost(context) {
             userAgent: userAgent.slice(0, 150),
           });
           if (recents.length > 100) recents = recents.slice(0, 100);
-          await env.ab_test.put('spiders:recent', JSON.stringify(recents), { expirationTtl: 86400 * 30 });
+
+          await Promise.all([
+            env.ab_test.put(spiderKey, String(cur + 1), { expirationTtl: 86400 * 90 }),
+            env.ab_test.put(typeKey, String(curType + 1), { expirationTtl: 86400 * 90 }),
+            env.ab_test.put(lifeKey, String(curLife + 1)),
+            env.ab_test.put('spiders:recent', JSON.stringify(recents), { expirationTtl: 86400 * 30 }),
+          ]);
         } catch (_) {}
       }
 

@@ -62,3 +62,109 @@
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600, no-transform
+
+# Public static HTML & guide pages: enable edge caching + Early Hints Link preload
+# (Excludes /, /soundtest*, /auth*, /*/auth*, /admin*, /api/*)
+/use-cases/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/how-loud-is-*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/accuracy
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/standards
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/samples
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/noise-levels
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/about
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/terms
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/privacy
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/disclaimer
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/download
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/online-decibel-meter
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/zh/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/es/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/fr/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/de/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/ja/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/ko/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/vi/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+/th/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
+  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+
+# Never cache auth/login/app/admin pages (overrides localized wildcards above)
+/auth
+  Cache-Control: private, no-store, no-cache, must-revalidate
+  ! Link
+
+/auth.html
+  Cache-Control: private, no-store, no-cache, must-revalidate
+  ! Link
+
+/*/auth
+  Cache-Control: private, no-store, no-cache, must-revalidate
+  ! Link
+
+/*/auth.html
+  Cache-Control: private, no-store, no-cache, must-revalidate
+  ! Link
+
+/admin
+  Cache-Control: private, no-store, no-cache, must-revalidate
+  ! Link
+
+/soundtest
+  Cache-Control: no-transform, no-siteapp

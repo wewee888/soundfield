@@ -14,7 +14,7 @@ export async function onRequestGet(context) {
     });
   }
   try {
-    result.lifetime_total = parseInt((await env.ab_test.get('lifetime:total', { cacheTtl: 30 })) || '0', 10);
+    result.lifetime_total = parseInt((await env.ab_test.get('lifetime:total', { cacheTtl: 60 })) || '0', 10);
   } catch (e) {
     console.error('KV read failed', e);
     return new Response(JSON.stringify({ error: 'KV read failed', detail: String(e) }, null, 2), {
@@ -27,7 +27,7 @@ export async function onRequestGet(context) {
     headers: {
       'Content-Type': 'application/json',
       'Access-Control-Allow-Origin': '*',
-      'Cache-Control': 'no-store',
+      'Cache-Control': 'public, max-age=30, s-maxage=60',
     },
   });
 }

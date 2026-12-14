@@ -42,3 +42,15 @@ export function detectSpider(ua, ip = '') {
   }
   return null;
 }
+
+const DISALLOWED_SCRAPER_PATTERN = /\b(?:meta-webindexer|meta-externalagent|GPTBot|ClaudeBot|Google-Extended|CCBot|Bytespider|Amazonbot|Applebot-Extended|Diffbot|AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot|YisouSpider|Scrapy|HTTrack)\b/i;
+
+/**
+ * Returns true for non-search/training/SEO scrapers disallowed in robots.txt
+ * while preserving search engines (Googlebot, Bingbot, Baiduspider, Applebot, etc.)
+ * and AI answer crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User).
+ */
+export function isDisallowedScraper(ua) {
+  if (!ua || typeof ua !== 'string') return false;
+  return DISALLOWED_SCRAPER_PATTERN.test(ua);
+}
