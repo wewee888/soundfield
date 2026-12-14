@@ -189,9 +189,10 @@ test('homepage and locale pages expose canonical and hreflang tags', () => {
   assert.match(homeHtml, /rel="canonical" href="https:\/\/soundtest\.pro\/"/);
   assert.match(homeHtml, /rel="alternate" hreflang="x-default" href="https:\/\/soundtest\.pro\/"/);
   for (const code of localeCodes) {
-    assert.match(homeHtml, new RegExp(`rel="alternate" hreflang="${code}" href="https://soundtest\\.pro/${code}/"`));
+    const expectedHref = code === 'en' ? 'https://soundtest.pro/' : `https://soundtest.pro/${code}/`;
+    assert.match(homeHtml, new RegExp(`rel="alternate" hreflang="${code}" href="${expectedHref.replace(/\./g, '\\.')}"`));
     const localeHtml = fs.readFileSync(path.join(__dirname, '..', code, 'index.html'), 'utf8');
-    assert.match(localeHtml, new RegExp(`rel="canonical" href="https://soundtest\\.pro/${code}/"`));
+    assert.match(localeHtml, new RegExp(`rel="canonical" href="${expectedHref.replace(/\./g, '\\.')}"`));
   }
 });
 
@@ -515,10 +516,12 @@ test('noise-levels pages exist across all 9 locales plus root with complete SEO 
     const file = path.join(__dirname, '..', code, 'noise-levels.html');
     assert.ok(fs.existsSync(file), `${code}/noise-levels.html exists`);
     const html = fs.readFileSync(file, 'utf8');
-    assert.match(html, new RegExp(`rel="canonical" href="https://soundtest\\.pro/${code}/noise-levels"`));
+    const expectedCanonical = code === 'en' ? 'https://soundtest.pro/noise-levels' : `https://soundtest.pro/${code}/noise-levels`;
+    assert.match(html, new RegExp(`rel="canonical" href="${expectedCanonical.replace(/\./g, '\\.')}"`));
     assert.match(html, /rel="alternate" hreflang="x-default" href="https:\/\/soundtest\.pro\/noise-levels"/);
     locales.forEach((l) => {
-      assert.match(html, new RegExp(`rel="alternate" hreflang="${l}" href="https://soundtest\\.pro/${l}/noise-levels"`));
+      const expectedAlt = l === 'en' ? 'https://soundtest.pro/noise-levels' : `https://soundtest.pro/${l}/noise-levels`;
+      assert.match(html, new RegExp(`rel="alternate" hreflang="${l}" href="${expectedAlt.replace(/\./g, '\\.')}"`));
     });
     assert.match(html, /class="db-table"/);
     assert.match(html, /class="spectrum-scale-bar"/);

@@ -216,3 +216,50 @@ test('GSC 5XX & 404 Regression: 304 Not Modified on noindex pages does not throw
   const routes = JSON.parse(fs.readFileSync(path.join(rootDir, '_routes.json'), 'utf8'));
   assert.ok(routes.exclude.includes('/assets/*'), '_routes.json must exclude /assets/*');
 });
+
+test('Canonical Consolidation: All 10 /en/ page groups 301 directly to root preserving query strings', async () => {
+  const mwModule = await import(`file://${path.join(rootDir, 'functions', '_middleware.js').replace(/\\/g, '/')}`);
+
+  const cases = [
+    ['/en/', '/'],
+    ['/en', '/'],
+    ['/en/index.html', '/'],
+    ['/en/about', '/about'],
+    ['/en/about/', '/about'],
+    ['/en/about.html', '/about'],
+    ['/en/accuracy', '/accuracy'],
+    ['/en/disclaimer', '/disclaimer'],
+    ['/en/download', '/download'],
+    ['/en/noise-levels', '/noise-levels'],
+    ['/en/privacy', '/privacy'],
+    ['/en/samples', '/samples'],
+    ['/en/standards', '/standards'],
+    ['/en/terms', '/terms'],
+    ['/en/compliance.html', '/terms'],
+    ['/en/app.html', '/soundtest'],
+    ['/en/use-cases/neighbor-noise-evidence.html', '/use-cases/neighbor-noise-evidence'],
+  ];
+
+  for (const [fromPath, expectedPath] of cases) {
+    const res = await mwModule.onRequest({
+      request: new Request(`https://soundtest.pro${fromPath}?pay=creem&checkout_id=chk_123`),
+      next: () => new Response('should not reach'),
+    });
+    assert.equal(res.status, 301, `${fromPath} must return 301`);
+    const loc = new URL(res.headers.get('Location'));
+    assert.equal(loc.pathname, expectedPath, `${fromPath} must redirect to ${expectedPath}`);
+    assert.equal(loc.search, '?pay=creem&checkout_id=chk_123', `${fromPath} must preserve query params`);
+  }
+
+  // /en/assets/* must pass through to _redirects without redirecting to /assets via enMatch
+  let assetsPassed = false;
+  const assetRes = await mwModule.onRequest({
+    request: new Request('https://soundtest.pro/en/assets/site.css'),
+    next: () => {
+      assetsPassed = true;
+      return new Response('ok', { status: 200 });
+    },
+  });
+  assert.equal(assetsPassed, true, '/en/assets/* must pass through middleware');
+  assert.equal(assetRes.status, 200);
+});

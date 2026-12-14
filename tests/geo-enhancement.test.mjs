@@ -134,7 +134,8 @@ test('F1: Cancelled pages dba-vs-dbc and how-loud-is-120-db are deleted and unre
 
   const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
   const count = (sitemap.match(/<url>/g) || []).length;
-  assert.equal(count, 30, 'Sitemap should contain exactly 30 URLs');
+  assert.equal(count, 166, 'Sitemap should contain exactly 166 URLs after removing /en/ duplicates');
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/soundtest\.pro\/en(?:\/|<)/);
   assert.doesNotMatch(sitemap, /dba-vs-dbc/);
   assert.doesNotMatch(sitemap, /how-loud-is-120-db/);
   assert.match(sitemap, /how-loud-is-85-db/);

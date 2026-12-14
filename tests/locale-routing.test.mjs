@@ -163,3 +163,11 @@ test('resolveTargetLocaleUrl: Special pages (about.html, terms.html)', () => {
   assert.equal(resolveTargetLocaleUrl('zh', '/terms.html'), '/zh/terms.html');
   assert.equal(resolveTargetLocaleUrl('fr', '/zh/terms.html'), '/terms.html');
 });
+
+test('localePath and resolveTargetLocaleUrl route English directly to root without /en/', () => {
+  assert.equal(i18n.localePath('en'), '/');
+  assert.equal(i18n.localePath('zh'), '/zh/');
+  assert.equal(resolveTargetLocaleUrl('en', '/en/'), '/');
+  assert.equal(resolveTargetLocaleUrl('en', '/en/about.html'), '/about.html');
+  assert.equal(resolveTargetLocaleUrl('en', '/en/noise-levels', '?tab=residential'), '/noise-levels.html?tab=residential');
+});

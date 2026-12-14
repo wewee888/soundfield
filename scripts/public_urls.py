@@ -94,6 +94,8 @@ def final_public_path(rel: str) -> str | None:
     parts = rel.split("/")
     fname = parts[-1]
     dirs = parts[:-1]
+    if dirs == ["en"]:
+        dirs = []
 
     if fname == "index.html":
         if not dirs:
@@ -168,18 +170,14 @@ def logical_sitemap_key(rel: str) -> tuple[str | None, str | None]:
 
 def sibling_path(logical_key: str, lang: str) -> str:
     """Absolute path (no domain) for one language of a logical page."""
-    if lang == "x-default":
+    if lang in ("x-default", "en"):
         return logical_key
     if logical_key == "/":
         return f"/{lang}/"
     if logical_key == "/use-cases/":
-        if lang == "en":
-            return "/use-cases/"
         return f"/use-cases/{lang}/"
     if logical_key.startswith("/use-cases/"):
         tail = logical_key[len("/use-cases/") :]
-        if lang == "en":
-            return f"/use-cases/{tail}"
         return f"/use-cases/{lang}/{tail}"
     return f"/{lang}{logical_key}"
 

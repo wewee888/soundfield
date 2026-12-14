@@ -64,7 +64,7 @@
 
   function localePath(locale) {
     const normalized = normalizeLocale(locale) || 'en';
-    return `/${normalized}/`;
+    return normalized === 'en' ? '/' : `/${normalized}/`;
   }
 
   function resolveTargetLocaleUrl(targetLocale, currentPath, currentSearch, currentHash) {
@@ -292,8 +292,9 @@
     document.querySelectorAll('.footer-flag').forEach((link) => {
       const href = link.getAttribute('href') || '';
       const match = href.match(/(?:^|\/|\.\.\/)(en|zh|es|fr|de|ja|ko|vi|th)\//i);
-      if (!match) return;
-      const locale = match[1].toLowerCase();
+      const isRootEn = href === '/' || href === '/index.html' || href === '/use-cases/' || href === '/use-cases/index.html';
+      if (!match && !isRootEn) return;
+      const locale = match ? match[1].toLowerCase() : 'en';
       const label = localeLabels[locale];
       if (!label) return;
       link.setAttribute('title', label.name);
@@ -331,6 +332,9 @@
       const href = link.getAttribute('href') || '';
       const match = href.match(/(?:^|\/|\.\.\/)(en|zh|es|fr|de|ja|ko|vi|th)\/(?:index\.html?)?$/i);
       let locale = match ? match[1].toLowerCase() : null;
+      if (!locale && (href === '/' || href === '/index.html' || href === '/use-cases/' || href === '/use-cases/index.html')) {
+        locale = 'en';
+      }
       if (!locale && (href === 'index.html' || href === './index.html')) {
         const pageLoc = detectPageLocale();
         if (pageLoc && pageLoc !== 'en') {
