@@ -1666,19 +1666,30 @@ a.card:hover h3 { color: var(--text-strong); }
   border-radius: 1px;
 }
 
-/* ─── Reveal animations ─── */
+/* ─── Reveal animations (progressive enhancement: visible unless JS opts in) ─── */
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js-reveal .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 550ms var(--ease), transform 550ms var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.js-reveal .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal,
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
   body::after { display: none; }
+}
+
+@media print {
+  .reveal,
+  .js-reveal .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
 /* ─── Floating navbar variant ─── */

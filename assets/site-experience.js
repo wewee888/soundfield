@@ -6,33 +6,90 @@
   const MAX_RECENT = 5;
 
   function initRevealAnimations() {
-    if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    const items = Array.from(document.querySelectorAll('.reveal'));
+    if (!items.length) return;
+
+    const markAllVisible = () => {
+      items.forEach((el) => el.classList.add('is-visible'));
+      document.documentElement.classList.remove('js-reveal');
+    };
+
+    const reducedMotion = (() => {
+      try {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (_) {
+        return false;
+      }
+    })();
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      markAllVisible();
       return;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+
+    const revealInView = () => {
+      const vh = window.innerHeight || 800;
+      items.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        try {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 300) {
+            el.classList.add('is-visible');
           }
-        });
-      },
-      { threshold: 0.01, rootMargin: '0px 0px 240px 0px' }
-    );
-    document.querySelectorAll('.reveal').forEach((el, index) => {
-      if (!el.style.getPropertyValue('--reveal-delay')) {
-        el.style.setProperty('--reveal-delay', `${Math.min(index, 8) * 35}ms`);
-      }
-      observer.observe(el);
-      try {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= (window.innerHeight || 800) + 300) {
+        } catch (_) {
           el.classList.add('is-visible');
         }
-      } catch (_) {}
-    });
+      });
+    };
+
+    try {
+      // Mark above-the-fold and already-scrolled elements visible BEFORE hiding
+      // below-the-fold elements, so initial content never flashes or stays blank.
+      revealInView();
+      document.documentElement.classList.add('js-reveal');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.01, rootMargin: '0px 0px 240px 0px' }
+      );
+      items.forEach((el, index) => {
+        if (el.classList.contains('is-visible')) return;
+        if (!el.style.getPropertyValue('--reveal-delay')) {
+          el.style.setProperty('--reveal-delay', `${Math.min(index, 8) * 35}ms`);
+        }
+        observer.observe(el);
+      });
+
+      let scrollTicking = false;
+      const onScrollOrShow = () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        const flush = () => {
+          scrollTicking = false;
+          revealInView();
+          if (items.every((el) => el.classList.contains('is-visible'))) {
+            window.removeEventListener('scroll', onScrollOrShow);
+            window.removeEventListener('pageshow', onScrollOrShow);
+          }
+        };
+        if ('requestAnimationFrame' in window) {
+          window.requestAnimationFrame(flush);
+        } else {
+          flush();
+        }
+      };
+      window.addEventListener('scroll', onScrollOrShow, { passive: true });
+      window.addEventListener('pageshow', onScrollOrShow, { passive: true });
+    } catch (_) {
+      markAllVisible();
+    }
   }
 
   function readRecent() {

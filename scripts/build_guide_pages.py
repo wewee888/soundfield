@@ -61,6 +61,7 @@ def en_head(title: str, description: str, path: str, json_ld: str = "") -> str:
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="x-default" href="{url}">
   <link rel="stylesheet" href="/assets/site.css?v=20261011b">
+  <script src="/assets/site-experience.js?v=20261219" defer></script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="SOUNDTEST.PRO">
   <meta property="og:url" content="{url}">
@@ -425,6 +426,7 @@ def gb_page() -> str:
   <link rel="alternate" hreflang="x-default" href="{url}">
   <link rel="alternate" hreflang="zh" href="{url}">
   <link rel="stylesheet" href="/assets/site.css?v=20261011b">
+  <script src="/assets/site-experience.js?v=20261219" defer></script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="SOUNDTEST.PRO">
   <meta property="og:url" content="{url}">
