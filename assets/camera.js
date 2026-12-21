@@ -216,8 +216,30 @@
       calOffset = 4.5; // Android tablet preset
     } else if (!/Mobi|Android/i.test(ua)) {
       presetId = 'desktop-browser';
-      calOffset = -11.5; // desktop preset
+      calOffset = -5.5; // desktop preset
     }
+    const basePresets = {
+      'desktop-browser': { offset: -5.5 },
+      'laptop-internal-mic': { offset: 38.0 },
+      'tablet-browser': { offset: 4.5 },
+      'android-browser': { offset: -8.5 },
+      'ios-browser': { offset: 14.5 }
+    };
+    const ACTIVE_BASELINE = 'device-preset-v16';
+    try {
+      const admRaw = localStorage.getItem('sf_admin_meter_defaults_v1');
+      if (admRaw) {
+        const adm = JSON.parse(admRaw);
+        if (adm && adm.calibrationBaseline === ACTIVE_BASELINE && adm.devicePresets) {
+          Object.keys(basePresets).forEach((k) => {
+            if (typeof adm.devicePresets[k] === 'number' && Number.isFinite(adm.devicePresets[k])) {
+              basePresets[k] = { offset: adm.devicePresets[k] };
+            }
+          });
+        }
+      }
+    } catch (_) {}
+    if (basePresets[presetId]) calOffset = basePresets[presetId].offset;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -229,21 +251,14 @@
         if (typeof s.calOffset === 'number') {
           const migrate = window.SoundfieldPro?.migrateSavedCalibration;
           if (typeof migrate === 'function') {
-            const currentPresets = {
-              'desktop-browser': { offset: -11.5 },
-              'laptop-internal-mic': { offset: 38.0 },
-              'tablet-browser': { offset: 4.5 },
-              'android-browser': { offset: -8.5 },
-              'ios-browser': { offset: 14.5 }
-            };
             const migrated = migrate(
               {
                 calibrationBaseline: s.calibrationBaseline,
                 calibrationPresetKey: s.calibrationPresetKey || s.calibrationPreset || presetId,
                 calOffset: s.calOffset
               },
-              currentPresets,
-              'device-preset-v15',
+              basePresets,
+              ACTIVE_BASELINE,
               presetId
             );
             if (typeof migrated?.calOffset === 'number') {

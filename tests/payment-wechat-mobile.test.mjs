@@ -33,7 +33,7 @@ test('WeChat Pay (Hupijiao) strict mobile vs PC parameter, loading skeleton, and
   assert.ok(headers.includes('/assets/membership-pricing.js\n  Cache-Control: public, max-age=0, must-revalidate, no-transform') ||
             headers.includes('/assets/membership-pricing.js\r\n  Cache-Control: public, max-age=0, must-revalidate, no-transform'),
             '_headers specifies max-age=0, must-revalidate for membership-pricing.js');
-  assert.ok(swJs.includes('soundtest-pro-v17') || swJs.includes('soundtest-pro-v18') || swJs.includes('soundtest-pro-v19'), 'sw.js bumped cache version');
+  assert.ok(/soundtest-pro-v(?:1[7-9]|[2-9]\d)/.test(swJs), 'sw.js bumped cache version');
   assert.ok(swJs.includes('/assets/membership-pricing.js'), 'sw.js includes membership-pricing.js in network-first paths');
 
   // 4. Verify return_url auto-enrichment and mobile sync return listener

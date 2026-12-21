@@ -10,18 +10,18 @@ test('Calibration presets, iOS baseline calibration, and laptop built-in mic opt
   const adminHtml = await fs.readFile(path.join(projectRoot, 'admin.html'), 'utf-8');
   const reportCertJs = await fs.readFile(path.join(projectRoot, 'assets', 'report-cert-engine.js'), 'utf-8');
 
-  // 1. Verify CALIBRATION_PRESETS contains iOS calibrated offset +14.5 dB, Android -8.5 dB, Tablet +4.5 dB, PC -11.5 dB, laptop compensation 38 dB
+  // 1. Verify CALIBRATION_PRESETS contains iOS calibrated offset +14.5 dB, Android -8.5 dB, Tablet +4.5 dB, PC -5.5 dB, laptop compensation 38 dB
   assert.ok(soundtestHtml.includes("'ios-browser'"), 'ios-browser preset must exist');
   assert.ok(soundtestHtml.includes('offset:14.5'), 'ios-browser offset must be the quiet-room field baseline +14.5 dB');
   assert.ok(soundtestHtml.includes('offset:-8.5'), 'android-browser offset must be the quiet-room field baseline -8.5 dB');
   assert.ok(soundtestHtml.includes('offset:4.5'), 'tablet-browser offset must be calibrated to 4.5 dB');
-  assert.ok(soundtestHtml.includes('offset:-11.5'), 'desktop-browser offset must be the reference-meter calibrated baseline -11.5 dB');
+  assert.ok(soundtestHtml.includes('offset:-5.5'), 'desktop-browser offset must be the reference-meter calibrated baseline -5.5 dB');
   assert.ok(soundtestHtml.includes("'laptop-internal-mic'"), 'laptop-internal-mic preset must exist');
   assert.ok(soundtestHtml.includes('offset:38'), 'laptop-internal-mic offset must provide +38 dB compensation');
 
-  // 2. Verify CALIBRATION_BASELINE is bumped to v15 to ensure auto-refresh on existing devices
-  assert.ok(soundtestHtml.includes("const CALIBRATION_BASELINE='device-preset-v15'"), 'CALIBRATION_BASELINE must be device-preset-v15');
-  assert.ok(soundtestHtml.includes("preset: (typeof calibrationPresetKey !== 'undefined' ? calibrationPresetKey : 'device-preset-v15')"), 'Snapshot preset fallback must be device-preset-v15');
+  // 2. Verify CALIBRATION_BASELINE is bumped to v16 to ensure auto-refresh on existing devices
+  assert.ok(soundtestHtml.includes("const CALIBRATION_BASELINE='device-preset-v16'"), 'CALIBRATION_BASELINE must be device-preset-v16');
+  assert.ok(soundtestHtml.includes("preset: (typeof calibrationPresetKey !== 'undefined' ? calibrationPresetKey : 'device-preset-v16')"), 'Snapshot preset fallback must be device-preset-v16');
 
   // 3. Verify Slider ranges are expanded to accommodate offsets down to -35 dB and up to +45 dB, and Admin device matrix exists
   const calRMatches = soundtestHtml.match(/id="calR"[^>]*min="-35"/g) || soundtestHtml.match(/min="-35"[^>]*id="calR"/g);
@@ -30,7 +30,7 @@ test('Calibration presets, iOS baseline calibration, and laptop built-in mic opt
   assert.ok(adminHtml.includes('id="cfgIosCalOffset"') && adminHtml.includes('value="14.5"'), 'admin.html must include cfgIosCalOffset for iOS baseline adjustment');
   assert.ok(adminHtml.includes('id="cfgAndroidCalOffset"') && adminHtml.includes('value="-8.5"'), 'admin.html must include cfgAndroidCalOffset for Android baseline adjustment');
   assert.ok(adminHtml.includes('id="cfgTabletCalOffset"') && adminHtml.includes('value="4.5"'), 'admin.html must include cfgTabletCalOffset for Tablet baseline adjustment');
-  assert.ok(adminHtml.includes('id="cfgDesktopCalOffset"') && adminHtml.includes('value="-11.5"'), 'admin.html must include cfgDesktopCalOffset defaulting to -11.5 dB');
+  assert.ok(adminHtml.includes('id="cfgDesktopCalOffset"') && adminHtml.includes('value="-5.5"'), 'admin.html must include cfgDesktopCalOffset defaulting to -5.5 dB');
 
   // 4. Verify Mic Gain slider is expanded to max="36"
   const micRMatches = soundtestHtml.match(/id="micR"[^>]*max="36"/g) || soundtestHtml.match(/max="36"[^>]*id="micR"/g);
@@ -54,7 +54,7 @@ test('Calibration presets, iOS baseline calibration, and laptop built-in mic opt
   assert.ok(soundtestHtml.includes('function isIosCalibrationActive'), 'soundtest.html must define isIosCalibrationActive');
   assert.ok(soundtestHtml.includes('db=applyAcousticResponseProfile(db, isIosCalibrationActive());'), 'instantDb must apply acoustic response profile');
   assert.ok(soundtestHtml.includes('<option value="ios-browser">iPhone / iPad (+14.5 dB)</option>'), 'Dropdown option must show +14.5 dB');
-  assert.ok(soundtestHtml.includes('<option value="desktop-browser">PC Desktop Browser (-11.5 dB)</option>'), 'Dropdown option must show -11.5 dB');
+  assert.ok(soundtestHtml.includes('<option value="desktop-browser">PC Desktop Browser (-5.5 dB)</option>'), 'Dropdown option must show -5.5 dB');
   assert.ok(soundtestHtml.includes('<option value="android-browser">Android Browser (-8.5 dB)</option>'), 'Dropdown option must show -8.5 dB');
   assert.ok(soundtestHtml.includes('<option value="tablet-browser">Tablet Browser (+4.5 dB)</option>'), 'Dropdown option must show +4.5 dB');
 
@@ -122,4 +122,98 @@ test('Calibration presets, iOS baseline calibration, and laptop built-in mic opt
   assert.ok(soundtestHtml.includes('admDef.calibrationBaseline === CALIBRATION_BASELINE'), 'getCalibrationPreset must guard against stale admin defaults');
   assert.ok(soundtestHtml.includes('Math.max(-35, Math.min(45,'), 'Calibration wizard must support full [-35, 45] dB range');
   assert.ok(reportCertJs.includes("typeof sessionLeqDb==='function'&&sessionLeqDb()>0"), 'report-cert-engine.js must prioritize sessionLeqDb() for IEC worklet LAeq');
+
+  // 15. Verify Admin & frontend wire real Cloudflare KV persistence for meter defaults
+  assert.ok(adminHtml.includes("fetch('/api/admin/meter-defaults'"), 'admin.html must persist meter defaults to /api/admin/meter-defaults');
+  assert.ok(adminHtml.includes('id="cfgSyncStatus"'), 'admin.html must show cloud KV sync status badge');
+  assert.ok(soundtestHtml.includes("fetch('/api/config/meter-defaults'"), 'soundtest.html must sync remote meter defaults from /api/config/meter-defaults');
+});
+
+test('Meter defaults API persists to KV, increments presetVersion, enforces auth, and strips private keys publicly', async () => {
+  const adminMod = await import('../functions/api/admin/meter-defaults.js');
+  const publicMod = await import('../functions/api/config/meter-defaults.js');
+
+  const store = new Map();
+  const mockEnv = {
+    ab_test: {
+      get: async (k) => (store.has(k) ? store.get(k) : null),
+      put: async (k, v) => { store.set(k, v); },
+    },
+  };
+
+  // Unauthenticated access rejected
+  const unauthGet = await adminMod.onRequestGet({
+    request: new Request('https://soundtest.pro/api/admin/meter-defaults'),
+    env: mockEnv,
+  });
+  assert.equal(unauthGet.status, 401);
+
+  const unauthPost = await adminMod.onRequestPost({
+    request: new Request('https://soundtest.pro/api/admin/meter-defaults', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ devicePresets: { 'desktop-browser': -5.5 } }),
+    }),
+    env: mockEnv,
+  });
+  assert.equal(unauthPost.status, 401);
+
+  // Authenticated save persists & increments presetVersion + clamps out-of-range values
+  const save1 = await adminMod.onRequestPost({
+    request: new Request('https://soundtest.pro/api/admin/meter-defaults', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer soundtest_admin_2026',
+      },
+      body: JSON.stringify({
+        weighting: 'A',
+        timeWeight: 'F',
+        devicePresets: { 'desktop-browser': -3.5, 'ios-browser': 999 },
+        googleMapsKey: 'secret_google_key',
+        amapKey: 'secret_amap_key',
+      }),
+    }),
+    env: mockEnv,
+  });
+  assert.equal(save1.status, 200);
+  const save1Data = await save1.json();
+  assert.equal(save1Data.ok, true);
+  assert.equal(save1Data.config.presetVersion, 1);
+  assert.equal(save1Data.config.calibrationBaseline, 'device-preset-v16');
+  assert.equal(save1Data.config.devicePresets['desktop-browser'], -3.5);
+  assert.equal(save1Data.config.devicePresets['ios-browser'], 45);
+
+  // Second save increments version
+  const save2 = await adminMod.onRequestPost({
+    request: new Request('https://soundtest.pro/api/admin/meter-defaults', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer soundtest_admin_2026',
+      },
+      body: JSON.stringify({
+        devicePresets: { 'desktop-browser': -2.0 },
+      }),
+    }),
+    env: mockEnv,
+  });
+  const save2Data = await save2.json();
+  assert.equal(save2Data.config.presetVersion, 2);
+  assert.equal(save2Data.config.devicePresets['desktop-browser'], -2.0);
+
+  // Public endpoint returns sanitized config without private keys or admin email
+  const pubResp = await publicMod.onRequestGet({
+    request: new Request('https://soundtest.pro/api/config/meter-defaults'),
+    env: mockEnv,
+  });
+  assert.equal(pubResp.status, 200);
+  assert.match(pubResp.headers.get('cache-control') || '', /s-maxage=60/);
+  const pubData = await pubResp.json();
+  assert.equal(pubData.ok, true);
+  assert.equal(pubData.config.presetVersion, 2);
+  assert.equal(pubData.config.devicePresets['desktop-browser'], -2.0);
+  assert.equal(pubData.config.googleMapsKey, undefined);
+  assert.equal(pubData.config.amapKey, undefined);
+  assert.equal(pubData.config.updatedBy, undefined);
 });

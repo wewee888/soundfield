@@ -2309,6 +2309,7 @@
             <span style="font-size: 20px;">⚙️</span>
             <span>噪音计出厂初始预设与全局功能中枢 (Sound Meter Default Config)</span>
             <span class="adm-nav-badge badge-teal" style="font-size: 11px;">超级管理员专属</span>
+            <span id="cfgSyncStatus" style="font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--adm-muted); font-weight: 600;">云端 KV 待同步</span>
           </div>
           <div style="font-size: 12.5px; color: var(--adm-muted); margin-top: 4px;">
             设置全网所有新访客与未定制用户的初始声级计权、响应速度、基准校准偏移、超标告警、昼夜哨兵标准及地图 API 密钥。用户端将自动以此作为基线运行。
@@ -2407,10 +2408,10 @@
               <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                   <label style="font-size: 11.5px; color: #fff;">💻 PC 桌面浏览器 (外接麦克风 / 独立声卡)</label>
-                  <span id="cfgDesktopCalOffsetVal" style="font-family: monospace; font-size: 12px; color: #70b8ff; font-weight: 700;">-11.5 dB</span>
+                  <span id="cfgDesktopCalOffsetVal" style="font-family: monospace; font-size: 12px; color: #70b8ff; font-weight: 700;">-5.5 dB</span>
                 </div>
-                <input type="range" id="cfgDesktopCalOffset" min="-35" max="45" step="0.5" value="-11.5" style="width: 100%; accent-color: #70b8ff;" oninput="document.getElementById('cfgDesktopCalOffsetVal').textContent=(this.value>=0?'+':'')+this.value+' dB'">
-                <div style="font-size: 10.5px; color: var(--adm-muted); margin-top: 2px;">现场基准 -11.5 dB（根据标准噪声计对比实测上调 +4 dB 以精准校对 PC 桌面端读数）。</div>
+                <input type="range" id="cfgDesktopCalOffset" min="-35" max="45" step="0.5" value="-5.5" style="width: 100%; accent-color: #70b8ff;" oninput="document.getElementById('cfgDesktopCalOffsetVal').textContent=(this.value>=0?'+':'')+this.value+' dB'">
+                <div style="font-size: 10.5px; color: var(--adm-muted); margin-top: 2px;">现场基准 -5.5 dB（根据标准噪声计 38 vs 44 dB 实测对比再上调 +6.0 dB）。</div>
               </div>
 
               <!-- 笔记本自带麦克风 -->
@@ -3907,12 +3908,12 @@
       weighting: 'A',
       timeWeight: 'F',
       calOffset: 0.0,
-      calibrationBaseline: 'device-preset-v15',
+      calibrationBaseline: 'device-preset-v16',
       devicePresets: {
         'ios-browser': 14.5,
         'android-browser': -8.5,
         'tablet-browser': 4.5,
-        'desktop-browser': -11.5,
+        'desktop-browser': -5.5,
         'laptop-internal-mic': 38.0
       },
       micGainDb: 2,
@@ -3937,13 +3938,26 @@
     function getAdminMeterDefaultsFromStorage() {
       try {
         const raw = localStorage.getItem(ADMIN_METER_DEFAULTS_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.calibrationBaseline === FACTORY_METER_DEFAULTS.calibrationBaseline) {
+            return parsed;
+          }
+        }
       } catch (e) {}
-      return { ...FACTORY_METER_DEFAULTS };
+      return { ...FACTORY_METER_DEFAULTS, devicePresets: { ...FACTORY_METER_DEFAULTS.devicePresets } };
     }
 
-    function loadAdminMeterDefaultsForm() {
-      const cfg = getAdminMeterDefaultsFromStorage();
+    function updateCfgSyncBadge(text, color = 'var(--adm-muted)', bg = 'rgba(255,255,255,0.08)') {
+      const badge = document.getElementById('cfgSyncStatus');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.style.color = color;
+      badge.style.background = bg;
+    }
+
+    function applyAdminMeterDefaultsToForm(cfg) {
+      if (!cfg || typeof cfg !== 'object') cfg = { ...FACTORY_METER_DEFAULTS };
       const setVal = (id, val) => {
         const el = document.getElementById(id);
         if (el) el.value = val;
@@ -3971,7 +3985,7 @@
       setDevCal('cfgIosCalOffset', presets['ios-browser'], 14.5);
       setDevCal('cfgAndroidCalOffset', presets['android-browser'], -8.5);
       setDevCal('cfgTabletCalOffset', presets['tablet-browser'], 4.5);
-      setDevCal('cfgDesktopCalOffset', presets['desktop-browser'], -11.5);
+      setDevCal('cfgDesktopCalOffset', presets['desktop-browser'], -5.5);
       setDevCal('cfgLaptopCalOffset', presets['laptop-internal-mic'], 38.0);
 
       const mic = typeof cfg.micGainDb === 'number' ? cfg.micGainDb : 2;
@@ -4018,7 +4032,43 @@
       setVal('cfgGoogleKey', cfg.googleMapsKey || '');
     }
 
-    function saveAdminMeterDefaults() {
+    function loadAdminMeterDefaultsForm() {
+      const cfg = getAdminMeterDefaultsFromStorage();
+      applyAdminMeterDefaultsToForm(cfg);
+      if (adminToken) {
+        fetchAdminMeterDefaultsFromServer();
+      }
+    }
+
+    async function fetchAdminMeterDefaultsFromServer() {
+      if (!adminToken) return;
+      try {
+        const callerEmail = adminEmail || localStorage.getItem('soundtest_admin_email') || 'wewee1@gmail.com';
+        const resp = await fetch(`/api/admin/meter-defaults?_t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: {
+            'Authorization': 'Bearer ' + adminToken,
+            'x-admin-token': adminToken,
+            'x-admin-email': callerEmail,
+          },
+        });
+        const data = await resp.json().catch(() => null);
+        if (resp.ok && data && data.ok) {
+          if (data.config) {
+            localStorage.setItem(ADMIN_METER_DEFAULTS_KEY, JSON.stringify(data.config));
+            applyAdminMeterDefaultsToForm(data.config);
+            const tStr = data.config.updatedAt ? new Date(data.config.updatedAt).toLocaleString() : '';
+            updateCfgSyncBadge(`☁️ 云端 KV 已同步 (v${data.config.presetVersion || 1}${tStr ? ' · ' + tStr : ''})`, '#2cf0c1', 'rgba(44,240,193,0.14)');
+          } else {
+            updateCfgSyncBadge('ℹ️ 云端尚未自定义，当前显示出厂默认 v16', '#f5c451', 'rgba(245,196,81,0.14)');
+          }
+        }
+      } catch (err) {
+        updateCfgSyncBadge('⚠️ 云端 KV 读取失败，暂用本地缓存', '#ff7b89', 'rgba(255,123,137,0.14)');
+      }
+    }
+
+    async function saveAdminMeterDefaults() {
       const getVal = (id, fallback) => {
         const el = document.getElementById(id);
         return el ? el.value : fallback;
@@ -4036,12 +4086,12 @@
         weighting: getVal('cfgWeighting', 'A'),
         timeWeight: getVal('cfgTimeWeight', 'F'),
         calOffset: getNum('cfgCalOffset', 0.0),
-        calibrationBaseline: 'device-preset-v15',
+        calibrationBaseline: 'device-preset-v16',
         devicePresets: {
           'ios-browser': getNum('cfgIosCalOffset', 14.5),
           'android-browser': getNum('cfgAndroidCalOffset', -8.5),
           'tablet-browser': getNum('cfgTabletCalOffset', 4.5),
-          'desktop-browser': getNum('cfgDesktopCalOffset', -11.5),
+          'desktop-browser': getNum('cfgDesktopCalOffset', -5.5),
           'laptop-internal-mic': getNum('cfgLaptopCalOffset', 38.0)
         },
         micGainDb: getNum('cfgMicGain', 2),
@@ -4063,15 +4113,37 @@
         updatedAt: new Date().toISOString()
       };
 
-      localStorage.setItem(ADMIN_METER_DEFAULTS_KEY, JSON.stringify(newConfig));
-      showToast('✅ 噪音计出厂初始预设已成功保存！');
+      updateCfgSyncBadge('⏳ 正在写入云端 KV…', '#70b8ff', 'rgba(112,184,255,0.14)');
+      try {
+        const callerEmail = adminEmail || localStorage.getItem('soundtest_admin_email') || 'wewee1@gmail.com';
+        const resp = await fetch('/api/admin/meter-defaults', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + adminToken,
+            'x-admin-token': adminToken,
+            'x-admin-email': callerEmail,
+          },
+          body: JSON.stringify(newConfig),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok || !data.config) {
+          throw new Error(data.message || data.error || ('HTTP ' + resp.status));
+        }
+        localStorage.setItem(ADMIN_METER_DEFAULTS_KEY, JSON.stringify(data.config));
+        applyAdminMeterDefaultsToForm(data.config);
+        updateCfgSyncBadge(`☁️ 已发布至云端 KV (v${data.config.presetVersion || 1} · 刚刚)`, '#2cf0c1', 'rgba(44,240,193,0.14)');
+        showToast(`✅ 全局预设已同步至云端 KV (v${data.config.presetVersion || 1})，全网新老未定制设备将自动生效！`);
+      } catch (err) {
+        updateCfgSyncBadge('❌ 云端保存失败', '#ff7b89', 'rgba(255,123,137,0.14)');
+        showToast('❌ 保存至云端 KV 失败：' + (err?.message || err), true);
+      }
     }
 
-    function resetAdminMeterDefaults() {
+    async function resetAdminMeterDefaults() {
       if (confirm('确定要将噪音计所有出厂预设重置为国家标准与平台推荐默认值吗？')) {
-        localStorage.setItem(ADMIN_METER_DEFAULTS_KEY, JSON.stringify(FACTORY_METER_DEFAULTS));
-        loadAdminMeterDefaultsForm();
-        showToast('🔄 已恢复为出厂标准推荐基准。');
+        applyAdminMeterDefaultsToForm({ ...FACTORY_METER_DEFAULTS, devicePresets: { ...FACTORY_METER_DEFAULTS.devicePresets } });
+        await saveAdminMeterDefaults();
       }
     }
 

@@ -393,6 +393,30 @@ test('preset migration keeps a hand-entered calibration offset', () => {
     'desktop-browser',
   );
   assert.equal(v14ToV15Desktop.calOffset, -11.5);
+
+  const v16Presets = {
+    'desktop-browser': { offset: -5.5 },
+    'android-browser': { offset: -8.5 },
+    'ios-browser': { offset: 14.5 },
+    'tablet-browser': { offset: 4.5 },
+    'laptop-internal-mic': { offset: 38 },
+  };
+  const v15ToV16Desktop = meter.migrateSavedCalibration(
+    { calibrationBaseline: 'device-preset-v15', calibrationPresetKey: 'desktop-browser', calOffset: -11.5 },
+    v16Presets,
+    'device-preset-v16',
+    'desktop-browser',
+  );
+  assert.equal(v15ToV16Desktop.calOffset, -5.5);
+  assert.equal(v15ToV16Desktop.keepManual, false);
+  const v15ManualDesktop = meter.migrateSavedCalibration(
+    { calibrationBaseline: 'device-preset-v15', calibrationPresetKey: 'desktop-browser', calOffset: -2.0 },
+    v16Presets,
+    'device-preset-v16',
+    'desktop-browser',
+  );
+  assert.equal(v15ManualDesktop.calOffset, -2.0);
+  assert.equal(v15ManualDesktop.keepManual, true);
 });
 
 test('opening stats ignore the unmute and drop it if it was already counted', () => {
