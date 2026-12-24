@@ -50,7 +50,7 @@
 .app-header-row{gap:8px!important;min-width:0!important;width:100%!important}
 .app-brand-mark{width:34px!important;height:34px!important;border-radius:10px!important}
 .app-brand-name{font-size:13.5px!important;letter-spacing:.09em!important}
-.app-brand-sub{font-size:9.5px!important;letter-spacing:.07em!important}
+.app-brand-sub{font-size:10.5px!important;letter-spacing:.07em!important}
 .app-header-actions{gap:6px!important;min-width:0!important;flex-shrink:0!important}
 .lang-picker-btn{height:31px!important;padding:0 10px!important;gap:6px!important;font-size:11.5px!important}
 .lang-picker-flag{width:18px!important;height:13.5px!important}
@@ -59,7 +59,7 @@
   .app-brand{gap:7px!important}
   .app-brand-mark{width:30px!important;height:30px!important}
   .app-brand-name{font-size:12px!important;letter-spacing:.06em!important}
-  .app-brand-sub{font-size:8.5px!important;letter-spacing:.04em!important}
+  .app-brand-sub{font-size:10.5px!important;letter-spacing:.04em!important}
   .lang-picker-btn{height:29px!important;padding:0 8px!important;font-size:11px!important}
   .app-pro-btn,.app-pro-btn.member-active-badge{height:29px!important;padding:0 8px!important;font-size:10.5px!important}
 }
@@ -368,7 +368,7 @@
   margin-left: 2px;
 }
 .smh-level {
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 999px;
@@ -390,7 +390,7 @@
   align-items: center;
   gap: 5px;
   font-family: var(--mono, monospace);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #94a3b8;
   background: rgba(255, 255, 255, 0.05);
@@ -1368,7 +1368,7 @@
         <div style="display:flex;align-items:center;gap:6px">
           <input type="range" id="calR" min="-35" max="45" value="0" step="0.1" oninput="setCal(event)" style="width:70px">
           <span class="settings-drawer-value" id="calV">0.0 dB</span>
-          <button class="btn b-cyan" id="sdBtnCalRec" style="height:26px;font-size:9px;padding:0 7px" onclick="applyProMeterCalibration()">Recommended</button>
+          <button class="btn b-cyan" id="sdBtnCalRec" style="min-height:36px;font-size:10.5px;padding:0 10px" onclick="applyProMeterCalibration()">Recommended</button>
         </div>
       </div>
       <div class="settings-drawer-row">
@@ -2120,7 +2120,7 @@
         <button class="mode-pill active" id="modeAudioBtn" type="button" role="tab" aria-selected="true" onclick="setEvidenceMode('audio')"><strong>Audio Evidence</strong><span>Low Power · Auto-archive</span></button>
         <button class="mode-pill" id="modeVideoBtn" type="button" role="tab" aria-selected="false" onclick="setEvidenceMode('video')"><strong>Video Evidence</strong><span>Video + dB Watermark · In Sync</span></button>
         <button class="mode-pill" id="modePhotoBtn" type="button" role="tab" aria-selected="false" onclick="setEvidenceMode('photo')"><strong>Photo Evidence</strong><span>Overlay dB + GPS + Location</span></button>
-        <button class="mode-pill" id="modeSentryBtn" type="button" role="tab" aria-selected="false" onclick="setEvidenceMode('sentry')"><strong>🌙 Sentry Mode <span class="pro-feature-badge" style="background:linear-gradient(135deg,#c084fc,#818cf8);color:#040711;font-size:9px;padding:1px 5px;border-radius:4px;margin-left:2px;">PRO</span></strong><span>Overnight Guard · Auto Spike Capture</span></button>
+        <button class="mode-pill" id="modeSentryBtn" type="button" role="tab" aria-selected="false" onclick="setEvidenceMode('sentry')"><strong>🌙 Sentry Mode <span class="pro-feature-badge" style="background:linear-gradient(135deg,#c084fc,#818cf8);color:#040711;font-size:10px;padding:1px 5px;border-radius:4px;margin-left:2px;">PRO</span></strong><span>Overnight Guard · Auto Spike Capture</span></button>
       </div>
       <div class="mode-title" id="modeTitle">Audio Evidence Mode</div>
       <div class="mode-desc" id="modeDesc">Record full audio and decibel time-series, automatically archived for official forensic PDF export.</div>
@@ -5273,7 +5273,7 @@ function syncEvidenceModeUi(){
       }else{
         const label=copy.label||(isZh?'哨兵模式':'Sentry Mode');
         const tag=copy.tagline||(isZh?'夜间静默待命 · 超标自动抓现行':'Overnight auto-capture on exceedance');
-        btn.innerHTML=`<strong>${label} <span class="pro-feature-badge" style="background:linear-gradient(135deg,#c084fc,#818cf8);color:#040711;font-size:9px;padding:1px 5px;border-radius:4px;margin-left:2px;">PRO</span></strong><span>${tag}</span>`;
+        btn.innerHTML=`<strong>${label} <span class="pro-feature-badge" style="background:linear-gradient(135deg,#c084fc,#818cf8);color:#040711;font-size:10px;padding:1px 5px;border-radius:4px;margin-left:2px;">PRO</span></strong><span>${tag}</span>`;
       }
     }else{
       btn.innerHTML=`<strong>${copy.label}</strong><span>${copy.tagline}</span>`;
