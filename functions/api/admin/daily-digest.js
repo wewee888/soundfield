@@ -85,7 +85,14 @@ export async function onRequestGet(context) {
       hours,
       counts: { p0: 0, p1: 0 },
       metrics: {
+        pv24h: null,
+        uv24h: null,
+        trafficSource: 'kv_analytics',
         newUsers24h: 0,
+        newQuestions24h: 0,
+        newLeads24h: 0,
+        pendingInbox: 0,
+        pendingCorrections: 0,
         newOrders24h: 0,
         revenue24h: 0,
         currency: 'CNY',
@@ -97,10 +104,41 @@ export async function onRequestGet(context) {
   }
 
   try {
-    const [orderList, userList] = await Promise.all([
+    const days = Math.max(1, Math.min(7, Math.ceil(hours / 24)));
+    const dayKeys = [];
+    for (let i = 0; i < days; i++) {
+      dayKeys.push(new Date(Date.now() - i * 86400000).toISOString().slice(0, 10));
+    }
+
+    const [orderList, userList, dailyIndexRaw, ...trafficRaws] = await Promise.all([
       env.ab_test.list({ prefix: 'order:', limit: 1000 }),
       env.ab_test.list({ prefix: 'user:', limit: 1000 }),
+      env.ab_test.get('analytics:daily_index').catch(() => null),
+      ...dayKeys.flatMap((d) => [
+        env.ab_test.get(`analytics:pv:${d}`).catch(() => '0'),
+        env.ab_test.get(`analytics:uv:${d}`).catch(() => '0'),
+      ]),
     ]);
+
+    let dailyIndex = {};
+    if (dailyIndexRaw) {
+      try {
+        const parsed = JSON.parse(dailyIndexRaw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) dailyIndex = parsed;
+      } catch (_) {}
+    }
+
+    let pv24h = 0;
+    let uv24h = 0;
+    for (let i = 0; i < dayKeys.length; i++) {
+      const d = dayKeys[i];
+      const rawPv = parseInt(trafficRaws[i * 2] || '0', 10) || 0;
+      const rawUv = parseInt(trafficRaws[i * 2 + 1] || '0', 10) || 0;
+      const idxPv = Number(dailyIndex[d]?.pv || 0);
+      const idxUv = Number(dailyIndex[d]?.uv || 0);
+      pv24h += Math.max(rawPv, idxPv);
+      uv24h += Math.max(rawUv, idxUv);
+    }
 
     const [orderRawItems, userRawItems] = await Promise.all([
       batchFetchKV(env.ab_test, orderList.keys || []),
@@ -227,7 +265,14 @@ export async function onRequestGet(context) {
       hours,
       counts: { p0, p1 },
       metrics: {
+        pv24h,
+        uv24h,
+        trafficSource: 'kv_analytics',
         newUsers24h,
+        newQuestions24h: 0,
+        newLeads24h: unpaidCandidates.length,
+        pendingInbox: 0,
+        pendingCorrections: 0,
         newOrders24h,
         revenue24h,
         currency,
@@ -248,7 +293,14 @@ export async function onRequestGet(context) {
       hours,
       counts: { p0: 0, p1: 0 },
       metrics: {
+        pv24h: null,
+        uv24h: null,
+        trafficSource: 'kv_analytics',
         newUsers24h: 0,
+        newQuestions24h: 0,
+        newLeads24h: 0,
+        pendingInbox: 0,
+        pendingCorrections: 0,
         newOrders24h: 0,
         revenue24h: 0,
         currency: 'CNY',
