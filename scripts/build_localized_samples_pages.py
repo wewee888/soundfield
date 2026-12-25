@@ -150,7 +150,7 @@ def render_page(d: dict, is_root: bool) -> str:
   <link rel="canonical" href="{canon}">
 {HREFLANGS}
   <link rel="alternate" type="text/markdown" href="https://soundtest.pro/llms.txt" title="LLMs.txt">
-  <link rel="stylesheet" href="/assets/site.css?v=20261203b">
+  <link rel="stylesheet" href="/assets/site.css?v=20261225a">
   <link rel="manifest" href="/manifest.webmanifest">
   <script src="/assets/lang-flags.js?v=20261203b" defer></script>
   <script src="/assets/site-i18n.js?v=20261005j" defer></script>
@@ -616,7 +616,7 @@ def render_page(d: dict, is_root: bool) -> str:
 def patch_zh_samples():
     p = ROOT / "zh" / "samples.html"
     txt = p.read_text(encoding="utf-8")
-    txt = re.sub(r'/assets/site\.css(?:\?v=[^"\']+)?', '/assets/site.css?v=20261203b', txt)
+    txt = re.sub(r'/assets/site\.css(?:\?v=[^"\']+)?', '/assets/site.css?v=20261225a', txt)
     txt = re.sub(r'/assets/lang-flags\.js(?:\?v=[^"\']+)?', '/assets/lang-flags.js?v=20261203b', txt)
     def add_dims(m):
         tag = m.group(0)

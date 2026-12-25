@@ -340,6 +340,6 @@ test('Single-hop 410 for stacked-locale traps and disallowed scraper isolation',
   // 3. _headers enables edge caching + Early Hints Link for /use-cases/* and keeps /auth* uncached
   const headersText = fs.readFileSync(path.join(rootDir, '_headers'), 'utf8');
   assert.match(headersText, /\/use-cases\/\*\r?\n\s+!\s*Cache-Control\r?\n\s+Cache-Control:\s*public,[^\r\n]*s-maxage=3600/i);
-  assert.match(headersText, /\/use-cases\/\*[\s\S]*?Link:\s*<\/assets\/site\.css\?v=20261203b>;\s*rel=preload;\s*as=style/i);
+  assert.match(headersText, /\/use-cases\/\*[\s\S]*?Link:\s*<\/assets\/site\.css\?v=20261225a>;\s*rel=preload;\s*as=style/i);
   assert.match(headersText, /\/\*\/auth\r?\n\s+!\s*Cache-Control\r?\n\s+Cache-Control:\s*private,\s*no-store/i);
 });

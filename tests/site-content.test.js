@@ -692,6 +692,6 @@ test('sticky mini HUD has critical in-head CSS and defensive inline style, and r
   assert.doesNotMatch(soundtestHtml, /toast\(t\(['"]toasts\.persistStorageWarn['"]/i);
 
   // 4. _headers must require revalidation for /assets/soundtest.css
-  assert.match(headers, /\/assets\/soundtest\.css[\s\n\r]+Cache-Control:[^\n\r]*must-revalidate/i);
+  assert.match(headers, /\/assets\/soundtest\.css[\s\n\r]+(?:!\s*Cache-Control[\s\n\r]+)?Cache-Control:[^\n\r]*must-revalidate/i);
 });
 

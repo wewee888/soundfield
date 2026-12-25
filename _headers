@@ -29,6 +29,9 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 
+/assets/*
+  Cache-Control: public, max-age=604800, no-transform
+
 /assets/auth.css
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
@@ -36,12 +39,14 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /assets/site.css
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /assets/site-experience.js
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /assets/soundtest.css
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /assets/membership-pricing.js
@@ -52,9 +57,6 @@
 
 /assets/lang-flags.js
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-/assets/*
-  Cache-Control: public, max-age=604800, no-transform
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
@@ -69,102 +71,102 @@
 /use-cases/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /how-loud-is-*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /accuracy
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /standards
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /samples
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /noise-levels
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /about
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /terms
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /privacy
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /disclaimer
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /download
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /online-decibel-meter
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /zh/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /es/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /fr/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /de/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /ja/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /ko/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /vi/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 /th/*
   ! Cache-Control
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, no-transform
-  Link: </assets/site.css?v=20261203b>; rel=preload; as=style
+  Link: </assets/site.css?v=20261225a>; rel=preload; as=style
 
 # Never cache auth/login/app/admin pages (overrides localized wildcards above)
 /auth
